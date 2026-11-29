@@ -6,6 +6,8 @@ aims to follow [Semantic Versioning](https://semver.org/) once it reaches 1.0.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-29
+
 ### Added
 
 - **Inworld Voice Isolator** (inworld/voice-isolator, Apache-2.0) under the denoise task, in moonbox-dev's ONNX

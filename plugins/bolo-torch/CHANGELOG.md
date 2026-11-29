@@ -4,6 +4,8 @@ The PyTorch engine plugin of bolo. The format follows [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-11-29
+
 ### Security
 
 - **`glm-4-voice` extra: diffusers 0.39.0, hydra-core 1.3.8 and lightning 2.6.6** instead of the authors' 0.27.2,
