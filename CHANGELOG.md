@@ -43,6 +43,12 @@ aims to follow [Semantic Versioning](https://semver.org/) once it reaches 1.0.
   Wiktionary) are downloaded only when installed with `--accept-license`, like the WikiPron and romanised-text
   packs. Pack licences are labelled from uccharan's data licences: `ja` BSD-3-Clause, `yue` CC BY 4.0, `th` CC0-1.0
   and Apache-2.0, the others Apache-2.0.
+- **The console's uccharan is 1.1.0** (npm, was 0.6.3; WebAssembly module 2.7 MiB, was 1.8 MiB). The voice build
+  publishes its new word tables (Mandarin, Cantonese, Thai, Persian, Hebrew) with the others and the
+  transliteration packs from the v1.1.0 release (same files). "Clone a voice" now writes numbers out in words in
+  Arabic, Greek, Persian, Hebrew, Korean, Malay, Russian, Swahili and Chinese too; Japanese text still goes as
+  written (its 8.4 MB pack is not published). uccharan 1.1 reads "3 May" as "third May" and "10:30 Uhr" as "zehn
+  Uhr dreißig".
 
 ### Fixed
 

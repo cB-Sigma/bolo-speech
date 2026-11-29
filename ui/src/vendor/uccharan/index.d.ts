@@ -75,6 +75,8 @@ export function version(): Promise<string>;
 
 /** Load the optional CC BY-SA 4.0 WikiPron pack of a language (improved mode only). */
 export function loadWikipron(lang: string, bytes?: Uint8Array | ArrayBuffer): Promise<void>;
+/** Load the optional CC BY-SA 4.0 stress pack of Russian or Ukrainian (`stress-ru`, `stress-uk`). */
+export function loadStress(lang: string, bytes?: Uint8Array | ArrayBuffer): Promise<void>;
 
 export interface NormalizeOptions {
   /** Language of the text (default `en-us`). */

@@ -4,7 +4,10 @@ Copyright 2026 Abhinav Gautam and the uccharan contributors
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 uccharan contains no source code, rule file or dictionary from espeak-ng or
-from any other GPL-licensed project. See DATA_LICENSES.md for every data file.
+from any other GPL-licensed project. Some word tables, letter-to-sound models
+and compatible-mode tables were built from espeak-ng's output on word lists,
+with espeak-ng run as a program; DATA_LICENSES.md names them and lists every
+data file.
 
 Third-party data compiled into the language data files
 ------------------------------------------------------
@@ -50,6 +53,12 @@ en-gb.ucd) are derived from:
 Ported code
 -----------
 
+crates/uccharan/src/ja/kana.rs writes Japanese in the symbols of misaki's
+Japanese front end (https://github.com/hexgrad/misaki, misaki/cutlet.py, an
+adaptation of cutlet by Paul O'Leary McCann, MIT), Copyright hexgrad,
+licensed under the Apache License, Version 2.0: its kana-to-symbol table and
+its rules for the moraic nasal, the geminate and the long vowel.
+
 crates/uccharan/src/kokoro.rs is a port to Rust of the English G2P of misaki
 0.9.4 (https://github.com/hexgrad/misaki, misaki/en.py), Copyright hexgrad,
 licensed under the Apache License, Version 2.0. The port follows its
@@ -94,7 +103,11 @@ Unicode CLDR
 The cardinal number words of the data-driven languages (crates/uccharan/lang/*.lang),
 the spell-out and ordinal rule sets in crates/uccharan/lang/numbers/ (common/rbnf) and
 the month names of the [dates] sections of the language files (common/main, format
-wide month names) are taken from Unicode CLDR. Copyright © 1991-2026 Unicode, Inc.
+wide month names) are taken from Unicode CLDR, and the composition tables of
+crates/uccharan/src/compose.rs are generated from the Unicode Character Database.
+The Hangul readings of Chinese characters in crates/uccharan/lang/ko-hanja.txt are
+taken from the Unihan database (Unihan_Readings.txt, field kHangul, Unicode 18.0.0).
+Copyright © 1991-2026 Unicode, Inc.
 Distributed under the Unicode License v3, reproduced here:
 
 COPYRIGHT AND PERMISSION NOTICE
@@ -156,3 +169,205 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 
 SPDX-License-Identifier: Unicode-3.0
+
+Arabic diacritisation model architecture (model/sarf.rs)
+--------------------------------------------------------
+
+uccharan's Rust code implements the network architecture of the Hareef
+project (https://github.com/mush42/hareef, MIT licence), and
+tools/model_packs/libtashkeel.py converts the trained weights of libtashkeel
+(https://github.com/mush42/libtashkeel, same author) into a model pack.
+uccharan does not distribute those weights (see DATA_LICENSES.md); a pack
+built from them is under this licence:
+
+  MIT License
+
+  Copyright (c) 2023 Musharraf
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+Mandarin data (crates/uccharan-data/data/cmn.ucd, data/sources/cmn)
+-------------------------------------------------------------------
+
+The Mandarin segmentation dictionary is the word list of jieba
+(https://github.com/fxsjy/jieba, jieba/dict.txt), with its frequencies:
+
+  The MIT License (MIT)
+
+  Copyright (c) 2013 Sun Junyi
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  THE SOFTWARE.
+
+The syllables (without tones) of the Mandarin word readings come from the
+word list of the Android Open Source Project's PinyinIME
+(platform/packages/inputmethods/PinyinIME, jni/data/rawdict_utf16_65105_freq.txt):
+
+  Copyright (c) 2009, The Android Open Source Project
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The character readings and the traditional-to-simplified character mapping
+come from the Unicode Han Database (Unihan: Unihan_Readings.txt,
+Unihan_Variants.txt), Copyright © 1991-2026 Unicode, Inc., under the
+Unicode License v3 reproduced above.
+
+Cantonese data (crates/uccharan-data/data/yue.ucd, data/sources/yue)
+--------------------------------------------------------------------
+
+The Cantonese word list, frequency list and character readings come from
+rime-cantonese (https://github.com/rime/rime-cantonese:
+jyut6ping3.words.dict.yaml, jyut6ping3.chars.dict.yaml, essay-cantonese.txt)
+and rime-cantonese-upstream (https://github.com/CanCLID/rime-cantonese-upstream:
+char.csv), by the Cantonese Computational Linguistics Infrastructure
+Development Workgroup (CanCLID) and contributors, licensed under the Creative
+Commons Attribution 4.0 International License
+(https://creativecommons.org/licenses/by/4.0/). uccharan selects and converts
+them (one reading per word and character, frequencies as segmentation costs)
+and adds readings of its own.
+
+The Cantonese character readings the rime lists lack (kCantonese) and the
+simplified-to-traditional and variant mappings come from the Unicode Han
+Database, Copyright © 1991-2026 Unicode, Inc., under the Unicode License v3
+reproduced above.
+
+Hebrew diacritisation model architecture (model/nakdimon.rs)
+------------------------------------------------------------
+
+uccharan's Rust code implements the network architecture of Nakdimon
+(https://github.com/elazarg/nakdimon), and tools/model_packs/nakdimon.py
+converts its trained weights (PyPI package nakdimon 0.2.1) into a model pack.
+uccharan does not distribute those weights (see DATA_LICENSES.md); a pack
+built from them is under this licence:
+
+  Copyright 2022, Elazar Gershuni
+
+  Permission is hereby granted, free of charge, to any person obtaining
+  a copy of this software and associated documentation files (the
+  "Software"), to deal in the Software without restriction, including
+  without limitation the rights to use, copy, modify, merge, publish,
+  distribute, sublicense, and/or sell copies of the Software, and to
+  permit persons to whom the Software is furnished to do so, subject to
+  the following conditions:
+
+  The above copyright notice and this permission notice shall be
+  included in all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+  EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+  LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+  OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+  WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+Japanese dictionary pack (ja.ucd)
+---------------------------------
+
+The pack data/packs/ja.ucd (a release asset, fetched when Japanese is used)
+is compiled from the dictionary of Open JTalk 1.11
+(http://open-jtalk.sourceforge.net/), mecab-naist-jdic: NAIST-jdic with the
+pronunciation and accent fields of Open JTalk.
+
+NAIST-jdic (mecab-naist-jdic/COPYING):
+
+  Copyright (c) 2009, Nara Institute of Science and Technology, Japan.
+
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are
+  met:
+
+  Redistributions of source code must retain the above copyright notice,
+  this list of conditions and the following disclaimer.
+  Redistributions in binary form must reproduce the above copyright
+  notice, this list of conditions and the following disclaimer in the
+  documentation and/or other materials provided with the distribution.
+  Neither the name of the Nara Institute of Science and Technology
+  (NAIST) nor the names of its contributors may be used to endorse or
+  promote products derived from this software without specific prior
+  written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+  EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+  PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+  NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Open JTalk (COPYING):
+
+  /* ----------------------------------------------------------------- */
+  /*           The Japanese TTS System "Open JTalk"                    */
+  /*           developed by HTS Working Group                          */
+  /*           http://open-jtalk.sourceforge.net/                      */
+  /* ----------------------------------------------------------------- */
+  /*                                                                   */
+  /*  Copyright (c) 2008-2016  Nagoya Institute of Technology          */
+  /*                           Department of Computer Science          */
+  /*                                                                   */
+  /* All rights reserved.                                              */
+  /*                                                                   */
+  /* Redistribution and use in source and binary forms, with or        */
+  /* without modification, are permitted provided that the following   */
+  /* conditions are met:                                               */
+  /*                                                                   */
+  /* - Redistributions of source code must retain the above copyright  */
+  /*   notice, this list of conditions and the following disclaimer.   */
+  /* - Redistributions in binary form must reproduce the above         */
+  /*   copyright notice, this list of conditions and the following     */
+  /*   disclaimer in the documentation and/or other materials provided */
+  /*   with the distribution.                                          */
+  /* - Neither the name of the HTS working group nor the names of its  */
+  /*   contributors may be used to endorse or promote products derived */
+  /*   from this software without specific prior written permission.   */
+  /*                                                                   */
+  /* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND            */
+  /* CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,       */
+  /* INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF          */
+  /* MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE          */
+  /* DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS */
+  /* BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,          */
+  /* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED   */
+  /* TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,     */
+  /* DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON */
+  /* ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,   */
+  /* OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY    */
+  /* OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE           */
+  /* POSSIBILITY OF SUCH DAMAGE.                                       */
+  /* ----------------------------------------------------------------- */

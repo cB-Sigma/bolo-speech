@@ -47,10 +47,10 @@ describe('spoken form for the cloning models (fake normaliser)', () => {
 
   it('says per model which languages get their numbers written out', () => {
     expect(numbersFact(['en'])).toMatch(/^written out in words by uccharan/)
-    expect(numbersFact(['zh'])).toMatch(/as written/)
+    expect(numbersFact(['ja'])).toMatch(/as written/)
     const mixed = numbersFact(['en', 'de', 'zh', 'ja'])
-    expect(mixed).toContain('in English, German;')
-    expect(mixed).toContain('in Chinese, Japanese they go to the model as written')
+    expect(mixed).toContain('in English, German, Chinese;')
+    expect(mixed).toContain('in Japanese they go to the model as written')
     expect(numbersFact(['en', 'de'])).toContain('in all its languages')
   })
 
@@ -70,10 +70,10 @@ describe('language coverage', () => {
         ).toBe(true)
   })
 
-  it('maps onto languages the vendored uccharan has, and the skipped ones are really missing', async () => {
+  it('maps onto languages the vendored uccharan has, and the skipped ones really need data it does not ship', async () => {
     for (const tag of Object.values(NORMALISER_LANGUAGE)) expect(uccharan.LANGUAGES).toContain(tag)
     for (const l of NOT_NORMALISED)
-      await expect(uccharan.normalize('25', { lang: l })).rejects.toThrow(/unknown language/)
+      await expect(uccharan.normalize('25', { lang: l })).rejects.toThrow(new RegExp(`unknown language|${l}\\.ucd`))
   })
 })
 
@@ -88,14 +88,14 @@ describe('spoken form with the vendored uccharan', () => {
       real,
     )
     expect(s.text).toBe(
-      'Your appointment on three May is at ten thirty, costs twenty five dollars and fifty cents and is the twenty first; pay with PayPal.',
+      'Your appointment on third May is at ten thirty, costs twenty five dollars and fifty cents and is the twenty first; pay with PayPal.',
     )
   })
 
-  it('German: ordinals and dates (uccharan 0.6.3)', async () => {
+  it('German: ordinals, dates and clock times (uccharan 1.1)', async () => {
     const s = await spokenText('Ihr Termin am 3. Mai um 10:30 Uhr kostet 25 € und ist der 21. Termin.', 'de', real)
     expect(s.text).toBe(
-      'Ihr Termin am dritten Mai um zehn dreißig Uhr kostet fünfundzwanzig Euro und ist der einundzwanzigste Termin.',
+      'Ihr Termin am dritten Mai um zehn Uhr dreißig kostet fünfundzwanzig Euro und ist der einundzwanzigste Termin.',
     )
   })
 

@@ -6,10 +6,10 @@
 import initWasm, * as wasm from "./dist/uccharan_wasm.js";
 import { PACKS } from "./packs.js";
 
-export const LANGUAGES = Object.freeze(["en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch"]);
+export const LANGUAGES = Object.freeze(["en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru", "uk", "ar", "vi", "vi-vn-x-south", "ko", "cmn", "yue", "tl", "he", "th", "ja", "lv", "sr", "hr", "bs", "ka", "lt", "sk", "kk", "sl", "et", "cy", "is", "lb"]);
 export const PROFILES = Object.freeze(["espeak-ipa", "piper", "kokoro", "kitten", "matcha", "sherpa-onnx"]);
 
-const ALIASES = { en: "en-us", "en-us": "en-us", "en-gb": "en-gb", "en-gb-x-rp": "en-gb", "en-uk": "en-gb", hi: "hi", "hi-in": "hi", bn: "bn", "bn-in": "bn", "bn-bd": "bn", mr: "mr", te: "te", ne: "ne", "ne-np": "ne", kn: "kn", ta: "ta", ml: "ml", as: "as", gu: "gu", bho: "bho", bhojpuri: "bho", mai: "mai", maithili: "mai", pa: "pa", "pa-in": "pa", or: "or", odia: "or", oriya: "or", kok: "kok", gom: "kok", konkani: "kok", si: "si", sinhala: "si", sa: "sa", sanskrit: "sa", ur: "ur", "ur-pk": "ur", urdu: "ur", sd: "sd", sindhi: "sd", mag: "mag", magahi: "mag", es: "es", "es-es": "es", spanish: "es", de: "de", "de-de": "de", deu: "de", german: "de", nl: "nl", "nl-nl": "nl", "nl-be": "nl", nld: "nl", dutch: "nl", fr: "fr", "fr-fr": "fr", fra: "fr", french: "fr", it: "it", "it-it": "it", ita: "it", italian: "it", "pt-br": "pt-br", "por-br": "pt-br", brazilian: "pt-br", pt: "pt", "pt-pt": "pt", por: "pt", portuguese: "pt", pl: "pl", "pl-pl": "pl", pol: "pl", polish: "pl", tr: "tr", "tr-tr": "tr", tur: "tr", turkish: "tr", cs: "cs", "cs-cz": "cs", ces: "cs", cze: "cs", czech: "cs", sv: "sv", "sv-se": "sv", swe: "sv", swedish: "sv", ca: "ca", "ca-es": "ca", cat: "ca", catalan: "ca", ro: "ro", "ro-ro": "ro", ron: "ro", rum: "ro", romanian: "ro", hu: "hu", "hu-hu": "hu", hun: "hu", hungarian: "hu", fi: "fi", "fi-fi": "fi", fin: "fi", finnish: "fi", nb: "nb", "nb-no": "nb", no: "nb", nob: "nb", nor: "nb", norwegian: "nb", da: "da", "da-dk": "da", dan: "da", danish: "da", "fr-be": "fr-be", "fr-ch": "fr-ch" };
+const ALIASES = { en: "en-us", "en-us": "en-us", "en-gb": "en-gb", "en-gb-x-rp": "en-gb", "en-uk": "en-gb", hi: "hi", "hi-in": "hi", bn: "bn", "bn-in": "bn", "bn-bd": "bn", mr: "mr", te: "te", ne: "ne", "ne-np": "ne", kn: "kn", ta: "ta", ml: "ml", as: "as", gu: "gu", bho: "bho", bhojpuri: "bho", mai: "mai", maithili: "mai", pa: "pa", "pa-in": "pa", or: "or", odia: "or", oriya: "or", kok: "kok", gom: "kok", konkani: "kok", si: "si", sinhala: "si", sa: "sa", sanskrit: "sa", ur: "ur", "ur-pk": "ur", urdu: "ur", sd: "sd", sindhi: "sd", mag: "mag", magahi: "mag", doi: "doi", "doi-in": "doi", dgo: "doi", dogri: "doi", brx: "brx", "brx-in": "brx", bodo: "brx", boro: "brx", sat: "sat", "sat-in": "sat", "sat-olck": "sat", santali: "sat", mni: "mni", "mni-in": "mni", "mni-mtei": "mni", "mni-beng": "mni", manipuri: "mni", meitei: "mni", meetei: "mni", ks: "ks", "ks-in": "ks", "ks-arab": "ks", "ks-deva": "ks", kas: "ks", kashmiri: "ks", koshur: "ks", fa: "fa", "fa-ir": "fa", fas: "fa", per: "fa", pes: "fa", persian: "fa", farsi: "fa", es: "es", "es-es": "es", spanish: "es", de: "de", "de-de": "de", deu: "de", german: "de", nl: "nl", "nl-nl": "nl", "nl-be": "nl", nld: "nl", dutch: "nl", fr: "fr", "fr-fr": "fr", fra: "fr", french: "fr", it: "it", "it-it": "it", ita: "it", italian: "it", "pt-br": "pt-br", "por-br": "pt-br", brazilian: "pt-br", pt: "pt", "pt-pt": "pt", por: "pt", portuguese: "pt", pl: "pl", "pl-pl": "pl", pol: "pl", polish: "pl", tr: "tr", "tr-tr": "tr", tur: "tr", turkish: "tr", cs: "cs", "cs-cz": "cs", ces: "cs", cze: "cs", czech: "cs", sv: "sv", "sv-se": "sv", swe: "sv", swedish: "sv", ca: "ca", "ca-es": "ca", cat: "ca", catalan: "ca", ro: "ro", "ro-ro": "ro", ron: "ro", rum: "ro", romanian: "ro", hu: "hu", "hu-hu": "hu", hun: "hu", hungarian: "hu", fi: "fi", "fi-fi": "fi", fin: "fi", finnish: "fi", nb: "nb", "nb-no": "nb", no: "nb", nob: "nb", nor: "nb", norwegian: "nb", da: "da", "da-dk": "da", dan: "da", danish: "da", "fr-be": "fr-be", "fr-ch": "fr-ch", el: "el", "el-gr": "el", ell: "el", gre: "el", greek: "el", id: "id", "id-id": "id", ind: "id", indonesian: "id", ms: "ms", "ms-my": "ms", msa: "ms", zsm: "ms", may: "ms", malay: "ms", sw: "sw", "sw-ke": "sw", "sw-tz": "sw", "sw-cd": "sw", swa: "sw", swh: "sw", swahili: "sw", kiswahili: "sw", ru: "ru", "ru-ru": "ru", rus: "ru", russian: "ru", uk: "uk", "uk-ua": "uk", ukr: "uk", ukrainian: "uk", ar: "ar", ara: "ar", arb: "ar", "ar-sa": "ar", arabic: "ar", vi: "vi", "vi-vn": "vi", vie: "vi", vietnamese: "vi", "vi-vn-x-south": "vi-vn-x-south", "vi-south": "vi-vn-x-south", "vi-x-south": "vi-vn-x-south", ko: "ko", "ko-kr": "ko", kor: "ko", korean: "ko", cmn: "cmn", zh: "cmn", "zh-cn": "cmn", "zh-hans": "cmn", "zh-sg": "cmn", "zh-tw": "cmn", "zh-hant": "cmn", zho: "cmn", chi: "cmn", "cmn-hans": "cmn", "cmn-hant": "cmn", mandarin: "cmn", chinese: "cmn", yue: "yue", "yue-hk": "yue", "zh-hk": "yue", "zh-yue": "yue", "yue-hant": "yue", "yue-hans": "yue", "zh-mo": "yue", cantonese: "yue", tl: "tl", "tl-ph": "tl", tgl: "tl", fil: "tl", "fil-ph": "tl", tagalog: "tl", filipino: "tl", he: "he", heb: "he", iw: "he", "he-il": "he", hebrew: "he", th: "th", tha: "th", "th-th": "th", thai: "th", ja: "ja", jpn: "ja", "ja-jp": "ja", japanese: "ja", lv: "lv", "lv-lv": "lv", lav: "lv", lvs: "lv", latvian: "lv", lt: "lt", "lt-lt": "lt", lit: "lt", lithuanian: "lt", et: "et", "et-ee": "et", est: "et", ekk: "et", estonian: "et", is: "is", "is-is": "is", isl: "is", ice: "is", icelandic: "is", sr: "sr", srp: "sr", "sr-rs": "sr", "sr-latn": "sr", "sr-cyrl": "sr", "sr-latn-rs": "sr", "sr-cyrl-rs": "sr", "sr-me": "sr", serbian: "sr", hr: "hr", hrv: "hr", "hr-hr": "hr", croatian: "hr", bs: "bs", bos: "bs", "bs-ba": "bs", "bs-latn": "bs", "bs-cyrl": "bs", bosnian: "bs", sk: "sk", slk: "sk", slo: "sk", "sk-sk": "sk", slovak: "sk", sl: "sl", slv: "sl", "sl-si": "sl", slovenian: "sl", slovene: "sl", ka: "ka", "ka-ge": "ka", kat: "ka", geo: "ka", georgian: "ka", kk: "kk", "kk-kz": "kk", kaz: "kk", kazakh: "kk", cy: "cy", "cy-gb": "cy", cym: "cy", wel: "cy", welsh: "cy", lb: "lb", "lb-lu": "lb", ltz: "lb", luxembourgish: "lb", letzeburgesch: "lb" };
 const isNode = typeof process !== "undefined" && process.versions != null && process.versions.node != null && typeof window === "undefined";
 
 let ready = null;
@@ -17,11 +17,11 @@ let wasmReady = false;
 let dataBase = new URL("./data/", import.meta.url);
 const loading = new Map();
 // Latin-script languages read Latin text themselves.
-const LATIN = new Set(["es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch"]);
+const LATIN = new Set(["es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "id", "ms", "sw", "lv", "sr", "hr", "bs", "lt", "sk", "sl", "et", "cy", "is", "lb"]);
 // Languages read with another language's data (as the core does): Bhojpuri, Maithili and Magahi
 // with the Hindi data, Belgian and Swiss French with the French word table.
 const TABLE_OF = { bho: "hi", mai: "hi", mag: "hi", "fr-be": "fr", "fr-ch": "fr" };
-const WORD_TABLES = new Set(["ur", "sd", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da"]);
+const WORD_TABLES = new Set(["ur", "sd", "fa", "cmn", "yue", "th", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "he"]);
 const tablesLoaded = new Set();
 
 function canonical(lang) {
@@ -79,7 +79,11 @@ export function init(options = {}) {
   return ready;
 }
 
-/** Load a language's data (fetched from the data directory unless bytes are given). */
+/**
+ * Load a language's data (fetched from the data directory unless bytes are given).
+ * Japanese reads with its dictionary pack `ja.ucd` (8.4 MB, BSD-3-Clause), which is not in
+ * this package: pass its bytes (from the GitHub release), or serve it as `data/ja.ucd`.
+ */
 export async function loadLanguage(lang, bytes) {
   const tag = canonical(lang);
   await init();
@@ -150,6 +154,27 @@ export async function loadWikipron(lang, bytes) {
   await loading.get(key);
 }
 
+/**
+ * Load the optional stress pack of Russian or Ukrainian (`stress-ru`,
+ * `stress-uk`): the stressed syllable of word forms from Wiktionary's
+ * inflection tables, under CC BY-SA 4.0, not Apache-2.0. Like `loadWikipron`, it is not in this
+ * package and never fetched automatically: pass the file's bytes, or place
+ * it in the data directory (checked by SHA-256). Without it the language is
+ * read with uccharan's own list of frequent words and stress rules.
+ */
+export async function loadStress(lang, bytes) {
+  const key = `stress-${canonical(lang)}`;
+  await init();
+  if (bytes) {
+    wasm.loadPack(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
+    return;
+  }
+  if (!loading.has(key)) {
+    loading.set(key, readPack(key).then((b) => wasm.loadPack(b)));
+  }
+  await loading.get(key);
+}
+
 /** True when misaki's dictionaries are loaded for the language. */
 export function hasMisaki(lang) {
   return wasmReady && wasm.hasMisaki(canonical(lang));
@@ -168,9 +193,11 @@ export function languagesFor(text, lang = "en-us") {
   const tag = canonical(lang);
   const need = [tag];
   const english = tag === "en-us" || tag === "en-gb";
-  // Latin-script languages read Latin text themselves.
+  // Latin-script languages read Latin text themselves (Vietnamese reads
+  // foreign words with English, and Greek reads Latin words so; Tagalog
+  // reads English words with American English).
   const latin = LATIN.has(tag);
-  if (!english && !latin && HAS_LATIN.test(text)) need.push("en-gb");
+  if (!english && !latin && HAS_LATIN.test(text)) need.push(tag === "tl" ? "en-us" : "en-gb");
   if (tag !== "hi" && HAS_DEVANAGARI.test(text)) need.push("hi");
   return need;
 }
@@ -372,7 +399,7 @@ export async function transliterate(text, options = {}) {
   wasmReady = true;
   const lang = canonical(options.lang ?? "hi");
   const langs = new Set([lang, "en-gb"]);
-  if (["bho", "mai", "mag"].includes(lang)) langs.add("hi");
+  if (["bho", "mai", "mag", "doi"].includes(lang)) langs.add("hi");
   await Promise.all([...langs].map((l) => loadLanguage(l).catch(() => {})));
   return transliterateRun(text, options);
 }

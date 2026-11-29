@@ -9,28 +9,40 @@ import { LANGUAGE_NAMES } from './models'
 
 /** Page language → the uccharan language whose normaliser writes it out. */
 export const NORMALISER_LANGUAGE: Readonly<Record<string, string>> = {
+  ar: 'ar',
   ca: 'ca',
   cs: 'cs',
   da: 'da',
   de: 'de',
+  el: 'el',
   en: 'en-us',
   es: 'es',
+  fa: 'fa',
   fi: 'fi',
   fr: 'fr',
+  he: 'he',
   hi: 'hi',
   hu: 'hu',
   it: 'it',
+  ko: 'ko',
+  ms: 'ms',
   nl: 'nl',
   no: 'nb',
   pl: 'pl',
   pt: 'pt',
   ro: 'ro',
+  ru: 'ru',
   sv: 'sv',
+  sw: 'sw',
   tr: 'tr',
+  zh: 'cmn',
 }
 
-/** Languages of the cloning models that uccharan has no normaliser for: their text goes to the model as written. */
-export const NOT_NORMALISED = ['ar', 'el', 'fa', 'he', 'ja', 'ko', 'ms', 'ru', 'sw', 'zh'] as const
+/**
+ * Languages of the cloning models whose text goes to the model as written: Japanese needs uccharan's `ja` pack
+ * (8.4 MB), which is not published with the voices.
+ */
+export const NOT_NORMALISED = ['ja'] as const
 
 /** Writes `text` out in words in uccharan language `tag`. */
 export type Normaliser = (text: string, tag: string) => Promise<string>

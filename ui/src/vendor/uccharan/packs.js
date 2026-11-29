@@ -4,6 +4,10 @@ export const PACKS = Object.freeze({
   "sha256": "f43c4166a27da16e50054ad17023a50441ce5ca667fe146e0caa98ad48ba3a32",
   "size": 194839
  },
+ "cmn": {
+  "sha256": "32ef24288c85dbb6d4ed5bf1ff25afacd0d1e406a1024eed671c1356adb862c8",
+  "size": 1699631
+ },
  "cs": {
   "sha256": "9f4da9b8fba91aa9f39270d07dec9a72cee4b8373d3d917191a686a2462bb1c8",
   "size": 77151
@@ -24,6 +28,10 @@ export const PACKS = Object.freeze({
   "sha256": "337e2c2c25c3d1a376f857634c20e2a220bcc91e65876ec58623f2feaf997aac",
   "size": 727189
  },
+ "fa": {
+  "sha256": "fb9ec449eb8d5106aad8e1ce93058e1a0d72cc309f75d66e509b2d32825355d2",
+  "size": 1151366
+ },
  "fi": {
   "sha256": "68b0f8d7f6454db01a4874344e853dac5b5f54e0b9acbabc39d838a9bade2255",
   "size": 136680
@@ -31,6 +39,10 @@ export const PACKS = Object.freeze({
  "fr": {
   "sha256": "f09e6d36ebf29950099d3df4b4587ce9409b68f52085d700b6418ba11ca2dec9",
   "size": 181277
+ },
+ "he": {
+  "sha256": "77073b28ef9b4696b6c0e15a41bc753b5d2cbedb19686284524596489fea7776",
+  "size": 8516
  },
  "hi": {
   "sha256": "970df73a97f846c7089d8794acce6f54f745ffcbfa208b77a5710ad84a2e3a31",
@@ -84,6 +96,10 @@ export const PACKS = Object.freeze({
   "sha256": "0db60d4b4ab24d2e1d373eb185c346631bfd812797dc65a6383ad867b69e9af9",
   "size": 171085
  },
+ "th": {
+  "sha256": "64c3dcb62d4223b4724f8ecff4cd8cb8c0ccefe21099034d8610ee16d38e5dc7",
+  "size": 894982
+ },
  "tr": {
   "sha256": "c52bbb871db4aa0f9df2a4be2b59a109962a316b02a73d156b62165ac76ce35b",
   "size": 230491
@@ -91,6 +107,22 @@ export const PACKS = Object.freeze({
  "ur": {
   "sha256": "acd79fd0c91e2feb76d64115ae24f5e68fc841866381185bc6dfeb36af9f7936",
   "size": 542615
+ },
+ "yue": {
+  "sha256": "1e90bdce5aa293abe6f0b2e9abf09320b87a17f8197b7335277ce13db94d3838",
+  "size": 1272193
+ },
+ "ja": {
+  "sha256": "5f37d145cdd39bbaf6515a262755305074f3b8aca3035fcc0b637edf963d7a06",
+  "size": 8446227
+ },
+ "stress-ru": {
+  "sha256": "20eb24d983ce75ffe6bef09a872d777ae74a4f3ec5987ae241e750e512530daa",
+  "size": 5523390
+ },
+ "stress-uk": {
+  "sha256": "53d85a232af9da0391529742a3648e15175e043f8285dfd4f9cc4f64d1607b89",
+  "size": 2139316
  },
  "wikipron-en-gb": {
   "sha256": "04683c84c64aa3daefe99ab66582e541995cc3cfa2d2e58193c36bf0fdaefb61",
