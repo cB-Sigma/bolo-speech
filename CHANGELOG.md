@@ -6,6 +6,44 @@ aims to follow [Semantic Versioning](https://semver.org/) once it reaches 1.0.
 
 ## [Unreleased]
 
+### Added
+
+- **Phonemes from uccharan 1.1 in 73 languages** (was 39). Piper voices in Greek, Persian, Arabic, Hebrew, Russian,
+  Ukrainian, Kazakh, Georgian, Korean, Mandarin, Vietnamese, Indonesian, Swahili, Serbian, Slovak, Slovenian,
+  Latvian, Estonian, Icelandic, Welsh and Luxembourgish, and Kokoro's Japanese voices, no longer need eSpeak NG;
+  uccharan also reads Malay, Tagalog, Cantonese, Thai, Japanese, Croatian, Bosnian, Lithuanian, Dogri, Bodo, Santali,
+  Manipuri and Kashmiri. Mandarin, Cantonese, Thai, Japanese (8.4 MB), Persian and Hebrew need a pack, downloaded
+  on first use like the others. 114 catalog voices now work without eSpeak NG (69 before). `zh`, `zh-CN` and
+  espeak-ng's `cmn` read as Mandarin, `zh-HK` as Cantonese; `cmn-latn-pinyin`, `fa-latn` and `vi-vn-x-central` stay
+  with eSpeak NG.
+- **21 Piper voices** from rhasspy/piper-voices, fetched as published and converted by bolo (all untested here):
+  `piper-ar-jo-clartts-medium` (CC BY 4.0), `piper-ar-jo-kareem-low` (see dataset licence),
+  `piper-cy-gb-bu-tts-medium` (7 speakers, CC BY), `piper-el-gr-joy-medium` (CC BY-NC 4.0),
+  `piper-el-gr-rapunzelina-medium` (CC0), `piper-et-ee-news-medium` (4 speakers, CC BY),
+  `piper-fa-ir-ganji-medium`, `piper-fa-ir-ganji-adabi-medium` and `piper-fa-ir-reza-ibrahim-medium` (CC0),
+  `piper-fa-ir-magnoliasis-medium` (no licence: its dataset has none; labelled, not for commercial use),
+  `piper-he-il-saspeech-medium` (see dataset licence), `piper-is-is-salka-medium`, `piper-is-is-steinn-medium` and
+  `piper-is-is-ugla-medium` (see dataset licence), `piper-kk-kz-iseke-x-low` and `piper-kk-kz-raya-x-low`
+  (CC BY 4.0), `piper-ko-kr-kss-medium` (CC BY-NC-SA 4.0), `piper-uk-ua-lada-x-low`, `piper-uk-ua-mykyta-high`,
+  `piper-uk-ua-oleksa-high` and `piper-uk-ua-tetiana-high` (Apache-2.0). The Piper voices left out (Japanese, Thai,
+  Lithuanian, pinyin Mandarin, and three early Mandarin and Vietnamese voices without tone symbols) are listed with
+  the reason in models-unsupported.md.
+
+### Changed
+
+- **uccharan 1.1.** The `uccharan` extra (and the MLX and `all` extras) ask for `uccharan>=1.1,<2`; so does the
+  Windows CI job, which still installed 0.6.
+- **Piper voices are routed by their `phoneme_type`.** A voice trained on another phonemiser than eSpeak NG goes to
+  uccharan only where uccharan writes that phoneme set: the Hebrew voice (`phoneme_type: hebrew`) gets uccharan's
+  Hebrew compatible mode, which follows Piper's Hebrew phonemiser, and never eSpeak NG. Lithuanian, Japanese, Thai,
+  pinyin and character (`text`) voices are never sent to uccharan. The catalog option `phoneme_type` says it; for a
+  voice pulled as `piper:<voice>` bolo reads it from the voice's `.onnx.json`. `piper-uk-ua-ukrainian-tts-medium` is
+  such a `text` voice: it stays with eSpeak NG, whose phonemes it did not learn either.
+- **uccharan's stress packs are share-alike.** `uccharan-stress-ru` and `uccharan-stress-uk` (CC BY-SA 4.0, from
+  Wiktionary) are downloaded only when installed with `--accept-license`, like the WikiPron and romanised-text
+  packs. Pack licences are labelled from uccharan's data licences: `ja` BSD-3-Clause, `yue` CC BY 4.0, `th` CC0-1.0
+  and Apache-2.0, the others Apache-2.0.
+
 ## [1.0.2] - 2026-11-22
 
 ### Added

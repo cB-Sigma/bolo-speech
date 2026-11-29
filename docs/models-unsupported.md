@@ -20,6 +20,21 @@ the catalog. Each has the concrete reason and what would change it.
 | --- | --- | --- | --- |
 | MiraTTS on audio.cpp ([YatharthS/MiraTTS](https://huggingface.co/YatharthS/MiraTTS) at `ff750bd7`) | CC-BY-NC-SA-4.0 | 1.6 GB | audio.cpp runs it (`mira_tts` family, experimental there), but only from a GGUF made with audio.cpp's own converter (`tools/community_models/convert_mira_tts.py`, then `audiocpp_gguf --family mira_tts`), and nobody publishes that file: audio.cpp's model repository (`audio-cpp/audio.cpp-gguf`, checked 2026-11-17) has no MiraTTS, and the GGUFs on the Hub (`Mungert/MiraTTS-GGUF`, `mradermacher/MiraTTS-GGUF`, `eugenehp/miratts`) hold only the Qwen2 language model, without the speaker encoder, DAC decoder and upsampler audio.cpp needs. Anyone with the converted folder can still use it: `bolo pull ./dir` with `runtime: audio.cpp`, `family: mira_tts`. A published audio.cpp package would bring it back. |
 
+## Piper voices
+
+Voices of the Piper project ([rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices), checked
+2026-11-29) in languages uccharan 1.1 reads that are not in the catalog. bolo runs Piper voices with phonemes
+from uccharan or eSpeak NG; these were trained on phonemes neither of them writes. `bolo pull piper:<voice>`
+still fetches any of them, but they would not say what they were trained to say.
+
+| voice | licence (voice card) | why it is not in the catalog |
+| --- | --- | --- |
+| `ja_JP-hi_fi_captain-medium` | CC BY-NC-SA 4.0 | `phoneme_type: japanese`, Piper 1.7's own Japanese phonemiser; uccharan's Japanese writes symbols its table lacks (ᵝ, ̞, ̈) and eSpeak NG's Japanese reads kana only. A uccharan profile for that phonemiser would change this. |
+| `th_TH-tsync2-medium` | CC BY-NC-SA 3.0 | `phoneme_type: thai`, Piper 1.8's Thai phonemiser; uccharan's Thai writes tone letters (˥ ˦ ˧ ˨ ˩) the voice's table does not have. |
+| `lt_LT-ingute-medium`, `lt_LT-reginute1-medium` | NewGenLTU Open RAIL-D 1.0; CC-BY-4.0 | `phoneme_type: lithuanian`, Piper's Lithuanian phonemiser with its own stress dictionary; uccharan's Lithuanian follows eSpeak NG's, which is not what they learned. |
+| `zh_CN-chaowen-medium`, `zh_CN-xiao_ya-medium` | CC0; non-commercial (Data Baker) | `phoneme_type: pinyin` (pinyin from g2pW); uccharan and eSpeak NG write IPA. `zh_CN-huayan-medium`, trained on eSpeak NG's `cmn`, is in the catalog. |
+| `zh_CN-huayan-x_low`, `vi_VN-25hours_single-low`, `vi_VN-vivos-x_low` | unknown; unknown; CC BY-NC-SA 4.0 | early Piper voices whose symbol table has no tone numbers: the tones uccharan and eSpeak NG write for Mandarin and Vietnamese would be dropped. `zh_CN-huayan-medium` and `vi_VN-vais1000-medium` are in the catalog. |
+
 ## Full-duplex speech-to-speech
 
 The full-duplex models that run are in the catalog (models.md, "Full-duplex models"). These were looked at and are

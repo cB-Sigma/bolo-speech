@@ -108,10 +108,10 @@ different ports.
 * **Piper voices** run through sherpa-onnx, not the GPL `piper-tts` package
   that speaches depends on (see
   [models.md](models.md#licences-and-the-espeak-ng-question)). Voices in
-  uccharan's 39 languages (English, Hindi and the South Asian languages, Urdu,
-  and Spanish, German, French, Italian, Portuguese, Dutch, Polish and the other
-  European ones) get their phonemes from uccharan; other languages need
-  espeak-ng.
+  uccharan's 73 languages (English, Hindi and the South Asian languages, Urdu,
+  Persian, Arabic, Hebrew, the European languages, Russian, Mandarin, Japanese,
+  Korean, Vietnamese and others; models.md, "Phonemisers") get their phonemes
+  from uccharan; other languages need espeak-ng.
 * **Concurrency.** Requests for the same model are queued and micro-batched
   instead of each taking a model handle; when the queue is full bolo answers
   `429` with `Retry-After`.

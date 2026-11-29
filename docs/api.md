@@ -950,9 +950,8 @@ Text normalisation (on by default) depends on how the voice takes text; see
 models, including Orpheus-family voices on llama.cpp, and plugin voices) get
 uccharan's normalise-only mode when the `uccharan` package is installed: numbers,
 money (`₹`, `Rs.`, lakh/crore), dates, times, phone numbers, units, abbreviations,
-URLs and email addresses written out in words, in English, Hindi and the other
-South Asian languages uccharan reads, Urdu and Sindhi; Latin-script English inside
-Indic text is kept. Since uccharan 0.6.1 the same
+URLs and email addresses written out in words, in each of uccharan 1.1's 73
+languages; Latin-script English inside Indic text is kept. Since uccharan 0.6.1 the same
 holds for its Latin-script languages (Spanish, German, French …): `25 €` is read
 "fünfundzwanzig Euro" for a German voice; since 0.6.2 Sinhala and Sindhi
 numbers are words too, and 0.6.4 reads clock times,
@@ -1049,7 +1048,7 @@ normaliser and the word lists.
 It needs two optional pieces, and bolo never fails a request because one is missing unless that
 request itself said `"on"`:
 
-* uccharan with its transliterator (`uccharan.transliterate`; bolo asks for uccharan 1.0 or a later 1.x release;
+* uccharan with its transliterator (`uccharan.transliterate`; bolo asks for uccharan 1.1 or a later 1.x release;
   0.3.0 and older have none); `capabilities.romanised.available` in `GET /api/v1/info` says what is installed;
 * the language's pack, `xlit-<language>` (uccharan lists Hindi, Marathi, Bengali, Tamil, Telugu,
   Gujarati, Punjabi, Kannada and Malayalam; the installed release decides, see
@@ -2664,7 +2663,7 @@ With API keys, saving pipelines needs `manage` and running them `stt`.
 ## Optional components
 
 Pieces bolo can use but does not require: two phonemisers, **uccharan**
-(Apache-2.0, part of `bolo-speech[all]`; its 39 languages, see
+(Apache-2.0, part of `bolo-speech[all]`; its 73 languages, see
 [models.md](models.md#phonemisers)) and **eSpeak NG**
 (GPL-3.0-or-later, never installed by default; every other language), uccharan's
 language packs, and
@@ -2674,10 +2673,12 @@ Find items by `id`; `kind` is `phonemizer`, `language-pack`, `engine-plugin` or 
 `POST /api/v1/components/uccharan/install` needs no licence acceptance.
 
 The `language-pack` components are uccharan's packs, one per pack the installed uccharan lists
-(35 in uccharan 0.6): `uccharan-de`, `uccharan-en-gb`, `uccharan-kokoro-en-us`, …,
-`uccharan-wikipron-hi`, `uccharan-xlit-hi`. Their items add `size_bytes`, `languages` and
+(43 in uccharan 1.1): `uccharan-de`, `uccharan-en-gb`, `uccharan-cmn`, `uccharan-ja`,
+`uccharan-kokoro-en-us`, …, `uccharan-stress-ru`, `uccharan-wikipron-hi`, `uccharan-xlit-hi`. Their items add `size_bytes`, `languages` and
 `auto_download` (whether bolo fetches the pack by itself the first time a voice needs it: true
-for the Apache-2.0 word tables while the `uccharan_auto_download` setting is on). Such a download
+for the word tables and dictionaries while the `uccharan_auto_download` setting is on). `license` is the
+licence of the pack's data: Apache-2.0, `BSD-3-Clause` for `ja`, `CC BY 4.0` for `yue`, `CC0-1.0 and
+Apache-2.0` for `th`, `CC BY-SA 4.0` for the share-alike packs. Such a download
 is a `pull` job (`model`: the component id) with the usual `job` events, a `component` event
 `installed` and a log line. A pack is downloaded from uccharan's release, checked against the
 SHA-256 that is part of the installed uccharan, kept in uccharan's cache
@@ -2696,8 +2697,9 @@ downloaded into uccharan's cache that this server has not loaded; `DELETE /api/v
 deletes that file (`204`). A pack the server has loaded is removable after a restart; built-in packs, copies
 in `$UCCHARAN_DATA_DIR` and every other kind of component answer `400`.
 
-The `wikipron-*` packs (Wiktionary pronunciations for uccharan's improved mode) and the
-`xlit-*` packs (data for the `romanised` option of text-to-speech) are licensed CC BY-SA 4.0:
+The `wikipron-*` packs (Wiktionary pronunciations for uccharan's improved mode), the
+`xlit-*` packs (data for the `romanised` option of text-to-speech) and the `stress-ru` and `stress-uk`
+packs (stress of Russian and Ukrainian word forms, from Wiktionary) are licensed CC BY-SA 4.0:
 bolo never downloads them on its own, and installing one needs `{"accept_license": true}`
 (`--accept-license` on the command line) like eSpeak NG.
 

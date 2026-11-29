@@ -56,7 +56,8 @@ curl -F model=whisper-tiny-mlx -F file=@sample.wav http://127.0.0.1:8000/v1/audi
 
 Kokoro on MLX reads phonemes that bolo makes itself (uccharan's Kokoro front end, the same as for the sherpa-onnx
 Kokoro voices), so mlx-audio's own front end (misaki, which pulls in spaCy and espeak-ng) is not needed; the Japanese
-and Chinese voices are left out because bolo has no front end for them.
+and Chinese voices are left out (the sherpa-onnx Kokoro voices read Japanese through uccharan 1.1; the MLX entry does
+not offer them yet).
 
 Placement: a model placed on the GPU (`device = "auto"` or `coreml` on a Mac) runs on MLX's GPU stream, one placed on
 the CPU on its CPU stream. When MLX has no Metal device (MLX's Linux CPU wheels, a virtual Mac without one) the model

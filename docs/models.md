@@ -65,7 +65,7 @@ can still be used on the realtime WebSocket through pseudo-streaming; see
 ## The catalog
 
 <!-- BEGIN GENERATED: models -->
-564 models: 261 validated on CPU by the maintainers, 303 untested. 34 more are cloud models (engine `remote`: paid cloud APIs; audio leaves this server; none was run against a real account, see [providers.md](providers.md)).
+585 models: 261 validated on CPU by the maintainers, 324 untested. 34 more are cloud models (engine `remote`: paid cloud APIs; audio leaves this server; none was run against a real account, see [providers.md](providers.md)).
 
 ### Speech to text
 
@@ -597,38 +597,38 @@ can still be used on the realtime WebSocket through pseudo-streaming; see
 | `piper-nl-be-nathalie-medium` | nl | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
 | `piper-pl-pl-gosia-medium` | pl | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
 | `piper-pl-pl-darkman-medium` | pl | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
-| `piper-ru-ru-irina-medium` | ru | realtime | - | 63 MB | Voice: Unknown · needs espeak-ng | **CPU** · RTF 0.233 · first audio 381 ms |
-| `piper-ru-ru-denis-medium` | ru | realtime | - | 63 MB | Voice: CC0-1.0 · needs espeak-ng | untested |
-| `piper-ru-ru-dmitri-medium` | ru | realtime | - | 63 MB | Voice: CC0-1.0 · needs espeak-ng | untested |
-| `piper-ru-ru-ruslan-medium` | ru | realtime | - | 63 MB | See dataset licence: https://creativecommons.org/licenses… ⚠ · needs espeak-ng | untested |
+| `piper-ru-ru-irina-medium` | ru | realtime | - | 63 MB | Voice: Unknown · phonemes: uccharan | **CPU** · RTF 0.233 · first audio 381 ms |
+| `piper-ru-ru-denis-medium` | ru | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
+| `piper-ru-ru-dmitri-medium` | ru | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
+| `piper-ru-ru-ruslan-medium` | ru | realtime | - | 63 MB | See dataset licence: https://creativecommons.org/licenses… ⚠ · phonemes: uccharan | untested |
 | `piper-uk-ua-ukrainian-tts-medium` | uk | realtime | - | 77 MB | Voice: CC0-1.0 · needs espeak-ng | untested |
 | `piper-tr-tr-dfki-medium` | tr | realtime | - | 63 MB | See dataset licence: https://creativecommons.org/licenses… ⚠ · phonemes: uccharan | untested |
 | `piper-tr-tr-fahrettin-medium` | tr | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
-| `piper-ar-jo-kareem-medium` | ar | realtime | - | 63 MB | See dataset licence: https://github.com/AliMokhammad/arab… · needs espeak-ng | untested |
-| `piper-fa-ir-amir-medium` | fa | realtime | - | 64 MB | Voice: CC0-1.0 · needs espeak-ng | untested |
-| `piper-fa-ir-gyro-medium` | fa | realtime | - | 63 MB | See dataset licence: https://github.com/gyroing · needs espeak-ng | untested |
-| `piper-zh-cn-huayan-medium` | zh | realtime | - | 63 MB | Voice: Unknown · needs espeak-ng | **CPU** · RTF 0.047 · first audio 160 ms |
-| `piper-vi-vn-vais1000-medium` | vi | realtime | - | 63 MB | See dataset licence: https://creativecommons.org/licenses… · needs espeak-ng | untested |
-| `piper-id-id-news-tts-medium` | id | realtime | - | 63 MB | See dataset licence: https://www.kaggle.com/code/mpwolke/… · needs espeak-ng | untested |
+| `piper-ar-jo-kareem-medium` | ar | realtime | - | 63 MB | See dataset licence: https://github.com/AliMokhammad/arab… · phonemes: uccharan | untested |
+| `piper-fa-ir-amir-medium` | fa | realtime | - | 64 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
+| `piper-fa-ir-gyro-medium` | fa | realtime | - | 63 MB | See dataset licence: https://github.com/gyroing · phonemes: uccharan | untested |
+| `piper-zh-cn-huayan-medium` | zh | realtime | - | 63 MB | Voice: Unknown · phonemes: uccharan | **CPU** · RTF 0.047 · first audio 160 ms |
+| `piper-vi-vn-vais1000-medium` | vi | realtime | - | 63 MB | See dataset licence: https://creativecommons.org/licenses… · phonemes: uccharan | untested |
+| `piper-id-id-news-tts-medium` | id | realtime | - | 63 MB | See dataset licence: https://www.kaggle.com/code/mpwolke/… · phonemes: uccharan | untested |
 | `piper-sv-se-nst-medium` | sv | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
 | `piper-da-dk-talesyntese-medium` | da | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
 | `piper-no-no-talesyntese-medium` | no | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
 | `piper-fi-fi-harri-medium` | fi | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
 | `piper-cs-cz-jirka-medium` | cs | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
-| `piper-el-gr-rapunzelina-low` | el | realtime | - | 63 MB | Voice: CC0-1.0 · needs espeak-ng | untested |
+| `piper-el-gr-rapunzelina-low` | el | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
 | `piper-hu-hu-anna-medium` | hu | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
 | `piper-ro-ro-mihai-medium` | ro | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
-| `piper-sk-sk-lili-medium` | sk | realtime | - | 63 MB | Voice: CC0-1.0 · needs espeak-ng | untested |
-| `piper-sr-rs-serbski-institut-medium` | sr | realtime | - | 77 MB | See dataset licence: https://creativecommons.org/licenses… ⚠ · needs espeak-ng | untested |
-| `piper-sl-si-artur-medium` | sl | realtime | - | 63 MB | See dataset licence: https://creativecommons.org/licenses… · needs espeak-ng | untested |
+| `piper-sk-sk-lili-medium` | sk | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
+| `piper-sr-rs-serbski-institut-medium` | sr | realtime | - | 77 MB | See dataset licence: https://creativecommons.org/licenses… ⚠ · phonemes: uccharan | untested |
+| `piper-sl-si-artur-medium` | sl | realtime | - | 63 MB | See dataset licence: https://creativecommons.org/licenses… · phonemes: uccharan | untested |
 | `piper-ca-es-upc-ona-medium` | ca | realtime | - | 63 MB | Voice: CC BY-SA 3.0 ES · phonemes: uccharan | untested |
-| `piper-cy-gb-gwryw-gogleddol-medium` | cy | realtime | - | 64 MB | See dataset licence: https://git.techiaith.bangor.ac.uk/d… · needs espeak-ng | untested |
-| `piper-is-is-bui-medium` | is | realtime | - | 77 MB | See dataset licence: http://hdl.handle.net/20.500.12537/104 · needs espeak-ng | untested |
-| `piper-ka-ge-natia-medium` | ka | realtime | - | 63 MB | See LICENSE file · needs espeak-ng | untested |
-| `piper-kk-kz-issai-high` | kk | realtime | - | 128 MB | Voice: CC-BY-4.0 · needs espeak-ng | untested |
-| `piper-lb-lu-marylux-medium` | lb | realtime | - | 63 MB | See dataset licence: http://creativecommons.org/licenses/… ⚠ · needs espeak-ng | untested |
-| `piper-lv-lv-aivars-medium` | lv | realtime | - | 64 MB | Voice: CC0 1.0 Universal · needs espeak-ng | untested |
-| `piper-sw-cd-lanfrica-medium` | sw | realtime | - | 63 MB | See dataset licence: https://lanfrica.com/record/kiswahil… · needs espeak-ng | untested |
+| `piper-cy-gb-gwryw-gogleddol-medium` | cy | realtime | - | 64 MB | See dataset licence: https://git.techiaith.bangor.ac.uk/d… · phonemes: uccharan | untested |
+| `piper-is-is-bui-medium` | is | realtime | - | 77 MB | See dataset licence: http://hdl.handle.net/20.500.12537/104 · phonemes: uccharan | untested |
+| `piper-ka-ge-natia-medium` | ka | realtime | - | 63 MB | See LICENSE file · phonemes: uccharan | untested |
+| `piper-kk-kz-issai-high` | kk | realtime | - | 128 MB | Voice: CC-BY-4.0 · phonemes: uccharan | untested |
+| `piper-lb-lu-marylux-medium` | lb | realtime | - | 63 MB | See dataset licence: http://creativecommons.org/licenses/… ⚠ · phonemes: uccharan | untested |
+| `piper-lv-lv-aivars-medium` | lv | realtime | - | 64 MB | Voice: CC0 1.0 Universal · phonemes: uccharan | untested |
+| `piper-sw-cd-lanfrica-medium` | sw | realtime | - | 63 MB | See dataset licence: https://lanfrica.com/record/kiswahil… · phonemes: uccharan | untested |
 | `piper-ne-np-chitwan-medium` | ne | realtime | - | 63 MB | Voice: CC0-1.0 (dataset, per the voice card) · phonemes: uccharan | **CPU** · RTF 0.070 · first audio 402 ms · round-trip WER 46.2% · round-trip CER 9.3% |
 | `piper-te-in-padmavathi-medium` | te | realtime | - | 64 MB | Voice: CC-BY-4.0 (IndicVoices-R, per the voice card) · phonemes: uccharan | **CPU** · RTF 0.179 · first audio 1294 ms · round-trip WER 15.4% · round-trip CER 2.6% |
 | `piper-te-in-venkatesh-medium` | te | realtime | - | 64 MB | Voice: CC-BY-4.0 (IndicVoices-R, per the voice card) · phonemes: uccharan | **CPU** · RTF 0.211 · first audio 1240 ms · round-trip WER 23.1% · round-trip CER 3.8% |
@@ -640,6 +640,27 @@ can still be used on the realtime WebSocket through pseudo-streaming; see
 | `piper-ur-pk-aegis-female-medium` | ur | realtime | - | 64 MB | Voice: MIT (per the voice card) · phonemes: uccharan | **CPU** · RTF 0.137 · first audio 866 ms · round-trip WER 27.8% · round-trip CER 2.8% |
 | `piper-ta-in-rasa-female-medium` | ta | realtime | - | 64 MB | Voice: CC-BY-4.0 (AI4Bharat Rasa data; third-party voice … · phonemes: uccharan | **CPU** · RTF 0.110 · first audio 487 ms · round-trip WER 0.0% · round-trip CER 0.0% |
 | `piper-ta-in-rasa-male-medium` | ta | realtime | - | 64 MB | Voice: CC-BY-4.0 (AI4Bharat Rasa data; third-party voice … · phonemes: uccharan | **CPU** · RTF 0.147 · first audio 563 ms · round-trip WER 10.0% · round-trip CER 3.1% |
+| `piper-ar-jo-clartts-medium` | ar | realtime | - | 63 MB | Voice: CC BY 4.0 (ClArTTS, per the voice card) · phonemes: uccharan | untested |
+| `piper-ar-jo-kareem-low` | ar | realtime | - | 63 MB | See dataset licence: https://github.com/AliMokhammad/arab… · phonemes: uccharan | untested |
+| `piper-cy-gb-bu-tts-medium` | cy | realtime | - | 77 MB | Voice: CC BY (BU-TTS, techiaith, per the voice card) · phonemes: uccharan | untested |
+| `piper-el-gr-joy-medium` | el | realtime | - | 64 MB | Voice: CC BY-NC 4.0 (non-commercial, per the voice card) ⚠ · phonemes: uccharan | untested |
+| `piper-el-gr-rapunzelina-medium` | el | realtime | - | 63 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
+| `piper-et-ee-news-medium` | et | realtime | - | 77 MB | Voice: CC BY (Speech corpus of Estonian news sentences, M… · phonemes: uccharan | untested |
+| `piper-fa-ir-ganji-medium` | fa | realtime | - | 64 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
+| `piper-fa-ir-ganji-adabi-medium` | fa | realtime | - | 64 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
+| `piper-fa-ir-magnoliasis-medium` | fa | realtime | - | 63 MB | None: the dataset has no licence and no rights to use the… ⚠ · phonemes: uccharan | untested |
+| `piper-fa-ir-reza-ibrahim-medium` | fa | realtime | - | 64 MB | Voice: CC0-1.0 · phonemes: uccharan | untested |
+| `piper-he-il-saspeech-medium` | he | realtime | - | 63 MB | See dataset licence: https://www.openslr.org/134 · phonemes: uccharan | untested |
+| `piper-is-is-salka-medium` | is | realtime | - | 76 MB | See dataset licence: http://hdl.handle.net/20.500.12537/104 · phonemes: uccharan | untested |
+| `piper-is-is-steinn-medium` | is | realtime | - | 76 MB | See dataset licence: http://hdl.handle.net/20.500.12537/104 · phonemes: uccharan | untested |
+| `piper-is-is-ugla-medium` | is | realtime | - | 76 MB | See dataset licence: http://hdl.handle.net/20.500.12537/104 · phonemes: uccharan | untested |
+| `piper-kk-kz-iseke-x-low` | kk | realtime | - | 28 MB | Voice: CC-BY-4.0 · phonemes: uccharan | untested |
+| `piper-kk-kz-raya-x-low` | kk | realtime | - | 28 MB | Voice: CC-BY-4.0 · phonemes: uccharan | untested |
+| `piper-ko-kr-kss-medium` | ko | realtime | - | 63 MB | See dataset licence: https://creativecommons.org/licenses… ⚠ · phonemes: uccharan | untested |
+| `piper-uk-ua-lada-x-low` | uk | realtime | - | 21 MB | Voice: Apache-2.0 · phonemes: uccharan | untested |
+| `piper-uk-ua-mykyta-high` | uk | realtime | - | 114 MB | Voice: Apache-2.0 · phonemes: uccharan | untested |
+| `piper-uk-ua-oleksa-high` | uk | realtime | - | 114 MB | Voice: Apache-2.0 · phonemes: uccharan | untested |
+| `piper-uk-ua-tetiana-high` | uk | realtime | - | 114 MB | Voice: Apache-2.0 · phonemes: uccharan | untested |
 
 #### External TTS server: llama-server
 
@@ -3292,7 +3313,8 @@ vocoder is called 400 times per second of audio, so the time goes to ONNX Runtim
 
 **Kitten TTS 2 Pico and Mini in process** (`kitten-tts-2-pico-onnx`, `kitten-tts-2-mini-onnx`, KittenML, Apache-2.0):
 Pico has one 8 MB int8 graph per language (8 languages, 30 voices), Mini one 83 MB graph for 16 languages (bolo offers
-15: Japanese needs misaki's Japanese front end, which bolo does not have). Both read Kokoro's phoneme ids with an end
+15: Japanese reads misaki's Japanese symbols; uccharan 1.1 writes them, and the Kokoro Japanese voices use it, but
+Kitten's Japanese is not offered yet). Both read Kokoro's phoneme ids with an end
 token and a style row per input length from each voice's pack. Kitten's own front end (kittenml) is misaki for
 English and misaki's eSpeak NG conversion for the other languages, through the GPL `phonemizer` package and PyTorch;
 bolo gives the same kind of phonemes without either: uccharan's `kokoro` profile where it covers the language (English,
@@ -3670,36 +3692,59 @@ sherpa-onnx 2.x expects the caller to supply them. bolo has two phonemisers:
 
 | Phonemiser | Licence | Covers | How it gets there |
 | --- | --- | --- | --- |
-| **uccharan** (default) | Apache-2.0 | Piper and Mimic 3 voices in uccharan's 39 languages (below); Kokoro voices in English (US, British), Spanish, French, Italian, Brazilian Portuguese and Hindi; Kitten and Matcha (US English). For Kokoro English it is a port of misaki, the front end Kokoro was trained with, with misaki's dictionaries | `bolo-speech[uccharan]` (uccharan 1.0 or a later 1.x release), part of `bolo-speech[all]` and the Docker image; `bolo components install uccharan` |
+| **uccharan** (default) | Apache-2.0 | Piper and Mimic 3 voices in uccharan's 73 languages (below); Kokoro voices in English (US, British), Spanish, French, Italian, Brazilian Portuguese, Hindi and Japanese; Kitten and Matcha (US English). For Kokoro English it is a port of misaki, the front end Kokoro was trained with, with misaki's dictionaries; for Kokoro Japanese it writes misaki's Japanese symbols | `bolo-speech[uccharan]` (uccharan 1.1 or a later 1.x release), part of `bolo-speech[all]` and the Docker image; `bolo components install uccharan` |
 | **espeak-ng** | GPL-3.0-or-later | every language espeak-ng has | optional component, never installed by default (next section) |
 
-uccharan phonemises **English** (US `en-us`, British `en-gb`), **Hindi** and the other South Asian
-languages (Bengali, Marathi, Telugu, Nepali, Kannada, Tamil, Malayalam, Assamese, Gujarati,
-Bhojpuri, Maithili, Magahi, Punjabi, Odia, Konkani, Sinhala, Sanskrit), **Urdu** and **Sindhi**, and
-**Spanish** (Spain), **German**, **Dutch**, **French** (also Belgian `fr-be` and Swiss `fr-ch`),
-**Italian**, **Portuguese** (Brazil `pt-br`, Portugal `pt`), **Polish**, **Turkish**, **Czech**,
-**Swedish**, **Catalan**, **Romanian**, **Hungarian**, **Finnish**, **Norwegian Bokmål** and
-**Danish**. A voice's language is matched by its espeak-ng voice name or its language tag: `es`
+uccharan 1.1 phonemises 73 languages: **English** (US `en-us`, British `en-gb`), **Hindi** and the
+other South Asian languages (Bengali, Marathi, Telugu, Nepali, Kannada, Tamil, Malayalam, Assamese,
+Gujarati, Bhojpuri, Maithili, Magahi, Punjabi, Odia, Konkani, Sinhala, Sanskrit, Dogri, Bodo,
+Santali, Manipuri, Kashmiri), **Urdu**, **Sindhi**, **Persian**, **Arabic** and **Hebrew**; **Spanish**
+(Spain), **German**, **Dutch**, **French** (also Belgian `fr-be` and Swiss `fr-ch`), **Italian**,
+**Portuguese** (Brazil `pt-br`, Portugal `pt`), **Polish**, **Turkish**, **Czech**, **Slovak**,
+**Slovenian**, **Serbian**, **Croatian**, **Bosnian**, **Swedish**, **Norwegian Bokmål**, **Danish**,
+**Icelandic**, **Finnish**, **Estonian**, **Latvian**, **Lithuanian**, **Catalan**, **Romanian**,
+**Hungarian**, **Greek**, **Welsh** and **Luxembourgish**; **Russian**, **Ukrainian**, **Kazakh** and
+**Georgian**; **Mandarin** (`cmn`), **Cantonese** (`yue`), **Japanese**, **Korean**, **Vietnamese**
+(Northern `vi`, Southern `vi-vn-x-south`), **Thai**, **Indonesian**, **Malay**, **Tagalog** and
+**Swahili**. A voice's language is matched by its espeak-ng voice name or its language tag: `es`
 and `es-ES` are `es`; `pt-br` / `pt-BR` are `pt-br`; `fr-fr` is `fr`; `no` and `nb` are `nb`;
-`en-gb-x-rp` is `en-gb`; Piper's Flemish voices (espeak-ng `nl`) are `nl`. Spanish outside Spain
-(espeak-ng `es-419`, Piper's `es_MX` and `es_AR` voices), Canadian French, Mandarin (`cmn`),
-Russian and the rest stay with espeak-ng.
+`en-gb-x-rp` is `en-gb`; Piper's Flemish voices (espeak-ng `nl`) are `nl`; `zh`, `zh-CN` and
+espeak-ng's `cmn` are `cmn`, `zh-HK` is `yue`. Spanish outside Spain (espeak-ng `es-419`, Piper's
+`es_MX` and `es_AR` voices), Canadian French, espeak-ng's romanised voices (`cmn-latn-pinyin`,
+`fa-latn`), Central Vietnamese (`vi-vn-x-central`) and the languages uccharan does not have (Basque,
+Armenian, Bulgarian …) stay with espeak-ng.
+
+**Piper voices of another phonemiser.** A Piper voice's `.onnx.json` names the phonemiser it was
+trained on (`phoneme_type`; `espeak` when it names none). bolo sends a voice to uccharan only when
+uccharan writes that phoneme set: espeak-ng's, and Piper's Hebrew phonemiser (`phoneme_type:
+hebrew`), which uccharan's Hebrew compatible mode follows. The catalog says it with the option
+`phoneme_type`; for a voice pulled as `piper:<voice>`, bolo reads it from the voice's file.
+`piper-he-il-saspeech-medium` is read by uccharan's Hebrew and never by espeak-ng, whose Hebrew is
+not what the voice learned. uccharan does not publish the vowel-point model Piper's phonemiser runs
+(`diac-he`: its training text has no licence), so unpointed Hebrew is read by uccharan's rules:
+15.4 % phoneme error against Piper's phonemiser on 2,000 held-out sentences, uccharan's own figure
+(3.5 % with a `diac-he` pack built yourself and loaded into uccharan). Piper's Lithuanian
+(`lithuanian`), Japanese (`japanese`), Thai (`thai`) and pinyin Mandarin (`pinyin`) voices and its
+character voices (`text`) are not uccharan's; those not in the catalog are listed, with the reason,
+in [models-unsupported.md](models-unsupported.md#piper-voices).
 
 With the default setting (`phonemizer = "auto"`) a voice uses uccharan when uccharan covers its
-language, and espeak-ng otherwise. That makes **69 catalog voices work without espeak-ng** (all
-Piper voices in the languages above: 12 US English, 6 British English, 3 each Hindi, German, French,
-Nepali and Telugu, 2 each Spanish, Italian, Polish, Turkish, Urdu, Malayalam and Tamil, and Danish,
-Dutch, Flemish, Norwegian, Swedish, Finnish, Czech, Hungarian, Romanian, Catalan, Brazilian and
-European Portuguese, Marathi and Bengali; the Mimic 3 voices in Bengali, Gujarati and Nepali; the 4
-KittenTTS models; Matcha English) plus Kokoro's English, Spanish, French, Italian, Portuguese and Hindi
-voices. The other 24 phoneme-based voices (Piper voices in Russian, Ukrainian, Arabic, Persian, Greek,
-Mexican and Argentinian Spanish, Mandarin and others, and Kokoro Japanese) need espeak-ng. The table is
-code (`uccharan_tag` and `UCCHARAN_SUPPORT` in `server/src/bolo/text/phonemize.py`); a uccharan older
-than 0.6 is used only for the languages it has.
+language, and espeak-ng otherwise. That makes **114 catalog voices work without espeak-ng** (every
+Piper voice in the languages above, the Mimic 3 voices in Bengali, Gujarati and Nepali, the 4
+KittenTTS models and Matcha English) plus Kokoro's English, Spanish, French, Italian, Portuguese,
+Hindi and Japanese voices. The other 3 phoneme-based voices need espeak-ng: Piper's Mexican and
+Argentinian Spanish voices, and `piper-uk-ua-ukrainian-tts-medium`, whose `phoneme_type` is `text`
+(it was trained on letters, so espeak-ng's phonemes are not what it learned either). The table is
+code (`uccharan_tag`, `UCCHARAN_SUPPORT` and `PIPER_PHONEME_TYPES` in
+`server/src/bolo/text/phonemize.py`); an older uccharan is used only for the languages it has.
 
-**Language packs.** uccharan's wheel carries American English and Hindi. The word table of every
-other language, British English and Kokoro's English dictionaries are packs (`de.ucd`, `en-gb.ucd`,
-`kokoro-en-us.ucd` …, 46 KB to 2.1 MB) attached to uccharan's GitHub release. **bolo downloads a pack
+**Language packs.** uccharan's wheel carries American English and Hindi, and the rules of most other
+languages. The word tables of the languages that have one (most European languages, Urdu, Sindhi,
+Persian, Hebrew), the dictionaries of Mandarin, Cantonese, Thai and Japanese, British English and
+Kokoro's English dictionaries are packs (`de.ucd`, `cmn.ucd`, `en-gb.ucd`, `kokoro-en-us.ucd` …, 3 KB
+to 8.4 MB, Japanese the largest) attached to uccharan's GitHub release. Greek, Russian, Ukrainian,
+Korean, Arabic and most other languages added in 1.0 and 1.1 need none, apart from British English
+for Latin-script words in a language written in another script, and in Vietnamese. **bolo downloads a pack
 the first time a voice needs it**: the download shows as a `pull` job (`GET /api/v1/jobs`, the
 events stream) and in the log, is checked against the SHA-256 the installed uccharan lists for it,
 and lands in uccharan's cache (`~/.cache/uccharan/<version>/`, or `$XDG_CACHE_HOME/uccharan/…`),
@@ -3714,10 +3759,16 @@ where uccharan checks it again when it loads it. Each download happens once per 
 * Offline machines: `python -m uccharan.packs --dir DIR de fr` on a machine with network (or take the
   files from the release page), copy `DIR` over and name it in `UCCHARAN_DATA_DIR`.
 * Every pack is listed as a component, `uccharan-<pack>`, with its size and licence
-  (`bolo components list`, `bolo doctor`, `GET /api/v1/components`): 35 in uccharan 0.6.
-* The **CC BY-SA 4.0** packs, `uccharan-wikipron-*` (Wiktionary pronunciations for improved mode)
-  and `uccharan-xlit-*` (romanised text, below), are never downloaded automatically, only when you
-  install them with `--accept-license` (`"accept_license": true` over HTTP).
+  (`bolo components list`, `bolo doctor`, `GET /api/v1/components`): 43 in uccharan 1.1. The
+  licence is uccharan's for the pack's data: Apache-2.0, except `ja` (BSD-3-Clause, NAIST-jdic
+  through Open JTalk), `yue` (CC BY 4.0, rime-cantonese) and `th` (CC0-1.0 word list, Apache-2.0
+  respellings). All of these are downloaded on first use.
+* The **CC BY-SA 4.0** packs, `uccharan-wikipron-*` (Wiktionary pronunciations for improved mode),
+  `uccharan-xlit-*` (romanised text, below) and `uccharan-stress-ru` / `uccharan-stress-uk` (the stress
+  of Russian and Ukrainian word forms from Wiktionary, for words outside uccharan's own list; the
+  Ukrainian one in improved mode only), are never downloaded automatically, only when you install
+  them with `--accept-license` (`"accept_license": true` over HTTP). Without `stress-ru`, Russian
+  words outside uccharan's list get their stress from its rules.
 
 While bolo runs it sets `UCCHARAN_OFFLINE=1` in its own process, so uccharan never downloads
 anything behind bolo's back; the packs bolo fetched are the ones uccharan reads.
@@ -3743,12 +3794,12 @@ its voice in `phonemizers` (`[{id, available, default, note}]`; for Kokoro per v
 uccharan is also bolo's text normaliser, apart from phonemes. For voices that read text themselves
 (`tts-server` models, Orpheus-family voices on llama.cpp, plugin voices) its normalise-only mode
 writes numbers, money, dates, times, phone numbers, units, abbreviations, URLs and email addresses
-out in words in the voice's language: English, Hindi and the other South Asian languages, Urdu,
-Sindhi and, since uccharan 0.6.1, its Latin-script
-languages too (Spanish, German, French, …; also currency signs, the decimal comma and letters of
-foreign names). uccharan 0.6.0 read digits in English in those languages and 0.6.1 wrote Sinhala
-and Sindhi numbers as lookup keys that are no words (0.6.2 writes words; 0.6.4, the minimum `bolo-speech[uccharan]`
-asks for, also reads clock times, ordinals and dates and puts currency words in the plural); bolo asks the installed uccharan to write out a few numbers in the
+out in words in the voice's language: all 73 of uccharan 1.1's languages (English, Hindi and the
+other South Asian languages, Urdu and Sindhi; since uccharan 0.6.1 its Latin-script languages, with
+currency signs, the decimal comma and letters of foreign names; the languages added in 1.0 and 1.1).
+uccharan 0.6.0 read digits in English in the Latin-script languages and 0.6.1 wrote Sinhala
+and Sindhi numbers as lookup keys that are no words (0.6.2 writes words; 0.6.4 also reads clock
+times, ordinals and dates and puts currency words in the plural); bolo asks the installed uccharan to write out a few numbers in the
 language and, when they do not come back as words of the language's script, gives those text
 voices its own light normaliser (digits left for the voice). Voices that read phonemes
 are not affected: uccharan's phonemiser reads numbers, dates and money in every one of its
@@ -3766,7 +3817,7 @@ kind of voice (phonemes, text, characters) because it runs first.
 | --- | --- |
 | Modes | `off` (the default), `auto` (when the voice speaks an Indian language and at least 60 % of the letters are Latin), `on` |
 | Where it is set | per request (`romanised` in `/v1/audio/speech`, `?romanised=` on the TTS WebSocket, `session.audio.output.romanised`, `audio.romanised` in chat completions, `romanised` on a telephony agent, `bolo speak --romanised`); per model (`PUT /api/v1/models/{id}/settings` with `{"romanised": "auto"}`, or the catalog option `romanised`); server-wide (the `romanised` setting) |
-| What it needs | uccharan with its transliterator (bolo asks for 0.6) and the language's pack |
+| What it needs | uccharan with its transliterator (bolo asks for 1.1) and the language's pack |
 | Packs | `xlit-<language>`; uccharan lists Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Punjabi, Kannada and Malayalam. **CC BY-SA 4.0** (built from the Dakshina and Aksharantar word lists), unlike uccharan itself (Apache-2.0), so a pack is only installed on request: `bolo components install uccharan-xlit-hi --accept-license`, the console's Components screen, `bolo pull uccharan-xlit-hi --accept-license`, or `python -m uccharan.packs xlit-hi` |
 | When something is missing | the text is spoken as written and the request's trace says what is missing and how to install it; only a request that itself says `"romanised": "on"` is refused (`424 component_missing`) |
 

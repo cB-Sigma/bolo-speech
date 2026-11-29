@@ -12,7 +12,7 @@
 
 Building behind a proxy or with a registry mirror: `--build-arg PYTHON_IMAGE=mirror.gcr.io/library/python:3.12-slim`
 replaces the base image. Wheels placed in `deploy/wheels/` are installed in preference to the package index (for a
-package that is not published yet, or an offline build). uccharan 0.6 comes from PyPI; build with
+package that is not published yet, or an offline build). uccharan comes from PyPI; build with
 `--build-arg EXTRAS=sherpa,faster-whisper,moonshine,av,wyoming` to leave it out (Piper voices then need eSpeak NG).
 
 All of them keep models in a volume (`BOLO_DATA_DIR`) and bind the HTTP port.
@@ -31,8 +31,8 @@ location / {
 }
 ```
 
-uccharan (Apache-2.0) is in the CPU image: Piper, Kitten and Kokoro voices in its 39 languages work as they are; a
-language's word table is downloaded from uccharan's release the first time a voice needs it (set
+uccharan (Apache-2.0) is in the CPU image: Piper, Kitten and Kokoro voices in its 73 languages work as they are; a
+language's word table or dictionary is downloaded from uccharan's release the first time a voice needs it (set
 `BOLO_UCCHARAN_AUTO_DOWNLOAD=false` to refuse, and mount packs fetched with `python -m uccharan.packs --dir` at a path
 named in `UCCHARAN_DATA_DIR` for an offline host).
 eSpeak NG (GPL-3.0-or-later) is not in the images by default; voices in other languages need it. Build with
