@@ -8,6 +8,15 @@ aims to follow [Semantic Versioning](https://semver.org/) once it reaches 1.0.
 
 ### Added
 
+- **Inworld Voice Isolator** (inworld/voice-isolator, Apache-2.0) under the denoise task, in moonbox-dev's ONNX
+  exports on ONNX Runtime: `inworld-voice-isolator` (offline, int8 weights), `inworld-voice-isolator-fp16` (offline,
+  fp16 weights) and `inworld-voice-isolator-realtime` (causal, 20 ms look-ahead, fp16 weights; **needs a GPU for
+  live use**: moonbox-dev measured real-time factor 9.3 on a CPU and kept up on an RTX 3080 laptop GPU only with
+  80 ms steps). New ONNX Runtime kinds `voice_isolator_onnx` and `voice_isolator_realtime_onnx`; the offline kind
+  enhances whole recordings only. On a 4-vCPU Xeon without a GPU: 5.1 to 5.9 s per second of audio with 4 threads,
+  about 7 GB of memory (offline) and 4.6 GB (realtime), 540 ms per 80 ms piece of a live stream; at strength 0.5
+  whisper-base's WER on four noises at 5 dB fell from 12.3 % to 6.4-7.5 % (gtcrn-simple 10.1 %). models.md,
+  "Inworld Voice Isolator".
 - **`parakeet-redux`: Moondream's Parakeet Redux** (moondream/parakeet-redux, CC BY 4.0: credit Moondream and
   NVIDIA), parakeet-tdt-0.6b-v3 with a ternary (1.58-bit) encoder, 25 European languages, through sherpa-onnx's int8
   export (csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int8). ONNX Runtime has no ternary kernel, so the

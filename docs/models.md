@@ -65,7 +65,7 @@ can still be used on the realtime WebSocket through pseudo-streaming; see
 ## The catalog
 
 <!-- BEGIN GENERATED: models -->
-586 models: 262 validated on CPU by the maintainers, 324 untested. 34 more are cloud models (engine `remote`: paid cloud APIs; audio leaves this server; none was run against a real account, see [providers.md](providers.md)).
+589 models: 265 validated on CPU by the maintainers, 324 untested. 34 more are cloud models (engine `remote`: paid cloud APIs; audio leaves this server; none was run against a real account, see [providers.md](providers.md)).
 
 ### Speech to text
 
@@ -1023,6 +1023,14 @@ can still be used on the realtime WebSocket through pseudo-streaming; see
 | id | languages | tier | streaming | download | licence | validated |
 | --- | --- | --- | --- | --- | --- | --- |
 | `metricgan-plus` | - | balanced | - | 8 MB | Apache-2.0 | **CPU** · RTF 0.006 |
+
+#### Inworld Voice Isolator
+
+| id | languages | tier | streaming | download | licence | validated |
+| --- | --- | --- | --- | --- | --- | --- |
+| `inworld-voice-isolator` | - | accuracy | - | 67 MB | Apache-2.0 | **CPU** · RTF 5.480 |
+| `inworld-voice-isolator-fp16` | - | accuracy | - | 129 MB | Apache-2.0 | **CPU** · RTF 5.100 |
+| `inworld-voice-isolator-realtime` | - | realtime | - | 117 MB | Apache-2.0 | **CPU** · RTF 5.900 |
 
 ### Language identification
 
@@ -2820,6 +2828,42 @@ best strength left more than three quarters of the errors (`measured.wer_ratio`
 above 0.75 in the catalog: DeepFilterNet 3, RNNoise, `demucs-valentini-nc`)
 last. Measure on your own audio before turning denoising on for a model or
 the server.
+
+### Inworld Voice Isolator
+
+Inworld Voice Isolator v1 ([inworld/voice-isolator](https://huggingface.co/inworld/voice-isolator); its card:
+"Code and weights are Apache-2.0") is a 48 kHz band-split network with attention and Mamba along time and across
+bands that keeps the voice and removes noise, music, other voices and the late room tail. bolo runs moonbox-dev's
+ONNX exports (Apache-2.0) with ONNX Runtime; the STFT, the windows and the streaming around the graph are NumPy
+(`server/src/bolo/engines/voice_isolator.py`, adapted from moonbox-dev's `pipeline.py`; on a 7 s clip bolo's
+output is bit-identical to it).
+
+* `inworld-voice-isolator` (int8 weights, 67 MB) and `inworld-voice-isolator-fp16` (129 MB): the offline
+  checkpoint. Every frame sees its whole 8 s window, so they enhance whole recordings, not live streams.
+* `inworld-voice-isolator-realtime` (fp16 weights, 117 MB): the causal checkpoint, 20 ms of look-ahead, output
+  63 ms behind the input. **It needs a GPU for live use.** Each network step costs about the same whatever its
+  length: moonbox-dev measured real-time factor 0.74 with 80 ms steps on an RTX 3080 laptop GPU (2.33 with 20 ms
+  steps), and 9.3 on the CPU with 40 ms steps. bolo steps 80 ms at a time (`block_frames: 8`).
+
+Measured on a 4-vCPU Xeon (AVX-512 VNNI, 15 GB, no GPU), otherwise idle, 2026-11-29
+(docs/measurements/denoise-inworld.json). Word error rate of `whisper-base` through
+`server/tools/measure_denoise.py`, on a part of the comparison above (the two samples with white, pink, applause
+and train noise at 5 dB SNR; mean of the four); SI-SDR of en-long against the clean clip, same noises; speed with
+4 threads, wall clock per second of audio:
+
+| denoiser | WER on / 0.5 (off 12.3 %) | clean, on (off 2.1 %) | SI-SDR (noisy 4.2 dB) | s per s of audio | memory |
+| --- | --- | --- | --- | --- | --- |
+| `gtcrn-simple` | 15.4 % / 10.1 % | 0 % | - | - | - |
+| `deepfilternet3` | - | - | 9.7 dB | 0.19 | - |
+| `inworld-voice-isolator` | 14.4 % / 7.5 % | 0 % | 12.2 dB | 5.5 | about 7 GB |
+| `inworld-voice-isolator-fp16` | 13.3 % / 7.5 % | 0 % | 12.2 dB | 5.1 | about 7 GB |
+| `inworld-voice-isolator-realtime` | 15.4 % / 6.4 % | 4.3 % | 8.2 dB | 5.9 | about 4.6 GB |
+
+At strength 0.5 all three did better for Whisper than GTCRN; at full strength none helped it (as with most
+denoisers above). The offline checkpoint gave the cleanest audio by SI-SDR. On this CPU all of them are five to
+six times slower than real time, and the realtime checkpoint's live stream took 540 ms per 80 ms piece (296 ms per
+20 ms piece): it cannot keep up with a live stream without a GPU. Only 47 words per condition: a difference of
+2 points is one word.
 
 ## Language identification
 

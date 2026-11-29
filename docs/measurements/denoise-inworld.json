@@ -1,0 +1,419 @@
+{
+ "description": "Inworld Voice Isolator (inworld/voice-isolator, Apache-2.0) in moonbox-dev's ONNX exports, run by bolo.engines.voice_isolator, against gtcrn-simple and deepfilternet3.",
+ "hardware": "4 vCPU x86_64 (Intel(R) Xeon(R) Processor @ 2.10GHz, AVX-512 VNNI), 15 GB RAM, no GPU; otherwise idle",
+ "date": "2026-11-29",
+ "software": "bolo 1.1.0+ (main), onnxruntime 1.32.0, sherpa-onnx 2.0.3, numpy 2",
+ "wer": {
+  "tool": "server/tools/measure_denoise.py --recognisers whisper-base --conditions clean,white@5dB,pink@5dB,applause@5dB,train@5dB (through POST /v1/audio/transcriptions with denoise)",
+  "runs": {
+   "off": {
+    "whisper-base": {
+     "clean": {
+      "off": 0.021
+     },
+     "white@5dB": {
+      "off": 0.298
+     },
+     "pink@5dB": {
+      "off": 0.064
+     },
+     "applause@5dB": {
+      "off": 0.043
+     },
+     "train@5dB": {
+      "off": 0.085
+     }
+    }
+   },
+   "gtcrn-simple": {
+    "whisper-base": {
+     "clean": {
+      "on": 0.0,
+      "half": 0.0
+     },
+     "white@5dB": {
+      "on": 0.319,
+      "half": 0.149
+     },
+     "pink@5dB": {
+      "on": 0.128,
+      "half": 0.085
+     },
+     "applause@5dB": {
+      "on": 0.085,
+      "half": 0.106
+     },
+     "train@5dB": {
+      "on": 0.085,
+      "half": 0.064
+     }
+    }
+   },
+   "inworld-voice-isolator": {
+    "whisper-base": {
+     "clean": {
+      "on": 0.0,
+      "half": 0.0
+     },
+     "white@5dB": {
+      "on": 0.319,
+      "half": 0.128
+     },
+     "pink@5dB": {
+      "on": 0.149,
+      "half": 0.064
+     },
+     "applause@5dB": {
+      "on": 0.064,
+      "half": 0.064
+     },
+     "train@5dB": {
+      "on": 0.043,
+      "half": 0.043
+     }
+    }
+   },
+   "inworld-voice-isolator-fp16": {
+    "whisper-base": {
+     "clean": {
+      "on": 0.0,
+      "half": 0.0
+     },
+     "white@5dB": {
+      "on": 0.319,
+      "half": 0.128
+     },
+     "pink@5dB": {
+      "on": 0.106,
+      "half": 0.085
+     },
+     "applause@5dB": {
+      "on": 0.064,
+      "half": 0.064
+     },
+     "train@5dB": {
+      "on": 0.043,
+      "half": 0.021
+     }
+    }
+   },
+   "inworld-voice-isolator-realtime": {
+    "whisper-base": {
+     "clean": {
+      "on": 0.043,
+      "half": 0.0
+     },
+     "white@5dB": {
+      "on": 0.255,
+      "half": 0.149
+     },
+     "pink@5dB": {
+      "on": 0.085,
+      "half": 0.064
+     },
+     "applause@5dB": {
+      "on": 0.191,
+      "half": 0.043
+     },
+     "train@5dB": {
+      "on": 0.085,
+      "half": 0.0
+     }
+    }
+   }
+  },
+  "mean_of_4_noisy": {
+   "off": {
+    "off": 0.1225
+   },
+   "gtcrn-simple": {
+    "on": 0.1542,
+    "half": 0.101
+   },
+   "inworld-voice-isolator": {
+    "on": 0.1437,
+    "half": 0.0747
+   },
+   "inworld-voice-isolator-fp16": {
+    "on": 0.133,
+    "half": 0.0745
+   },
+   "inworld-voice-isolator-realtime": {
+    "on": 0.154,
+    "half": 0.064
+   }
+  }
+ },
+ "si_sdr_and_speed": {
+  "method": "en-long (11.8 s) mixed with white, pink, applause and train noise at 5 dB SNR (16 kHz), each enhanced whole through the loaded model (bolo core), resampled back to 16 kHz; SI-SDR against the clean clip; rtf_wall and rtf_cpu are wall-clock and process CPU seconds per second of audio with 4 threads; peak_rss_mb is the whole process (whisper-base included)",
+  "results": {
+   "off": {
+    "model": "off",
+    "threads": 4,
+    "audio_s": 47.3,
+    "peak_rss_mb": 1027,
+    "si_sdr_off_mean": 4.21,
+    "wer_off_mean": 0.0903,
+    "rows": [
+     {
+      "noise": "white",
+      "si_sdr_off": 4.19,
+      "wer_off": 0.1389
+     },
+     {
+      "noise": "pink",
+      "si_sdr_off": 4.28,
+      "wer_off": 0.0833
+     },
+     {
+      "noise": "applause",
+      "si_sdr_off": 4.19,
+      "wer_off": 0.0556
+     },
+     {
+      "noise": "train",
+      "si_sdr_off": 4.2,
+      "wer_off": 0.0833
+     }
+    ]
+   },
+   "deepfilternet3": {
+    "model": "deepfilternet3",
+    "threads": 4,
+    "audio_s": 47.3,
+    "peak_rss_mb": 1087,
+    "rtf_wall": 0.193,
+    "rtf_cpu": 0.386,
+    "si_sdr_on_mean": 9.73,
+    "si_sdr_off_mean": 4.21,
+    "wer_off_mean": 0.0903,
+    "wer_on_mean": 0.2361,
+    "wer_half_mean": 0.0695,
+    "rows": [
+     {
+      "noise": "white",
+      "si_sdr_off": 4.19,
+      "cpu_s": 4.6,
+      "wall_s": 2.31,
+      "si_sdr_on": 9.47,
+      "wer_off": 0.1389,
+      "wer_on": 0.3056,
+      "wer_half": 0.1111
+     },
+     {
+      "noise": "pink",
+      "si_sdr_off": 4.28,
+      "cpu_s": 4.59,
+      "wall_s": 2.32,
+      "si_sdr_on": 6.74,
+      "wer_off": 0.0833,
+      "wer_on": 0.1389,
+      "wer_half": 0.0556
+     },
+     {
+      "noise": "applause",
+      "si_sdr_off": 4.19,
+      "cpu_s": 4.46,
+      "wall_s": 2.21,
+      "si_sdr_on": 13.24,
+      "wer_off": 0.0556,
+      "wer_on": 0.1667,
+      "wer_half": 0.0556
+     },
+     {
+      "noise": "train",
+      "si_sdr_off": 4.2,
+      "cpu_s": 4.58,
+      "wall_s": 2.28,
+      "si_sdr_on": 9.45,
+      "wer_off": 0.0833,
+      "wer_on": 0.3333,
+      "wer_half": 0.0556
+     }
+    ]
+   },
+   "inworld-voice-isolator": {
+    "model": "inworld-voice-isolator",
+    "threads": 4,
+    "audio_s": 47.3,
+    "peak_rss_mb": 7987,
+    "rtf_wall": 5.479,
+    "rtf_cpu": 20.965,
+    "si_sdr_on_mean": 12.15,
+    "si_sdr_off_mean": 4.21,
+    "wer_off_mean": 0.0903,
+    "wer_on_mean": 0.0625,
+    "wer_half_mean": 0.0556,
+    "rows": [
+     {
+      "noise": "white",
+      "si_sdr_off": 4.19,
+      "cpu_s": 239.11,
+      "wall_s": 62.66,
+      "si_sdr_on": 11.43,
+      "wer_off": 0.1389,
+      "wer_on": 0.1667,
+      "wer_half": 0.0833
+     },
+     {
+      "noise": "pink",
+      "si_sdr_off": 4.28,
+      "cpu_s": 244.9,
+      "wall_s": 63.92,
+      "si_sdr_on": 8.75,
+      "wer_off": 0.0833,
+      "wer_on": 0.0556,
+      "wer_half": 0.0556
+     },
+     {
+      "noise": "applause",
+      "si_sdr_off": 4.19,
+      "cpu_s": 251.28,
+      "wall_s": 65.49,
+      "si_sdr_on": 16.67,
+      "wer_off": 0.0556,
+      "wer_on": 0.0,
+      "wer_half": 0.0556
+     },
+     {
+      "noise": "train",
+      "si_sdr_off": 4.2,
+      "cpu_s": 255.53,
+      "wall_s": 66.87,
+      "si_sdr_on": 11.75,
+      "wer_off": 0.0833,
+      "wer_on": 0.0278,
+      "wer_half": 0.0278
+     }
+    ]
+   },
+   "inworld-voice-isolator-fp16": {
+    "model": "inworld-voice-isolator-fp16",
+    "threads": 4,
+    "audio_s": 47.3,
+    "peak_rss_mb": 8157,
+    "rtf_wall": 5.099,
+    "rtf_cpu": 19.728,
+    "si_sdr_on_mean": 12.15,
+    "si_sdr_off_mean": 4.21,
+    "wer_off_mean": 0.0903,
+    "wer_on_mean": 0.0764,
+    "wer_half_mean": 0.0556,
+    "rows": [
+     {
+      "noise": "white",
+      "si_sdr_off": 4.19,
+      "cpu_s": 222.57,
+      "wall_s": 58.14,
+      "si_sdr_on": 11.39,
+      "wer_off": 0.1389,
+      "wer_on": 0.1667,
+      "wer_half": 0.0833
+     },
+     {
+      "noise": "pink",
+      "si_sdr_off": 4.28,
+      "cpu_s": 219.37,
+      "wall_s": 56.53,
+      "si_sdr_on": 8.73,
+      "wer_off": 0.0833,
+      "wer_on": 0.1111,
+      "wer_half": 0.0556
+     },
+     {
+      "noise": "applause",
+      "si_sdr_off": 4.19,
+      "cpu_s": 239.13,
+      "wall_s": 61.74,
+      "si_sdr_on": 16.7,
+      "wer_off": 0.0556,
+      "wer_on": 0.0,
+      "wer_half": 0.0556
+     },
+     {
+      "noise": "train",
+      "si_sdr_off": 4.2,
+      "cpu_s": 251.27,
+      "wall_s": 64.59,
+      "si_sdr_on": 11.77,
+      "wer_off": 0.0833,
+      "wer_on": 0.0278,
+      "wer_half": 0.0278
+     }
+    ]
+   },
+   "inworld-voice-isolator-realtime": {
+    "model": "inworld-voice-isolator-realtime",
+    "threads": 4,
+    "audio_s": 47.3,
+    "peak_rss_mb": 6679,
+    "rtf_wall": 5.904,
+    "rtf_cpu": 23.396,
+    "si_sdr_on_mean": 8.22,
+    "si_sdr_off_mean": 4.21,
+    "wer_off_mean": 0.0903,
+    "wer_on_mean": 0.1667,
+    "wer_half_mean": 0.0417,
+    "rows": [
+     {
+      "noise": "white",
+      "si_sdr_off": 4.19,
+      "cpu_s": 279.34,
+      "wall_s": 70.83,
+      "si_sdr_on": 8.07,
+      "wer_off": 0.1389,
+      "wer_on": 0.1389,
+      "wer_half": 0.1111
+     },
+     {
+      "noise": "pink",
+      "si_sdr_off": 4.28,
+      "cpu_s": 265.69,
+      "wall_s": 66.95,
+      "si_sdr_on": 7.43,
+      "wer_off": 0.0833,
+      "wer_on": 0.2778,
+      "wer_half": 0.0278
+     },
+     {
+      "noise": "applause",
+      "si_sdr_off": 4.19,
+      "cpu_s": 278.03,
+      "wall_s": 70.11,
+      "si_sdr_on": 8.85,
+      "wer_off": 0.0556,
+      "wer_on": 0.1667,
+      "wer_half": 0.0278
+     },
+     {
+      "noise": "train",
+      "si_sdr_off": 4.2,
+      "cpu_s": 282.65,
+      "wall_s": 71.16,
+      "si_sdr_on": 8.54,
+      "wer_off": 0.0833,
+      "wer_on": 0.0833,
+      "wer_half": 0.0
+     }
+    ]
+   }
+  }
+ },
+ "realtime_stream": {
+  "method": "inworld-voice-isolator-realtime, en-long at 48 kHz with white noise at 5 dB, through VoiceIsolatorStream with 8 frames per step, 4 threads",
+  "20ms_pieces": {
+   "mean_ms": 296,
+   "p95_ms": 483,
+   "rtf": 14.83
+  },
+  "80ms_pieces": {
+   "mean_ms": 540,
+   "p95_ms": 854,
+   "rtf": 6.77
+  },
+  "whole_file_rtf": 6.23,
+  "peak_rss_mb": 4633,
+  "stream_vs_whole_file_max_abs_diff": 5.96e-08
+ },
+ "parity": "On a 7 s noisy clip, bolo's offline (int8) and realtime outputs are bit-identical to those of moonbox-dev's pipeline.py (max abs difference 0)."
+}

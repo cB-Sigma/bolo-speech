@@ -12,9 +12,13 @@ it), unchanged from https://github.com/n4ze3m/dizione at commit
 8cd889e4de7be6bd1dd2e6891344a0729fa14dd4, used by the tiny-voca voice, and its
 TypeScript port in ui/src/lib/browser-tts/dizione (a derivative work of that
 copy, same copyright and licence; the browser demo's tiny-voca voice reads its
-tables from server/src/bolo/vendor/dizione/data). It talks to the
-following components, which are installed separately as Python dependencies
-or optional extras and keep their own licences:
+tables from server/src/bolo/vendor/dizione/data).
+server/src/bolo/engines/voice_isolator.py adapts the pipeline.py files of
+moonbox-dev/voice-isolator-ONNX and moonbox-dev/voice-isolator-realtime-ONNX
+on Hugging Face (Apache License 2.0), NumPy ports of Inworld AI's
+inworld-voice-isolation (Copyright 2026 Inworld AI, Apache License 2.0). It talks to
+the following components, which are installed separately as Python
+dependencies or optional extras and keep their own licences:
 
   Runtime dependencies
     FastAPI (MIT), Starlette (BSD-3-Clause), Uvicorn (BSD-3-Clause),

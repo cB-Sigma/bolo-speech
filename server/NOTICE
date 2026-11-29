@@ -4,9 +4,13 @@ Copyright 2026 The bolo Authors
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 bolo's own source code contains no third-party source code, except the parts
-of Kyutai's moshi named under "Full-duplex speech models". It talks to the
-following components, which are installed separately as Python dependencies
-or optional extras and keep their own licences:
+of Kyutai's moshi named under "Full-duplex speech models".
+server/src/bolo/engines/voice_isolator.py adapts the pipeline.py files of
+moonbox-dev/voice-isolator-ONNX and moonbox-dev/voice-isolator-realtime-ONNX
+on Hugging Face (Apache License 2.0), NumPy ports of Inworld AI's
+inworld-voice-isolation (Copyright 2026 Inworld AI, Apache License 2.0). It talks to
+the following components, which are installed separately as Python
+dependencies or optional extras and keep their own licences:
 
   Runtime dependencies
     FastAPI (MIT), Starlette (BSD-3-Clause), Uvicorn (BSD-3-Clause),

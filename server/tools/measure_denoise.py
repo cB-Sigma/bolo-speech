@@ -9,6 +9,7 @@ Results go to a JSON file that the next run resumes from::
 
     python tools/measure_denoise.py --url http://127.0.0.1:8000 --out denoise-runs.json off dpdfnet2 deepfilternet3
 
+``--recognisers`` and ``--conditions`` run a part of the test (for denoisers too slow for all of it).
 Each denoiser is pulled by the server on first use (auto_pull); ``--delete`` removes it afterwards. ``off`` measures
 the recognisers without denoising. ``--rtf`` also loads each denoiser in this process from ``--data-dir`` and
 measures its CPU time per second of audio (one thread, 74 s of speech) and the time per chunk of the live stream's
@@ -96,14 +97,21 @@ def transcribe(client: Any, url: str, model: str, audio: np.ndarray, denoise: st
     return str(r.json()["text"])
 
 
-def wer_runs(url: str, denoiser: str, results: dict[str, Any], save: Any) -> None:
+def wer_runs(
+    url: str,
+    denoiser: str,
+    results: dict[str, Any],
+    save: Any,
+    recognisers: list[str] | None = None,
+    only: list[str] | None = None,
+) -> None:
     import httpx
     import jiwer
 
     settings = {"off": ("off", None)} if denoiser == "off" else {"on": (denoiser, None), "half": (denoiser, 0.5)}
-    conds = conditions()
-    with httpx.Client(timeout=900) as client:
-        for rec in RECOGNISERS:
+    conds = {name: items for name, items in conditions().items() if not only or name in only}
+    with httpx.Client(timeout=3600) as client:
+        for rec in recognisers or RECOGNISERS:
             for cname, items in conds.items():
                 for label, (dn, st) in settings.items():
                     slot = results.setdefault(denoiser, {}).setdefault(rec, {}).setdefault(cname, {})
@@ -170,6 +178,8 @@ def main() -> int:
     ap.add_argument("--rtf", action="store_true", help="also measure CPU time and live chunk time in this process")
     ap.add_argument("--data-dir", type=Path, help="the server's data_dir (for --rtf)")
     ap.add_argument("--delete", action="store_true", help="delete each denoiser from the server afterwards")
+    ap.add_argument("--recognisers", help=f"comma-separated recognisers (default: {','.join(RECOGNISERS)})")
+    ap.add_argument("--conditions", help="comma-separated conditions only, e.g. clean,white@5dB (default: all 13)")
     args = ap.parse_args()
     results: dict[str, Any] = json.loads(args.out.read_text()) if args.out.exists() else {}
 
@@ -177,7 +187,14 @@ def main() -> int:
         args.out.write_text(json.dumps(results, indent=1))
 
     for denoiser in args.denoisers:
-        wer_runs(args.url, denoiser, results, save)
+        wer_runs(
+            args.url,
+            denoiser,
+            results,
+            save,
+            args.recognisers.split(",") if args.recognisers else None,
+            args.conditions.split(",") if args.conditions else None,
+        )
         if denoiser != "off" and args.rtf:
             if args.data_dir is None:
                 raise SystemExit("--rtf needs --data-dir")

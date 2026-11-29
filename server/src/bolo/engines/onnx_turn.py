@@ -129,7 +129,8 @@ class OnnxRuntimeEngine(Engine):
     kinds = (
         "smart_turn", "text_turn", "nemotron_diarization", "dicow_onnx", "canary_qwen_onnx", "lfm3_audio_onnx",
         "marblenet_vad",
-        "deepfilternet3_stream", "sepformer_onnx", "metricgan_onnx", "speechbrain_ctc",
+        "deepfilternet3_stream", "sepformer_onnx", "metricgan_onnx", "voice_isolator_onnx",
+        "voice_isolator_realtime_onnx", "speechbrain_ctc",
         "whisper_lid", "onnx_lid", "onnx_speaker_embedding", "fbank_speaker_embedding", "onnx_emotion",
         "ctc_align",
         "dtln_aec", "openwakeword", "gliner_pii",
@@ -146,7 +147,7 @@ class OnnxRuntimeEngine(Engine):
             return EngineStatus(
                 self.id, False, None,
                 f"{type(exc).__name__}: {exc}. Optional (end-of-turn detection, MarbleNet VAD, Nemotron diarization, DiCoW, Canary-Qwen, LFM3-Audio, "
-                "DeepFilterNet 3, SepFormer, MetricGAN+, SpeechBrain CTC recognisers, language identification, speech emotion, forced alignment, DTLN-aec, openWakeWord, "
+                "DeepFilterNet 3, SepFormer, MetricGAN+, Inworld Voice Isolator, SpeechBrain CTC recognisers, language identification, speech emotion, forced alignment, DTLN-aec, openWakeWord, "
                 "watermarking, CLAP zero-shot audio classification): "
                 "pip install onnxruntime",
             )  # fmt: skip
@@ -208,6 +209,14 @@ class OnnxRuntimeEngine(Engine):
             from bolo.engines.denoisers import DeepFilterNetStream
 
             return DeepFilterNetStream(path, spec, opts)
+        if kind == "voice_isolator_onnx":
+            from bolo.engines.voice_isolator import VoiceIsolatorOffline
+
+            return VoiceIsolatorOffline(path, spec, opts)
+        if kind == "voice_isolator_realtime_onnx":
+            from bolo.engines.voice_isolator import VoiceIsolatorRealtime
+
+            return VoiceIsolatorRealtime(path, spec, opts)
         if kind == "sepformer_onnx":
             from bolo.engines.speechbrain_onnx import SepFormerDenoiser, SepFormerSeparation
 

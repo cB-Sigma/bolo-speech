@@ -702,3 +702,152 @@
       url: https://huggingface.co/codebucketsolutions/metricgan-plus-voicebank-onnx/resolve/ba7aa4f2ecf5aa7436a09782bd2e3581e3c991d1/speechbrain_onnx.json
       size: 442
       sha256: 876288213550b9f990d6ac321e5abd876159ba3453020e3691d5d05161f36476
+
+# Inworld Voice Isolator v1 (inworld/voice-isolator, Apache-2.0): moonbox-dev's ONNX exports, run by
+# bolo.engines.voice_isolator (the STFT, windows and streaming around the graph in NumPy).
+- id: inworld-voice-isolator
+  aliases: [inworld/voice-isolator, voice-isolator, inworld-voice-isolator-int8]
+  task: denoise
+  engine: onnxruntime
+  kind: voice_isolator_onnx
+  family: Inworld Voice Isolator
+  languages: []
+  tier: accuracy
+  sample_rate: 48000
+  size_bytes: 66772330
+  params: 64000000
+  license: Apache-2.0
+  license_url: https://huggingface.co/inworld/voice-isolator/blob/9b0285b3fe8403aa8e2f1dbb2165a80a4294c970/LICENSE
+  description: 'Inworld Voice Isolator v1, the offline checkpoint (64M parameters): a band-split dual-path network
+    (attention and Mamba along time and across bands) that keeps the voice and removes noise, music, other voices and
+    the late room tail from 48 kHz audio. Its card: "Code and weights are Apache-2.0". Every frame sees its whole 8 s
+    window, so it enhances whole recordings, not live streams; one window takes about 5 GB of memory. This is
+    moonbox-dev''s weight-only int8 export (moonbox-dev/voice-isolator-ONNX, Apache-2.0; PESQ 3.272 and SI-SDR
+    19.90 dB on VoiceBank-DEMAND, the original 3.259 and 19.91), pinned by SHA-256. Slow on a CPU: on a 4-vCPU
+    Xeon it took 5.5 s per second of audio with all four threads and about 7 GB of memory; a GPU is recommended.'
+  source_url: https://huggingface.co/inworld/voice-isolator
+  validated: cpu
+  measured:
+    wer_ratio: 0.61
+    rtf: 5.48
+    rtf_note: 'wall-clock seconds per second of audio at 48 kHz with 4 threads (21 s of CPU time per second), 47 s of
+      speech in 11.8 s pieces, machine otherwise idle; peak memory of the process about 7 GB; enhances whole
+      recordings only (no live stream)'
+    wer_note: 'whisper-base on the en-short and en-long samples with white, pink, applause and train noise at 5 dB
+      SNR only (a part of the catalog comparison): mean WER off 12.3 %, on 14.4 %, at strength 0.5 7.5 % (gtcrn-simple
+      15.4 % and 10.1 % on the same run); clean 2.1 % off, 0 % on. SI-SDR of en-long against the clean clip, 4.2 dB
+      noisy, 12.2 dB enhanced (deepfilternet3 9.7 dB)'
+    audio_s: 47.3
+    threads: 4
+    engine: onnxruntime 1.32.0
+    hardware: 4 vCPU x86_64 (Intel(R) Xeon(R) Processor @ 2.10GHz), no GPU
+    date: '2026-11-29'
+    test_audio: bolo's en-short and en-long samples with white, pink, applause and train noise at 5 dB SNR
+      (docs/measurements/denoise-inworld.json)
+  source:
+    urls:
+    - path: model.onnx
+      url: https://huggingface.co/moonbox-dev/voice-isolator-ONNX/resolve/5e165b36154dc97c53acafcad8f9b4083477231c/int8/model.onnx
+      size: 66772330
+      sha256: 56dbd8b6551ffc40b09766293f2f463d5f59c28cbb3c653827c2ac78f76d2a4f
+  options:
+    model: model.onnx
+    hardware: {gpu: recommended, ram_gb: 7.0, vram_gb: 5.2, note: 'measured: about 7 GB of RAM on a CPU; 5.2 GB of
+        GPU memory per 8 s window on CUDA (moonbox-dev)'}
+
+- id: inworld-voice-isolator-fp16
+  aliases: [inworld-voice-isolator-fp16-weights]
+  task: denoise
+  engine: onnxruntime
+  kind: voice_isolator_onnx
+  family: Inworld Voice Isolator
+  languages: []
+  tier: accuracy
+  sample_rate: 48000
+  size_bytes: 129054624
+  params: 64000000
+  license: Apache-2.0
+  license_url: https://huggingface.co/inworld/voice-isolator/blob/9b0285b3fe8403aa8e2f1dbb2165a80a4294c970/LICENSE
+  description: 'Inworld Voice Isolator v1, the offline checkpoint, as inworld-voice-isolator but with fp16 weights
+    and fp32 arithmetic (moonbox-dev/voice-isolator-ONNX fp16, Apache-2.0; 81.8 dB from the PyTorch model''s output
+    on VoiceBank-DEMAND). Its card: "Code and weights are Apache-2.0". Whole recordings only, about 5 GB of memory
+    per 8 s window; slow on a CPU (5.1 s per second of audio with 4 threads of a Xeon), a GPU is recommended.'
+  source_url: https://huggingface.co/inworld/voice-isolator
+  validated: cpu
+  measured:
+    wer_ratio: 0.61
+    rtf: 5.10
+    rtf_note: 'wall-clock seconds per second of audio at 48 kHz with 4 threads (20 s of CPU time per second), 47 s of
+      speech in 11.8 s pieces, machine otherwise idle; peak memory of the process about 7 GB; enhances whole
+      recordings only (no live stream)'
+    wer_note: 'whisper-base on the en-short and en-long samples with white, pink, applause and train noise at 5 dB
+      SNR only: mean WER off 12.3 %, on 13.3 %, at strength 0.5 7.5 %; clean 2.1 % off, 0 % on. SI-SDR of en-long,
+      4.2 dB noisy, 12.2 dB enhanced (the same as the int8 export)'
+    audio_s: 47.3
+    threads: 4
+    engine: onnxruntime 1.32.0
+    hardware: 4 vCPU x86_64 (Intel(R) Xeon(R) Processor @ 2.10GHz), no GPU
+    date: '2026-11-29'
+    test_audio: bolo's en-short and en-long samples with white, pink, applause and train noise at 5 dB SNR
+      (docs/measurements/denoise-inworld.json)
+  source:
+    urls:
+    - path: model.onnx
+      url: https://huggingface.co/moonbox-dev/voice-isolator-ONNX/resolve/5e165b36154dc97c53acafcad8f9b4083477231c/fp16/model.onnx
+      size: 129054624
+      sha256: 8c6f4348a4cbf8b179082bbadf0b372697c69607ad5364b41138fb047a6b3b6e
+  options:
+    model: model.onnx
+    hardware: {gpu: recommended, ram_gb: 7.0, vram_gb: 5.4, note: 'measured: about 7 GB of RAM on a CPU; 5.4 GB of
+        GPU memory per 8 s window on CUDA (moonbox-dev)'}
+
+- id: inworld-voice-isolator-realtime
+  aliases: [voice-isolator-realtime]
+  task: denoise
+  engine: onnxruntime
+  kind: voice_isolator_realtime_onnx
+  family: Inworld Voice Isolator
+  languages: []
+  tier: realtime
+  sample_rate: 48000
+  size_bytes: 117287463
+  params: 58200000
+  license: Apache-2.0
+  license_url: https://huggingface.co/inworld/voice-isolator/blob/9b0285b3fe8403aa8e2f1dbb2165a80a4294c970/LICENSE
+  description: 'NEEDS A GPU FOR LIVE USE. Inworld Voice Isolator v1, the realtime checkpoint (58M parameters): causal,
+    20 ms of look-ahead, output 63 ms behind the input. Its card: "Code and weights are Apache-2.0". moonbox-dev''s
+    fp16-weight export (moonbox-dev/voice-isolator-realtime-ONNX, Apache-2.0) measured each network step at about
+    50 ms whatever its length: on an RTX 3080 laptop GPU it keeps up only with 80 ms steps (real-time factor 0.74;
+    2.33 with 20 ms steps), and on the CPU it is far from real time (9.3 with 40 ms steps). bolo steps 80 ms at a
+    time (option block_frames: 8 frames). Measured here on a 4-vCPU Xeon without a GPU: 540 ms per 80 ms step and
+    296 ms per 20 ms piece (real-time factors 6.8 and 14.8), so on a CPU use it for files, not live streams.'
+  source_url: https://huggingface.co/inworld/voice-isolator
+  validated: cpu
+  measured:
+    wer_ratio: 0.52
+    rtf: 5.90
+    rtf_note: 'wall-clock seconds per second of audio at 48 kHz with 4 threads (23 s of CPU time per second), files
+      streamed 16 frames per step; live stream with 8 frames per step: 540 ms per 80 ms piece (p95 854), 296 ms per
+      20 ms piece (p95 483): far slower than real time on this CPU; peak memory about 4.6 GB'
+    wer_note: 'whisper-base on the en-short and en-long samples with white, pink, applause and train noise at 5 dB
+      SNR only: mean WER off 12.3 %, on 15.4 %, at strength 0.5 6.4 %; clean 2.1 % off, 4.3 % on. SI-SDR of en-long,
+      4.2 dB noisy, 8.2 dB enhanced (offline checkpoint 12.2 dB)'
+    audio_s: 47.3
+    threads: 4
+    engine: onnxruntime 1.32.0
+    hardware: 4 vCPU x86_64 (Intel(R) Xeon(R) Processor @ 2.10GHz), no GPU
+    date: '2026-11-29'
+    test_audio: bolo's en-short and en-long samples with white, pink, applause and train noise at 5 dB SNR
+      (docs/measurements/denoise-inworld.json)
+  source:
+    urls:
+    - path: model.onnx
+      url: https://huggingface.co/moonbox-dev/voice-isolator-realtime-ONNX/resolve/8035e2f264016717b8d10538780fd1e966749d90/fp16/model.onnx
+      size: 117287463
+      sha256: 40e39ef5c9a761bdc3629bda545ab41649cb062e4c3c10898128b8ef0025d24d
+  options:
+    model: model.onnx
+    lookahead_frames: 2
+    block_frames: 8
+    hardware: {gpu: required, ram_gb: 4.6, note: 'for live use: on a CPU it runs files only, several times slower
+        than real time (measured); moonbox-dev kept up on an RTX 3080 laptop GPU only with 80 ms steps'}
