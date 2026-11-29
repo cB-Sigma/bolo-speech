@@ -298,8 +298,9 @@ omegaconf, soxr, torchaudio; the BiCodec code is the bundle `spark-tts`), `maskg
 librosa, onnxruntime, jieba, cn2an, pypinyin, LangSegment, pyopenjtalk-plus and the rest of Amphion's front end
 except its GPL-licensed packages, see above), `omni` (Qwen2.5-Omni and Qwen3-Omni: transformers 4.57
 or later, accelerate, torchvision), `step-audio-2` (Step-Audio 2 mini: transformers 4.49.0, which the authors use, and
-token2wav's libraries: s3tokenizer, onnxruntime, hyperpyyaml, diffusers, torchaudio, librosa), `glm-4-voice` (GLM-4-Voice: transformers 4.44.1, diffusers 0.27.2 with huggingface-hub below 0.26, conformer,
-hyperpyyaml, hydra-core, lightning, tiktoken, bitsandbytes, as in the authors' requirements), `kimi-audio`
+token2wav's libraries: s3tokenizer, onnxruntime, hyperpyyaml, diffusers, torchaudio, librosa), `glm-4-voice` (GLM-4-Voice: transformers 4.44.1, conformer,
+hyperpyyaml, tiktoken, bitsandbytes, as in the authors' requirements; diffusers 0.39.0, hydra-core 1.3.8 and lightning
+2.6.6, newer than the authors' 0.27.2, 1.3.2 and 2.2.4, which have published advisories), `kimi-audio`
 (Kimi-Audio: transformers 4.48 to 4.51, tiktoken, torchdyn, timm, loguru; flash-attn separately), `minicpm-o`
 (MiniCPM-o 2.6: transformers 4.44.2, vector-quantize-pytorch 1.18.5, vocos 0.1.0, as on the model card). DiCoW uses the plugin protocol's `speakers` request (bolo 0.2.0 or later), the
 Qwen-Omni models its `respond` request (bolo 0.6.7 or later).
@@ -340,7 +341,9 @@ prints the pin for a new entry; read the files it lists first. bolo's docs/model
 
 Three extras pin an older transformers because their models' remote code needs it: `glm-4-voice` (4.44.1),
 `minicpm-o` (4.44.2) and `step-audio-2` (4.49.0). These releases have published security advisories (16 to 18
-each), fixed in later 4.x releases and in 5.x. Other extras also keep transformers below 5 (`kimi-audio`,
+each), fixed in later 4.x releases and in 5.x. The other libraries `glm-4-voice` pinned to the authors' versions
+(diffusers 0.27.2, hydra-core 1.3.2, lightning 2.2.4) had advisories of their own and are now at releases without
+them; the decoder gives the same audio with both sets. Other extras also keep transformers below 5 (`kimi-audio`,
 `dicow`, `maskgct`, and `parler` through parler-tts). They are opt-in: nothing installs them unless you name the
 extra, and the models' remote code runs only after `allow_remote_code = true`. Install each in its own plugin
 environment (a separate venv that bolo starts through `BOLO_PLUGINS`, as under "Some extras do not mix"), not in

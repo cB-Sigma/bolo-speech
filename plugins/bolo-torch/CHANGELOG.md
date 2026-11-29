@@ -4,6 +4,16 @@ The PyTorch engine plugin of bolo. The format follows [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+### Security
+
+- **`glm-4-voice` extra: diffusers 0.39.0, hydra-core 1.3.8 and lightning 2.6.6** instead of the authors' 0.27.2,
+  1.3.2 and 2.2.4, which have published advisories (three of them critical, in lightning). The decoder built from
+  glm-4-voice-decoder's `config.yaml` gives bit-identical audio with both sets. `huggingface-hub<0.26` (for diffusers
+  0.27) and `setuptools<81` (for lightning 2.2) are gone with them. transformers stays at 4.44.1.
+- **torch 2.6 or later** (was 2.4): `torch.load` with `weights_only=True`, which the loaders use for checkpoints,
+  could run code from a crafted file before 2.6 (GHSA-53q9-r3pm-6pq6). `slu` asks for sentencepiece 0.2.1 or later
+  (heap overflow fixed), `dev` for pytest 9.0.3.
+
 ## [0.1.11] - 2026-11-22
 
 ### Added

@@ -6,6 +6,28 @@ aims to follow [Semantic Versioning](https://semver.org/) once it reaches 1.0.
 
 ## [Unreleased]
 
+### Security
+
+- **bolo-torch `glm-4-voice` extra: diffusers 0.39.0, hydra-core 1.3.8 and lightning 2.6.6** (were the authors'
+  0.27.2, 1.3.2 and 2.2.4). This closes 9 of the repository's 26 Dependabot alerts, the 3 critical ones among them
+  (lightning: GHSA-cgwc-qvrx-rf7f, GHSA-mr7h-w2qc-ffc2, GHSA-4cv3-v7pv-rfhf, GHSA-qqmf-gpg7-g8gw; diffusers:
+  GHSA-7wx4-6vff-v64p, GHSA-98h9-4798-4q5v, GHSA-j7w6-vpvq-j3gm; hydra-core: GHSA-2cp2-2r3c-7p7r,
+  GHSA-c3wx-c55w-pxjq). GLM-4-Voice's flow decoder and HiFT vocoder, built from glm-4-voice-decoder's `config.yaml`
+  and run on random speech tokens, give bit-identical audio with the old and the new versions, and
+  `bolo check glm-4-voice-9b --tiny` passes. diffusers 0.39 needs huggingface-hub 0.34 or later, so the extra's
+  `huggingface-hub<0.26` is gone, and lightning 2.6 no longer imports `pkg_resources`, so is its `setuptools<81`
+  (which kept setuptools releases with advisories). The other 17 alerts are transformers 4.44.1, 4.44.2 and 4.49.0,
+  which the `glm-4-voice`, `minicpm-o` and `step-audio-2` extras keep because their models' remote code needs them
+  (bolo-torch's README, "Security notes").
+- **Lower bounds past published advisories**, for environments that already hold an old release (a fresh install
+  gets newer ones anyway): python-multipart 0.0.31 (form uploads, e.g. `/v1/audio/transcriptions`: denial of service
+  through crafted multipart bodies), onnx 1.22 (`onnx-split` extra and the voice export tools: external-data path
+  traversal), mcp 1.30 (`mcp` extra: the client followed cross-origin redirects and fetched server-chosen `$ref`
+  URLs), sentencepiece 0.2.1 (`wake`, and bolo-torch's `slu`: heap overflow), mlx 0.29.4 (`mlx` extra: model-loading
+  memory errors), torch 2.6 for bolo-torch (`torch.load` with `weights_only=True` could still run code,
+  GHSA-53q9-r3pm-6pq6; `bolo torch use` no longer offers 2.4 and 2.5), and for the test tools pytest 9.0.3 and
+  python-socketio 5.16.2. The console's `npm audit` is clean.
+
 ## [1.1.0] - 2026-11-29
 
 ### Added

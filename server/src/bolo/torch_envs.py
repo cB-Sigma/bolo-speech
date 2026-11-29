@@ -44,8 +44,9 @@ ROCM_INDEXES: tuple[tuple[tuple[int, int], str], ...] = (
 )  # fmt: skip
 #: what a GPU build of torch with its libraries takes to download, about (for the console's confirmation)
 DOWNLOAD_BYTES = 2_500_000_000
-#: torch versions bolo-torch supports (its requirement ``torch>=2.4``)
-MIN_TORCH = (2, 4)
+#: torch versions bolo-torch supports (its requirement ``torch>=2.6``: torch.load in 2.4 and 2.5 can run code
+#: from a checkpoint even with weights_only=True, GHSA-53q9-r3pm-6pq6)
+MIN_TORCH = (2, 6)
 PACKAGES = ("torch", "torchaudio", "torchvision")
 #: also read from each environment (not reinstalled)
 OTHER_PACKAGES = ("triton", "triton-windows")
