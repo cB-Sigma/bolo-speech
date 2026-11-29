@@ -6,6 +6,8 @@ aims to follow [Semantic Versioning](https://semver.org/) once it reaches 1.0.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-29
+
 ### Added
 
 - **Phonemes from uccharan 1.1 in 73 languages** (was 39). Piper voices in Greek, Persian, Arabic, Hebrew, Russian,
