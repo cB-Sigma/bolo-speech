@@ -823,6 +823,84 @@ def test_a_repull_leaves_files_in_place_and_renames_wait_out_sharing_violations(
     assert (store.model_dir("my-model") / "model.int8.onnx").read_bytes() == BIG
 
 
+def _fetched(suffix: str = "") -> list[str]:
+    return [path.rsplit("/", 1)[-1] for path, _ in Hub.requests if "/resolve/" in path and path.endswith(suffix)]
+
+
+def test_a_copy_without_files_this_machine_needs_gets_only_those(hub: str, tmp_path: Path) -> None:
+    """A model pulled where it needed fewer files (whisper-large-v3-turbo on a CPU with AVX-512 VNNI has no float
+    decoder) is repaired on a machine that needs more: only the missing file is fetched, even with the cache of
+    downloaded files emptied, so the files in place are not downloaded again."""
+    store = ModelStore(tmp_path, HubClient(hub))
+    there = Source(repo="org/model", include=["model.int8.onnx", "tokens.txt"])
+    here = Source(repo="org/model", include=["model.int8.onnx", "tokens.txt", "README.md"])
+    store.pull("m", there)
+    assert store.lacks("m", there) == [] and store.lacks("m", here) == ["README.md"]
+    for blob in (tmp_path / "blobs").glob("sha256-*"):
+        blob.unlink()  # `bolo prune` or a copy instead of a hard link: the cache does not hold them
+    Hub.requests.clear()
+    progress: list[tuple[int, int]] = []
+    manifest = store.pull("m", here, progress=lambda done, total: progress.append((done, total)))
+    assert _fetched() == ["README.md"]
+    assert sorted(f["path"] for f in manifest["files"]) == ["README.md", "model.int8.onnx", "tokens.txt"]
+    assert manifest["source"] == here.to_dict() and store.lacks("m", here) == [] and store.lacks("m", there) == []
+    assert progress[-1][0] == progress[-1][1] == len(BIG) + len(SMALL) + len(FILES["README.md"])
+    # a machine that needs fewer files than the copy has is not asked to change it
+    assert store.lacks("m", Source(repo="org/model", include=["model.int8.onnx"])) == []
+    assert store.lacks("not-installed", here) == []
+
+
+def test_a_deleted_or_truncated_file_is_fetched_again_alone(hub: str, tmp_path: Path) -> None:
+    store = ModelStore(tmp_path, HubClient(hub))
+    store.pull("m", SOURCE)
+    mdir = store.model_dir("m")
+    (mdir / "tokens.txt").unlink()
+    assert store.lacks("m", SOURCE) == ["tokens.txt"]
+    Hub.requests.clear()
+    store.pull("m", SOURCE)
+    assert _fetched() == ["tokens.txt"] and store.lacks("m", SOURCE) == []
+    # a file of another size is not the file: fetched again (from the cache of downloaded files, here)
+    (mdir / "model.int8.onnx").unlink()
+    (mdir / "model.int8.onnx").write_bytes(BIG[:100])
+    assert store.lacks("m", SOURCE) == ["model.int8.onnx"]
+    store.pull("m", SOURCE)
+    assert (mdir / "model.int8.onnx").read_bytes() == BIG and store.lacks("m", SOURCE) == []
+    # a small file whose content changed (same size) does not match the listing's git object id: fetched again
+    (mdir / "tokens.txt").unlink()
+    (mdir / "tokens.txt").write_bytes(SMALL[::-1])
+    Hub.requests.clear()
+    store.pull("m", SOURCE)
+    assert _fetched() == ["tokens.txt"] and (mdir / "tokens.txt").read_bytes() == SMALL
+
+
+def test_a_copy_pulled_on_another_platform_gets_this_platforms_files(
+    hub: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Files published per platform (RNNoise's library): a data directory shared with, or copied from, another kind
+    of machine lacks this one's file, and a pull fetches it without the others."""
+    import bolo.store
+
+    store = ModelStore(tmp_path, HubClient(hub))
+    base = f"{hub}/org/model/resolve/main/"
+    src = Source(
+        urls=[
+            {"path": "lib-other.bin", "url": base + "README.md", "platform": "plan9-mips"},
+            {"path": "lib-here.bin", "url": base + "tokens.txt", "platform": bolo.store.platform_tag()},
+            {"path": "weights.onnx", "url": base + "model.int8.onnx", "sha256": hashlib.sha256(BIG).hexdigest()},
+        ]
+    )
+    here = bolo.store.platform_tag()
+    monkeypatch.setattr(bolo.store, "platform_tag", lambda: "plan9-mips")
+    store.pull("m", src)
+    assert store.lacks("m", src) == []
+    monkeypatch.setattr(bolo.store, "platform_tag", lambda: here)
+    assert store.lacks("m", src) == ["lib-here.bin"]
+    Hub.requests.clear()
+    manifest = store.pull("m", src)
+    assert _fetched() == ["tokens.txt"] and store.lacks("m", src) == []
+    assert sorted(f["path"] for f in manifest["files"]) == ["lib-here.bin", "lib-other.bin", "weights.onnx"]
+
+
 def test_the_token_hf_auth_login_saved_is_used(tmp_path: Path) -> None:
     """A gated pull failed after `hf auth login` (it asked for --hf-token or BOLO_HF_TOKEN): the saved token is
     read where the Hugging Face libraries read it."""

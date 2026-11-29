@@ -26,7 +26,7 @@ import sys
 import threading
 import time
 from collections.abc import AsyncIterator, Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 import psutil
@@ -59,7 +59,7 @@ from bolo.engines.base import (
     VoiceConversionModel,
     WatermarkModel,
 )
-from bolo.errors import EngineUnavailable, ModelNotFound, ModelNotInstalled, Overloaded
+from bolo.errors import BoloError, EngineUnavailable, ModelNotFound, ModelNotInstalled, Overloaded
 from bolo.keepalive import REQUEST_KEEP_ALIVE, parse_keep_alive
 from bolo.llama_args import has_gpu_flags
 from bolo.obs.events import EventBus
@@ -82,7 +82,7 @@ from bolo.placement import (
 )
 from bolo.providers import ProviderRegistry
 from bolo.scheduler import Handler, ModelQueue
-from bolo.store import ModelStore
+from bolo.store import ModelStore, Source
 
 log = logging.getLogger("bolo.lifecycle")
 
@@ -306,6 +306,15 @@ class ModelManager:
             # nothing to download; a detector from an optional package (WebRTC VAD) is there once the package is
             return spec.engine in ("fake", "builtin") or self.engines.status(spec.engine).available
         return self.store.is_installed(spec.id) or remote_url(self.settings, spec) is not None
+
+    def lacks(self, spec: ModelSpec) -> list[str]:
+        """What an installed copy of ``spec`` is missing of the files this machine needs (:func:`source_here`): a
+        copy pulled on another CPU or platform, or one with a file deleted since. Empty when nothing is missing,
+        and for a model that is not installed or has nothing to download. ``bolo pull`` and a pull on first use
+        fetch only these."""
+        if spec.builtin or spec.cloud or spec.source is None:
+            return []
+        return self.store.lacks(spec.id, source_here(spec))
 
     def ttl_for(self, spec: ModelSpec, entry: LoadedModel | None = None) -> float:
         """Seconds a model stays loaded once idle (-1: forever). The first that is set wins: the keep-alive of the
@@ -1105,6 +1114,14 @@ class ModelManager:
                 if self._ensure_installed is None:
                     raise ModelNotInstalled(f"model '{spec.id}' is not installed; run `bolo pull {spec.id}`")
                 await self._ensure_installed(spec)
+            elif self._ensure_installed is not None and self.lacks(spec):
+                # pulled on another machine, or a file was deleted: fetch what is missing (with auto_pull)
+                try:
+                    await self._ensure_installed(spec)
+                except BoloError as exc:  # offline, gated without a token...: load it as it is
+                    log.warning(
+                        "%s: could not fetch the files it lacks (%s); loading it as it is", spec.id, exc.message
+                    )
             placement = await self.place(spec)
             if placement.notice:
                 log.warning("%s", placement.notice)
@@ -1257,3 +1274,17 @@ class ModelManager:
 def _enrol(separator: SeparationModel, item: tuple[str, Any]) -> bool:
     separator.enrol(*item)
     return True
+
+
+def source_here(spec: ModelSpec) -> Source:
+    """The files of ``spec`` this machine needs: its source, plus the float Whisper decoder an entry names for CPUs
+    where int8 matrix products may saturate, on such a CPU (bolo.engines.sherpa.whisper_decoder loads it). Files
+    published per platform (``urls`` with ``platform``) are chosen when the source is planned
+    (bolo.store.ModelStore.plan)."""
+    from bolo import hardware
+
+    assert spec.source is not None
+    pattern = spec.options.get("float_decoder_without_vnni")
+    if not pattern or not spec.source.include or not hardware.int8_may_saturate(hardware.this_cpu()):
+        return spec.source
+    return replace(spec.source, include=[*spec.source.include, str(pattern)])

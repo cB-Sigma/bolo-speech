@@ -88,7 +88,7 @@ from bolo.keys import SCOPES as KEY_SCOPES
 from bolo.keys import KeyStore
 from bolo.lid import LidResult, parse_routes, route_headers
 from bolo.lid import identify as identify_language
-from bolo.lifecycle import LoadedModel, ModelManager
+from bolo.lifecycle import LoadedModel, ModelManager, source_here
 from bolo.llm import AudioLLMClient, LLMClient
 from bolo.mcp_tools import session_urls_allowed
 from bolo.obs import otel
@@ -113,7 +113,7 @@ from bolo.separate import SeparateOptions, SeparationResult, check_request, is_n
 from bolo.separate import separate as run_separation
 from bolo.speakers import SAME_FILE, SpeakerStore
 from bolo.speakers import THRESHOLDS as speaker_thresholds
-from bolo.store import HubClient, ModelStore, Source, saved_hf_token
+from bolo.store import HubClient, ModelStore, saved_hf_token
 from bolo.streaming.vad import EnergyVad, FallbackVad, detect_segments, merge_segments
 from bolo.stt_options import (
     DECODE_SETTINGS,
@@ -1359,20 +1359,24 @@ class Bolo:
     def start_pull(self, name: str) -> Job:
         """Start (or join) a background download of a catalog model."""
         spec = self.manager.resolve(name)
-        if not self.store.is_installed(spec.id) and not spec.cloud:
+        lacking = self.manager.lacks(spec)  # installed, but without files this machine needs
+        installed = self.store.is_installed(spec.id) and not lacking
+        if not installed and not spec.cloud:
             spec.require_published()
         existing = self.jobs.active_pull(spec.id)
         if existing:
             return existing
         job = self.jobs.create("pull", spec.id)
-        if not (spec.builtin or spec.cloud or self.store.is_installed(spec.id)):
+        if lacking:
+            self.log("info", f"{spec.id} is installed without files this machine needs; fetching {', '.join(lacking)}")
+        if not (spec.builtin or spec.cloud or installed):
             job.warnings = self.advisor.warnings(spec, pulling=True, wait=False)
             code_notice = remote_code.notice(spec, self.store.model_settings(spec.id))
             if code_notice:  # the files are downloaded either way; the code runs only after the opt-in
                 job.warnings.append({"kind": "remote_code", "message": code_notice})
             for warning in job.warnings:
                 self.log("warning", str(warning["message"]))
-        if spec.builtin or self.store.is_installed(spec.id):
+        if spec.builtin or installed:
             job.state, job.progress = "done", 1.0
             return job
         if spec.cloud:  # nothing to download: the provider has to be configured
@@ -1410,7 +1414,7 @@ class Bolo:
 
     async def ensure_installed(self, spec: ModelSpec) -> None:
         """Download ``spec`` now unless it is installed (as using it would with ``auto_pull``); raises if it cannot."""
-        if spec.builtin or self.manager.is_installed(spec):
+        if spec.builtin or (self.manager.is_installed(spec) and not self.manager.lacks(spec)):
             return
         await self._auto_pull(spec)
 
@@ -1446,8 +1450,14 @@ class Bolo:
         if spec.cloud:
             self._require_provider(spec)
             return
+        lacking = self.manager.lacks(spec)
+        if lacking and not self.settings.auto_pull:
+            return  # it is installed and loads as it is (whatever it lacks says so when it loads)
         self._check_pullable(spec)
-        self.log("info", f"model '{spec.id}' is not installed; pulling it now")
+        if lacking:
+            self.log("info", f"model '{spec.id}' lacks files this machine needs; fetching {', '.join(lacking)}")
+        else:
+            self.log("info", f"model '{spec.id}' is not installed; pulling it now")
         job = await self.pull_and_wait(spec.id)
         if job.state != "done":
             raise ModelNotInstalled(f"could not pull model '{spec.id}': {job.error}")
@@ -2997,15 +3007,3 @@ def _conditioned_separation(model_id: str) -> InvalidRequest:
         "combined with it",
         param="separate_overlaps",
     )
-
-
-def source_here(spec: ModelSpec) -> Source:
-    """The files of ``spec`` this machine needs: its source, plus the float Whisper decoder an entry names for CPUs
-    where int8 matrix products may saturate, on such a CPU (bolo.engines.sherpa.whisper_decoder loads it)."""
-    from bolo import hardware
-
-    assert spec.source is not None
-    pattern = spec.options.get("float_decoder_without_vnni")
-    if not pattern or not spec.source.include or not hardware.int8_may_saturate(hardware.this_cpu()):
-        return spec.source
-    return replace(spec.source, include=[*spec.source.include, str(pattern)])

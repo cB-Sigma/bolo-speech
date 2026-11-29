@@ -6,6 +6,17 @@ aims to follow [Semantic Versioning](https://semver.org/) once it reaches 1.0.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`bolo pull` repairs a copy that lacks files this machine needs.** whisper-large-v3-turbo pulled on a CPU with
+  AVX-512 VNNI has only the int8 decoder; on a CPU without VNNI bolo wants the float32 one and warned "run bolo
+  pull", but `bolo pull` answered "already installed". `bolo pull`, `POST /api/v1/models/pull` and the pull on first
+  use (`auto_pull`) now check that every file the machine needs is there with its size, and fetch only what is
+  missing (the float decoder, a deleted or truncated file, another platform's RNNoise library); the files already in
+  place are kept, checked against the Hub's checksums, even when the download cache no longer holds them. Without
+  `auto_pull` the copy loads as it is and the warning names the command. `bolo pull` also fetched no float decoder
+  on a fresh pull from the command line (only the server did).
+
 ### Security
 
 - **bolo-torch `glm-4-voice` extra: diffusers 0.39.0, hydra-core 1.3.8 and lightning 2.6.6** (were the authors'

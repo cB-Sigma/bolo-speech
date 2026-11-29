@@ -208,9 +208,12 @@ def cmd_pull(args: argparse.Namespace) -> int:
         print(f"registered {name} as '{spec.id}' ({spec.engine}, kind {spec.kind})")
     else:
         spec = core.manager.resolve(name)
-    if core.manager.is_installed(spec):
+    lacking = core.manager.lacks(spec)  # a copy pulled on another machine, or with a file deleted since
+    if core.manager.is_installed(spec) and not lacking:
         print(f"{spec.id} is already installed")
         return 0
+    if lacking:
+        print(f"{spec.id} is installed without files this machine needs; fetching {', '.join(lacking)}")
     try:
         spec.require_published()
     except BoloError as exc:
@@ -223,7 +226,7 @@ def cmd_pull(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 1
-    for warning in core.advisor.warnings(spec, pulling=True):
+    for warning in [] if lacking else core.advisor.warnings(spec, pulling=True):
         # advice only: the download goes ahead (`hardware_warnings = false` silences it)
         print(f"warning: {warning['message']}", file=sys.stderr)
     from bolo import remote_code
@@ -242,7 +245,9 @@ def cmd_pull(args: argparse.Namespace) -> int:
         pct = f"{100 * done / total:5.1f}%" if total else "  ?  "
         print(f"\rpulling {spec.id}  {pct}  {_human(done)} / {_human(total)}   ", end="", file=sys.stderr, flush=True)
 
-    manifest = core.store.pull(spec.id, spec.source, progress=progress)
+    from bolo.lifecycle import source_here
+
+    manifest = core.store.pull(spec.id, source_here(spec) if spec.source else spec.source, progress=progress)
     print(file=sys.stderr)
     print(f"installed {spec.id} ({_human(manifest['size_bytes'])}, {len(manifest['files'])} files)")
     if not spec.commercial_use:

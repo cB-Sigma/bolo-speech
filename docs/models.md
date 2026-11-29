@@ -3188,8 +3188,12 @@ returns it as `hardware`. `options.cpu_only_on` names device families a model ca
 `options.float_decoder_without_vnni` (a file pattern, for sherpa-onnx Whisper exports) names a float decoder to use
 instead of the int8 one on x86 CPUs without AVX-512 VNNI, where ONNX Runtime's int8 matrix products may saturate.
 There it is downloaded with the model and loaded; elsewhere it is not downloaded. whisper-large-v3-turbo has it:
-on an AMD EPYC 7763 its int8 decoder turned Telugu, Bengali and Tamil into nonsense. A copy pulled before this
-option existed keeps the int8 decoder, with a warning in the log, until `bolo pull` fetches the float one.
+on an AMD EPYC 7763 its int8 decoder turned Telugu, Bengali and Tamil into nonsense. A copy without the float
+decoder (pulled on a CPU with VNNI, or before this option existed) is repaired by `bolo pull`, `POST
+/api/v1/models/pull` and, with `auto_pull`, by loading it: they fetch the float decoder alone and keep the files in
+place. The same holds for any file a copy lacks on the machine using it: one deleted since, or a library published
+for another platform (RNNoise) when the data directory is shared. Without `auto_pull` the copy loads as it is, with
+a warning in the log that names the `bolo pull` to run.
 
 | Runtime | Entries | Licences (commercial use) |
 | --- | --- | --- |

@@ -468,8 +468,9 @@ def whisper_decoder(path: Path, options: dict[str, Any]) -> str:
     if plain:
         return str(plain[0])
     log.warning(
-        "%s: this CPU has no AVX-512 VNNI, where the int8 decoder can give wrong text in some languages; pull the "
-        "model again (`bolo pull`) to fetch its float32 decoder",
+        "%s: this CPU has no AVX-512 VNNI, where the int8 decoder can give wrong text in some languages, and this "
+        "copy has no float32 decoder (it was pulled on a CPU with VNNI); `bolo pull %s` fetches that file alone",
+        path.name,
         path.name,
     )
     return int8

@@ -303,6 +303,15 @@ def platform_matches(wanted: Any, tag: str | None = None) -> bool:
     return any(str(t) in (tag, system) for t in tags)
 
 
+def _in_place(mdir: Path, entry: dict[str, Any]) -> bool:
+    """Whether a manifest entry's file is in ``mdir`` with the size it was installed with."""
+    p = mdir / str(entry.get("path"))
+    try:
+        return p.is_file() and p.stat().st_size == int(entry.get("size", -1))
+    except (OSError, ValueError):
+        return False
+
+
 def safe_id(model_id: str) -> str:
     return model_id.replace("/", "--").replace(":", "--")
 
@@ -529,6 +538,78 @@ class ModelStore:
             if data is not None and data.get("complete"):
                 out.append(data)
         return out
+
+    def lacks(self, model_id: str, source: Source) -> list[str]:
+        """What an installed copy of ``model_id`` is missing of ``source``, the files this machine needs (see
+        bolo.lifecycle.source_here), without asking the Hub: files of its manifest that are gone or have another
+        size, ``include`` patterns it was pulled without that no file of it matches, and files published for this
+        platform that it does not have. Empty when nothing is missing, and for a model that is not installed (a
+        local directory or a partial pull: :meth:`is_installed` says so). A copy pulled on another machine
+        (another CPU, another platform, the same data directory) can lack what this one needs."""
+        manifest = self.manifest(model_id)
+        if not manifest or not manifest.get("complete") or source.local:
+            return []
+        mdir = self.model_dir(model_id)
+        missing: list[str] = []
+        have: list[str] = []
+        for f in manifest.get("files", []):
+            rel = str(f.get("path", ""))
+            p = mdir / rel
+            try:
+                ok = p.is_file() and ("size" not in f or p.stat().st_size == int(f["size"]))
+            except OSError:
+                ok = False
+            (have if ok else missing).append(rel)
+        before = Source.from_dict(manifest.get("source") or {})
+        if source.repo and before.repo == source.repo:
+            for pattern in source.include:
+                if pattern in before.include:
+                    continue
+                if not any(fnmatch.fnmatch(rel, pattern) and match_patterns(rel, [], source.exclude) for rel in have):
+                    missing.append(pattern)
+        archive = ((manifest.get("meta") or {}).get("archive") or {}).get("url")
+        for u in source.urls:
+            if u.get("platform") and not platform_matches(u["platform"]):
+                continue
+            if u.get("extract"):
+                if u.get("url") != archive:
+                    missing.append(str(u.get("path") or u.get("url")))
+            elif str(u.get("path")) not in have:
+                missing.append(str(u.get("path")))
+        return missing
+
+    @staticmethod
+    def _reusable(
+        manifest: dict[str, Any] | None, mdir: Path, source: Source, remote: RemoteFile
+    ) -> list[dict[str, Any]]:
+        """The manifest entries a pull can keep instead of fetching ``remote`` again: the same file, still in place
+        with the size and checksum the source gives (a file without either only if the source names the same URL
+        for it). An archive keeps what was unpacked from it if it is the same archive. Empty: fetch it."""
+        if not manifest or not manifest.get("complete") or source.convert:
+            return []
+        entries = {str(f.get("path")): f for f in manifest.get("files", [])}
+
+        def in_place(entry: dict[str, Any]) -> bool:
+            return _in_place(mdir, entry)
+
+        if remote.extract:
+            archive = (manifest.get("meta") or {}).get("archive") or {}
+            if archive.get("url") != remote.url or (remote.sha256 and archive.get("sha256") != remote.sha256):
+                return []
+            unpacked = [e for e in entries.values() if "sha256" not in e]
+            return unpacked if unpacked and all(in_place(e) for e in unpacked) else []
+        entry = entries.get(remote.path)
+        if entry is None or not in_place(entry):
+            return []
+        if remote.size is not None and int(entry["size"]) != remote.size:
+            return []
+        if remote.sha256:
+            return [entry] if entry.get("sha256") == remote.sha256 else []
+        if remote.git_oid:  # a small file: hashing it costs less than asking for it
+            return [entry] if git_blob_sha1(mdir / remote.path) == remote.git_oid else []
+        before = Source.from_dict(manifest.get("source") or {}).urls
+        same = any(u.get("path") == remote.path and u.get("url") == remote.url for u in before)
+        return [entry] if same else []
 
     def size_on_disk(self, model_id: str) -> int:
         m = self.manifest(model_id)
@@ -783,8 +864,16 @@ class ModelStore:
                 progress(0, total)
             mdir = self.model_dir(model_id)
             mdir.mkdir(parents=True, exist_ok=True)
+            previous = self.manifest(model_id)
             entries: list[dict[str, Any]] = []
             for f in files:
+                reused = self._reusable(previous, mdir, source, f)
+                if reused:  # already here and the same: a repair fetches only what is missing
+                    entries.extend(reused)
+                    bump(f.size if f.size is not None else sum(int(e["size"]) for e in reused))
+                    if f.extract:
+                        meta = {**(meta or {}), "archive": (previous or {}).get("meta", {}).get("archive")}
+                    continue
                 blob, digest = self.fetch_blob(f, on_bytes=bump, cancelled=cancelled)
                 if f.extract:
                     # the unpacked files are what the model consists of; the archive itself is not kept
@@ -795,6 +884,13 @@ class ModelStore:
                     continue
                 self._place(blob, mdir / f.path)
                 entries.append({"path": f.path, "size": blob.stat().st_size, "sha256": digest})
+            if previous and previous.get("complete") and not source.convert:
+                # files of the copy this machine does not need (another CPU's or platform's) stay listed while
+                # they are there, so that a machine sharing the folder does not lack them
+                listed = {e["path"] for e in entries}
+                entries.extend(
+                    e for e in previous.get("files", []) if e.get("path") not in listed and _in_place(mdir, e)
+                )
             if source.convert:
                 if source.convert != "piper":
                     raise DownloadError(f"unknown conversion step '{source.convert}'")
