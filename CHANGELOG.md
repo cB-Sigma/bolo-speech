@@ -44,6 +44,13 @@ aims to follow [Semantic Versioning](https://semver.org/) once it reaches 1.0.
   packs. Pack licences are labelled from uccharan's data licences: `ja` BSD-3-Clause, `yue` CC BY 4.0, `th` CC0-1.0
   and Apache-2.0, the others Apache-2.0.
 
+### Fixed
+
+- **Parakeet on MLX transcribed only `<unk>` on Apple silicon's GPU** with mlx 0.32.5. The `mlx` extra asks for
+  `mlx>=0.25,<0.32.5` until an mlx release fixes it. parakeet-mlx 0.8.0 is not the cause: its changes (the mel
+  filter bank computed without librosa, which gives the same values, and loading local directories directly) give
+  the same transcript as 0.7.0, and both are exact with mlx 0.32.5 on the CPU.
+
 ## [1.0.2] - 2026-11-22
 
 ### Added
