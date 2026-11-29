@@ -25,7 +25,9 @@ from typing import Any
 import httpx
 import pytest
 
+from bolo import hardware
 from bolo.config import Settings
+from bolo.engines.sherpa import whisper_decoder
 from bolo.text.normalize import normalize_for_wer
 from conftest import LiveServer
 
@@ -136,6 +138,17 @@ def test_sherpa_whisper_turbo_gives_whole_sentences_without_loops(live: LiveServ
         assert r.status_code == 200, r.text
         text = r.json()["text"]
         results.append({"text": text, "reference": reference, "cer": char_error_rate(reference, text, language)})
+    # on an x86 CPU without AVX-512 VNNI the int8 decoder garbles these languages, and bolo loads the float32 one
+    # (options.float_decoder_without_vnni): this checks the decoder a user on this CPU gets, so a copy pulled on
+    # another CPU without that file fails here, saying why, and not as a high error rate
+    cpu = hardware.this_cpu()
+    decoder = Path(whisper_decoder(live.core.store.model_dir(spec.id), spec.options)).name
+    if hardware.int8_may_saturate(cpu):
+        assert ".int8." not in decoder, (
+            f"{cpu.model or 'this CPU'} has no AVX-512 VNNI, where the int8 decoder gives wrong text; the copy of "
+            f"{MODEL} in {_data_dir()} has no float32 decoder (pulled on another CPU?), so it would run {decoder}"
+        )
+    print(f"{cpu.model}: decoder {decoder}")
     for res in results:
         print(f"{language} CER {res['cer']:.3f}: {res['text']}")
         assert repeated_run(res["text"]) is None, res

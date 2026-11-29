@@ -336,13 +336,30 @@ jobs:
           python -m pip install --no-deps -e .
       - name: Install the espeak-ng phonemiser (GPL; a separate program, used by the Piper-voice tests)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends espeak-ng
+      # ubuntu-latest lands on different CPUs (AMD EPYC 7763 without AVX-512 VNNI, EPYC 9V74 and Xeons with it) and a
+      # GitHub-hosted runner cannot be chosen by CPU. On an x86 CPU without AVX-512 VNNI ONNX Runtime's int8 products
+      # can saturate, and sherpa-onnx's int8 whisper-large-v3-turbo decoder turns Tamil, Telugu and Bengali into
+      # nonsense. bolo itself handles that (options.float_decoder_without_vnni: on such a CPU a pull also fetches the
+      # float32 decoder, and the engine loads it), so every test still runs everywhere and checks what a user on
+      # that CPU gets. What broke the job was the model cache: written on a VNNI runner it held only the int8
+      # decoder, and on an EPYC 7763 the already-installed copy was not pulled again. So the cache is kept per kind of
+      # CPU, as bolo's own check (bolo.hardware.int8_may_saturate) sorts them, and the Indic Whisper test fails
+      # with a message naming the CPU if the float decoder is missing where it is needed.
+      - name: The runner's CPU (int8 results differ between CPUs with and without AVX-512 VNNI)
+        id: cpu
+        run: |
+          lscpu | grep -E "Model name"
+          echo "x86 features: $(grep -o -w -E 'avx2|avx512f|avx512_vnni|avx_vnni' /proc/cpuinfo | sort -u | tr '\n' ' ')"
+          python - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          from bolo import hardware
+          print("int8=" + ("no-vnni" if hardware.int8_may_saturate(hardware.this_cpu()) else "vnni"))
+          PY
       - name: Cache models
         uses: actions/cache@v6
         with:
           path: ${{ github.workspace }}/.bolo-cache
-          key: bolo-models-${{ hashFiles('server/src/bolo/catalog/*.yaml') }}
-      - name: The runner's CPU (int8 results differ between CPUs with and without AVX-512 VNNI)
-        run: lscpu | grep -E "Model name|Flags" | sed -E 's/(Flags:).*/\1 '"$(grep -o -w -E 'avx2|avx512f|avx512_vnni|avx_vnni' /proc/cpuinfo | sort -u | tr '\n' ' ')"'/'
+          # no restore-keys across CPU kinds: a copy pulled on the other kind may lack the files this one needs
+          key: bolo-models-${{ steps.cpu.outputs.int8 }}-${{ hashFiles('server/src/bolo/catalog/*.yaml') }}
       - name: Run the small real-model tests
         run: pytest -q -m real -k "not large" --timeout 900
 
