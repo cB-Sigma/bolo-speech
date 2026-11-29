@@ -307,6 +307,7 @@ def test_piper_voice_is_converted_without_touching_the_download(tmp_path: Path) 
         "num_speakers": 2,
         "speakers": ["a", "b"],
         "quality": "medium",
+        "phoneme_type": "espeak",
     }
     assert (voice / "tokens.txt").read_text(encoding="utf-8") == "_ 0\na 5\n  3\n"  # one code point per line only
     model = (voice / "model.onnx").read_bytes()
@@ -320,6 +321,17 @@ def test_piper_voice_is_converted_without_touching_the_download(tmp_path: Path) 
     (tmp_path / "empty").mkdir()
     with pytest.raises(DownloadError, match="not an upstream Piper voice"):
         convert_piper_dir(tmp_path / "empty")
+
+
+def test_piper_phoneme_type_is_read_from_the_voice(tmp_path: Path) -> None:
+    """A voice pulled as piper:<voice> says in its .onnx.json which phonemiser it was trained on."""
+    from bolo.engines.sherpa import piper_phoneme_type
+
+    assert piper_phoneme_type(tmp_path) == ""
+    (tmp_path / "lt_LT-x-medium.onnx.json").write_text(json.dumps({"phoneme_type": "lithuanian"}), encoding="utf-8")
+    assert piper_phoneme_type(tmp_path) == "lithuanian"
+    (tmp_path / "lt_LT-x-medium.onnx.json").write_text("{not json", encoding="utf-8")
+    assert piper_phoneme_type(tmp_path) == ""
 
 
 async def test_piper_names_become_catalog_entries(core: Bolo) -> None:

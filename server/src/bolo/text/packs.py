@@ -1,6 +1,7 @@
 """uccharan's language packs, as bolo uses them.
 
-uccharan (0.6) carries American English and Hindi in its wheel. Every other language's word table, British
+uccharan (1.1) carries American English and Hindi in its wheel. The word tables of the other languages that have
+one (most European languages, Urdu, Sindhi, Persian, Hebrew, Mandarin, Cantonese, Thai and Japanese), British
 English, the Kokoro English dictionaries and the optional share-alike data are **packs**: ``.ucd`` files attached
 to uccharan's GitHub release, listed with their SHA-256 and size in ``uccharan.packs.PACKS``. uccharan reads them
 from ``$UCCHARAN_DATA_DIR``, then from its cache (``~/.cache/uccharan/<version>/``).
@@ -12,7 +13,7 @@ bolo is the one that downloads them, so that a download is visible and can be re
   goes into uccharan's cache, and is then loaded through ``uccharan.load_pack``, which checks it again.
 * ``uccharan_auto_download = false`` (or ``UCCHARAN_OFFLINE=1`` in bolo's environment) turns that off: the request
   fails with 424 ``component_missing``, naming the pack and the command that fetches it.
-* The CC BY-SA 4.0 packs (``wikipron-*``, ``xlit-*``) are never downloaded on their own, only by an explicit
+* The CC BY-SA 4.0 packs (``wikipron-*``, ``xlit-*``, ``stress-*``) are never downloaded on their own, only by an explicit
   ``bolo pull uccharan-<pack>`` / ``bolo components install uccharan-<pack> --accept-license``.
 * Every pack is a component, ``uccharan-<pack>`` (``uccharan-de``, ``uccharan-xlit-hi``).
 
@@ -42,14 +43,18 @@ COMPONENT_PREFIX = "uccharan-"
 APACHE = "Apache-2.0"
 SHARE_ALIKE = "CC BY-SA 4.0"
 #: packs under a share-alike licence: downloaded only when someone asks for them
-SHARE_ALIKE_PREFIXES = ("wikipron-", "xlit-")
+SHARE_ALIKE_PREFIXES = ("wikipron-", "xlit-", "stress-")
+#: packs whose data is not under Apache-2.0 (the licence uccharan's DATA_LICENSES.md gives); all may be bundled
+PACK_LICENSES = {"ja": "BSD-3-Clause", "yue": "CC BY 4.0", "th": "CC0-1.0 and Apache-2.0"}
 URL = "https://github.com/cB-Sigma/uccharan/releases/download/v{version}/{name}.ucd"
 LICENSE_URL = "https://github.com/cb-Sigma/uccharan/blob/main/DATA_LICENSES.md"
 
-#: uccharan language tags written in Latin script: Latin words in them are read by the language itself; in every
-#: other language uccharan reads them with its British English data (the ``en-gb`` pack)
+#: uccharan language tags that read Latin-script words with their own rules (most Latin-script languages, and
+#: Russian, Ukrainian and Serbian); in every other language uccharan reads them with its British English data (the
+#: ``en-gb`` pack). Vietnamese, though written in Latin letters, reads English-looking words with that data.
 LATIN_SCRIPT = frozenset(
-    "en-us en-gb es de nl fr fr-be fr-ch it pt-br pt pl tr cs sv ca ro hu fi nb da".split()  # noqa: SIM905
+    "en-us en-gb es de nl fr fr-be fr-ch it pt-br pt pl tr cs sv ca ro hu fi nb da "  # noqa: SIM905
+    "id ms sw tl hr bs sr sk sl lv lt et cy is lb ru uk".split()
 )
 #: languages whose pack is another language's word table
 SHARED_TABLE = {"fr-be": "fr", "fr-ch": "fr"}
@@ -64,7 +69,8 @@ LANGUAGE_NAMES = {
     "it": "Italian", "nb": "Norwegian Bokmål", "nl": "Dutch", "pl": "Polish", "pt": "European Portuguese",
     "pt-br": "Brazilian Portuguese", "ro": "Romanian", "sd": "Sindhi", "sv": "Swedish", "tr": "Turkish",
     "ur": "Urdu", "bn": "Bengali", "gu": "Gujarati", "kn": "Kannada", "ml": "Malayalam", "mr": "Marathi",
-    "pa": "Punjabi", "ta": "Tamil", "te": "Telugu",
+    "pa": "Punjabi", "ta": "Tamil", "te": "Telugu", "fa": "Persian", "he": "Hebrew", "cmn": "Mandarin",
+    "yue": "Cantonese", "th": "Thai", "ja": "Japanese", "ru": "Russian", "uk": "Ukrainian",
 }  # fmt: skip
 
 
@@ -88,12 +94,12 @@ class Pack:
 
     @property
     def license(self) -> str:
-        return SHARE_ALIKE if self.share_alike else APACHE
+        return SHARE_ALIKE if self.share_alike else PACK_LICENSES.get(self.name, APACHE)
 
     @property
     def language(self) -> str:
         """The language the pack is for (``xlit-hi`` -> ``hi``, ``kokoro-en-us`` -> ``en-us``)."""
-        for prefix in ("xlit-", "wikipron-", "kokoro-"):
+        for prefix in ("xlit-", "wikipron-", "kokoro-", "stress-"):
             if self.name.startswith(prefix):
                 return self.name[len(prefix) :]
         return self.name
@@ -110,6 +116,12 @@ class Pack:
             return (
                 f"Wiktionary pronunciations ({lang}, via WikiPron) that uccharan's improved mode uses for words "
                 "outside its own lexicon. Share-alike licence: downloaded only when you install it."
+            )
+        if self.name.startswith("stress-"):
+            return (
+                f"Stress of {lang} word forms from Wiktionary, for words outside uccharan's own list"
+                + (" (improved mode only)" if self.language == "uk" else "")
+                + ". Share-alike licence: downloaded only when you install it."
             )
         if self.name.startswith("kokoro-"):
             return f"misaki 0.9.4's {lang} dictionaries, for Kokoro voices in {lang} (uccharan's kokoro profile)."

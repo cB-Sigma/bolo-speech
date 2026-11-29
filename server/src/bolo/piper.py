@@ -102,6 +102,8 @@ def convert_piper_dir(directory: Path) -> dict[str, Any]:
         "num_speakers": speakers,
         "speakers": sorted(speaker_names, key=lambda name: speaker_names[name]) if speaker_names else [],
         "quality": str((config.get("audio") or {}).get("quality") or ""),
+        # the phonemiser the voice was trained on: bolo.text.phonemize.piper_profile
+        "phoneme_type": str(config.get("phoneme_type") or "espeak"),
     }
 
 

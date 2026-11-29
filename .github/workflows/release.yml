@@ -138,7 +138,7 @@ jobs:
         run: |
           npm ci
           npm run build
-      - name: Image extras (uccharan 0.6 is on PyPI; the extra pins it)
+      - name: Image extras (uccharan comes from PyPI; the extra pins it)
         id: extras
         run: echo "extras=sherpa,faster-whisper,moonshine,av,wyoming,uccharan" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@v4

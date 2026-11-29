@@ -135,9 +135,12 @@ _ENGLISH_PROBE = ("twenty-five", "twenty five")
 #: Unicode ranges of the letters a language's number words are written in (Latin for the languages not listed)
 _LATIN_LETTERS = ((0x41, 0x5A), (0x61, 0x7A), (0xC0, 0x24F))
 _ARABIC_LETTERS = ((0x0600, 0x06FF), (0x0750, 0x077F), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF))
+_CYRILLIC_LETTERS = ((0x0400, 0x052F),)
+_HAN = ((0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xF900, 0xFAFF))
 _SCRIPTS: dict[str, tuple[tuple[int, int], ...]] = {
-    **dict.fromkeys(("hi", "mr", "ne", "kok", "sa", "bho", "mai", "mag"), ((0x0900, 0x097F),)),
+    **dict.fromkeys(("hi", "mr", "ne", "kok", "sa", "bho", "mai", "mag", "doi", "brx"), ((0x0900, 0x097F),)),
     **dict.fromkeys(("bn", "as"), ((0x0980, 0x09FF),)),
+    "mni": ((0x0980, 0x09FF), (0xABC0, 0xABFF)),  # Manipuri: Bengali script or Meetei Mayek
     "pa": ((0x0A00, 0x0A7F),),
     "gu": ((0x0A80, 0x0AFF),),
     "or": ((0x0B00, 0x0B7F),),
@@ -146,10 +149,24 @@ _SCRIPTS: dict[str, tuple[tuple[int, int], ...]] = {
     "kn": ((0x0C80, 0x0CFF),),
     "ml": ((0x0D00, 0x0D7F),),
     "si": ((0x0D80, 0x0DFF),),
-    **dict.fromkeys(("ur", "sd"), _ARABIC_LETTERS),
+    **dict.fromkeys(("ur", "sd", "ks", "fa", "ar"), _ARABIC_LETTERS),
+    "sat": ((0x1C50, 0x1C7F),),
+    # Vietnamese: Latin letters with the tone marks of Latin Extended Additional
+    **dict.fromkeys(("vi", "vi-vn-x-south"), (*_LATIN_LETTERS, (0x1E00, 0x1EFF))),
+    "el": ((0x0370, 0x03FF), (0x1F00, 0x1FFF)),
+    **dict.fromkeys(("ru", "uk", "kk"), _CYRILLIC_LETTERS),
+    # Serbian and Bosnian are written in both alphabets
+    **dict.fromkeys(("sr", "bs"), (*_LATIN_LETTERS, *_CYRILLIC_LETTERS)),
+    "he": ((0x05D0, 0x05EA),),
+    "ka": ((0x10A0, 0x10FF), (0x1C90, 0x1CBF)),
+    "ko": ((0xAC00, 0xD7AF), (0x1100, 0x11FF), (0x3130, 0x318F)),
+    **dict.fromkeys(("cmn", "yue"), _HAN),
+    "ja": ((0x3040, 0x309F), (0x30A0, 0x30FF), *_HAN),
+    "th": ((0x0E00, 0x0E7F),),
 }
-#: characters that may stand between or inside number words in any script (space, ZWNJ, ZWJ, hyphens, apostrophes)
-_JOINERS = frozenset(" \u200c\u200d-\u2010\u2011'\u2019")
+#: characters that may stand between or inside number words in any script (space, ZWNJ, ZWJ, hyphens, apostrophes,
+#: Ukrainian's ʼ)
+_JOINERS = frozenset(" \u200c\u200d-\u2010\u2011'\u2019\u02bc")
 
 
 def normalizes_numbers(tag: str) -> bool:

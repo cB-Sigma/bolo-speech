@@ -390,12 +390,13 @@ class ComponentManager:
                 "languages": sorted({lang for table in phonemize.UCCHARAN_SUPPORT.values() for lang in table.values()}),
                 "description": (
                     "Text-to-phoneme front end and text normaliser (Apache-2.0) for Piper-format, KittenTTS, "
-                    "Matcha-TTS and Kokoro voices in 39 languages: English (US, British), Hindi and the other Indian "
-                    "languages, Urdu, Sindhi, and Spanish, German, Dutch, French (also Belgian and Swiss), Italian, "
-                    "Portuguese (Brazil, Portugal), Polish, Turkish, Czech, Swedish, Catalan, Romanian, Hungarian, "
-                    "Finnish, Norwegian Bokmål and Danish; for Kokoro English a port of misaki, the front end Kokoro "
-                    "was trained with. Languages other than American English and Hindi need a language pack, "
-                    "downloaded on first use. Part of bolo-speech[all]. Voices in other languages need eSpeak NG."
+                    "Matcha-TTS and Kokoro voices in 73 languages (uccharan 1.1): English (US, British), Hindi and "
+                    "the other Indian languages, Urdu, Sindhi, Persian, Arabic, Hebrew, most European languages, "
+                    "Russian, Ukrainian, Kazakh, Georgian, Mandarin, Cantonese, Japanese, Korean, Vietnamese, Thai, "
+                    "Indonesian, Malay, Tagalog and Swahili; for Kokoro English a port of misaki, the front end Kokoro "
+                    "was trained with. Most European languages, Urdu, Sindhi, Persian, Hebrew, Mandarin, Cantonese, "
+                    "Thai and Japanese need a language pack, downloaded on first use. Part of bolo-speech[all]. "
+                    "Voices in other languages need eSpeak NG."
                 ),
             }
         )

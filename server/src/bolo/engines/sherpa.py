@@ -962,6 +962,16 @@ _KOKORO_ESPEAK = {"a": "en-us", "b": "en-gb", "e": "es", "f": "fr-fr", "h": "hi"
 _KOKORO_LEXICON_OK = ("a", "b", "z")
 
 
+def piper_phoneme_type(path: Path) -> str:
+    """``phoneme_type`` of the Piper voice description (``<voice>.onnx.json``) in a model directory, or ""."""
+    for config in sorted(path.glob("*.onnx.json")):
+        try:
+            return str(json.loads(config.read_text(encoding="utf-8")).get("phoneme_type") or "")
+        except (OSError, ValueError, AttributeError):
+            return ""
+    return ""
+
+
 class SherpaTTS(TTSModel):
     """Text-to-speech through ``sherpa_onnx.OfflineTts``.
 
@@ -1039,6 +1049,8 @@ class SherpaTTS(TTSModel):
         self.sample_rate = int(self._tts.sample_rate)
         self.num_speakers = int(self._tts.num_speakers)
         self.model_lang = str(getattr(self._tts, "lang", "") or spec.get("espeak_voice", ""))
+        #: the phonemiser a Piper voice was trained on (its .onnx.json; "espeak" when it names none)
+        self.phoneme_type = str(spec.get("phoneme_type") or (piper_phoneme_type(p) if kind == "vits" else ""))
         # Piper-format voices carry the espeak voice in their metadata and have no lexicon.
         self.needs_phonemes = bool(spec.get("phonemes", False)) or (
             (kind == "vits" and bool(self.model_lang) and not self.has_lexicon)
@@ -1123,7 +1135,10 @@ class SherpaTTS(TTSModel):
                 return None
             return "kokoro", language
         if self.needs_phonemes:
-            return phonemize.PROFILE_BY_KIND.get(self.kind, "piper"), self.model_lang or "en-us"
+            profile = phonemize.PROFILE_BY_KIND.get(self.kind, "piper")
+            if profile == "piper":
+                profile = phonemize.piper_profile(self.phoneme_type)
+            return profile, self.model_lang or "en-us"
         return None
 
     def espeak_voice_for(self, voice: Voice | None) -> str | None:

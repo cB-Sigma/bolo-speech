@@ -3043,7 +3043,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--accept-license",
         dest="accept_license",
         action="store_true",
-        help="uccharan's CC BY-SA 4.0 packs (uccharan-xlit-*, uccharan-wikipron-*): accept the licence",
+        help="uccharan's CC BY-SA 4.0 packs (uccharan-xlit-*, uccharan-wikipron-*, uccharan-stress-*): accept the "
+        "licence",
     )
     s.set_defaults(func=cmd_pull)
 

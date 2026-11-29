@@ -6252,7 +6252,7 @@
      "accept_license": {
       "type": "boolean",
       "title": "Accept License",
-      "description": "Only for uccharan's CC BY-SA 4.0 packs (`uccharan-xlit-*`, `uccharan-wikipron-*`): accept the licence.",
+      "description": "Only for uccharan's CC BY-SA 4.0 packs (`uccharan-xlit-*`, `uccharan-wikipron-*`, `uccharan-stress-*`): accept the licence.",
       "default": false
      }
     },

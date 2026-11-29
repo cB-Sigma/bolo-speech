@@ -7,14 +7,13 @@ expects phonemes from the caller. Two phonemisers can provide them:
 
 * **uccharan** (Apache-2.0, ``pip install 'bolo-speech[uccharan]'``, part of
   ``bolo-speech[all]``): the default where it covers the voice's language and
-  output profile, see :func:`uccharan_language` (since uccharan 0.6: English US
-  and British, Hindi and the other Indian languages, Urdu, Sindhi, and Spanish,
-  German, Dutch, French with Belgian and Swiss French, Italian, Portuguese
-  (Brazil, Portugal), Polish, Turkish, Czech, Swedish, Catalan, Romanian,
-  Hungarian, Finnish, Norwegian Bokmål and Danish; for Kokoro English it is a
-  port of misaki, the front end Kokoro was trained with). Runs in process, no
-  GPL code or data. Languages other than American English and Hindi need a
-  language pack, which bolo downloads on first use (:mod:`bolo.text.packs`).
+  output profile, see :func:`uccharan_language` (uccharan 1.1: 73 languages,
+  ``UCCHARAN_LANGUAGES``; for Kokoro English it is a port of misaki, the front
+  end Kokoro was trained with). Runs in process, no GPL code or data. Most
+  languages other than American English and Hindi need a language pack, which
+  bolo downloads on first use (:mod:`bolo.text.packs`). Piper voices trained on
+  another phonemiser than espeak-ng (their ``phoneme_type``) go to uccharan only
+  where it writes that phoneme set (:data:`PIPER_PHONEME_TYPES`).
 * **espeak-ng** (GPL-3.0-or-later), every other language.
 
 The ``phonemizer`` setting chooses: ``auto`` (uccharan where it covers the
@@ -75,12 +74,14 @@ PROFILE_BY_KIND = {
     "kitten2_onnx": "kokoro",
 }
 
-#: The language tags uccharan 0.6 phonemises (``uccharan.LANGUAGES``). An older uccharan that lacks one of them is
+#: The language tags uccharan 1.1 phonemises (``uccharan.LANGUAGES``). An older uccharan that lacks one of them is
 #: not used for it (:meth:`UccharanPhonemizer.supports`).
 UCCHARAN_LANGUAGES: tuple[str, ...] = (
     "en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok",
-    "si", "sa", "ur", "sd", "mag", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro",
-    "hu", "fi", "nb", "da", "fr-be", "fr-ch",
+    "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br",
+    "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru",
+    "uk", "ar", "vi", "vi-vn-x-south", "ko", "cmn", "yue", "tl", "he", "th", "ja", "lv", "sr", "hr", "bs", "ka",
+    "lt", "sk", "kk", "sl", "et", "cy", "is", "lb",
 )  # fmt: skip
 #: Tags of a voice (espeak-ng voice names as Piper and Kokoro write them, BCP-47 tags as the catalog writes them)
 #: that are not uccharan's own spelling of the language.
@@ -89,20 +90,35 @@ UCCHARAN_ALIASES: dict[str, str] = {
     "es-es": "es", "pt-pt": "pt", "no": "nb", "nb-no": "nb", "no-no": "nb", "nl-nl": "nl",
     # Piper's Flemish voices were trained on espeak-ng's Dutch phonemes ("nl"), which is what uccharan's nl gives
     "nl-be": "nl",
+    # Mandarin: espeak-ng's voice is "cmn" (Piper's zh_CN voices carry it); "zh" is the catalog's and BCP-47's tag
+    "zh": "cmn", "zh-yue": "yue", "iw": "he", "fil": "tl",
 }  # fmt: skip
-#: Languages whose regions read differently: only the listed regions map to a uccharan language. Spanish outside
-#: Spain (espeak-ng's es-419, Piper's es_MX and es_AR voices) and Canadian French are not uccharan's.
+#: Languages whose regions (or variants) read differently: only the listed ones map to a uccharan language. Spanish
+#: outside Spain (espeak-ng's es-419, Piper's es_MX and es_AR voices), Canadian French, espeak-ng's romanised
+#: voices (cmn-latn-pinyin, fa-latn) and its Central Vietnamese (vi-vn-x-central) are not uccharan's.
 _REGIONAL: dict[str, dict[str, str]] = {
     "en": {"us": "en-us", "gb": "en-gb", "uk": "en-gb"},
     "es": {"es": "es"},
     "fr": {"fr": "fr", "be": "fr-be", "ch": "fr-ch", "lu": "fr"},
     "pt": {"br": "pt-br", "pt": "pt"},
     "nl": {"nl": "nl", "be": "nl"},
+    "zh": {"cn": "cmn", "sg": "cmn", "hk": "yue", "mo": "yue"},
+    "cmn": {"cn": "cmn"},
+    "fa": {"ir": "fa"},
+    "vi": {"vn": "vi", "vn-x-south": "vi-vn-x-south"},
 }
-#: profile -> uccharan languages it has a front end for (Kokoro: the languages Kokoro speaks that uccharan covers)
+#: Piper voices read the phonemes of the phonemiser named by their ``phoneme_type`` (``espeak`` when the voice says
+#: none). Those of another phonemiser get the profile ``piper:<phoneme_type>`` (:func:`piper_profile`), and uccharan
+#: phonemises for them only in the languages listed here, where its ``piper`` profile writes that phoneme set:
+#: Hebrew's compatible mode follows Piper's Hebrew phonemiser. Lithuanian ("lithuanian"), Japanese ("japanese"),
+#: Thai ("thai"), Mandarin ("pinyin") and character voices ("text") are not uccharan's.
+PIPER_PHONEME_TYPES: dict[str, tuple[str, ...]] = {"hebrew": ("he",)}
+#: profile -> uccharan languages it has a front end for (Kokoro: the languages Kokoro speaks that uccharan covers;
+#: Japanese in misaki's symbols, which Kokoro's Japanese voices were trained on)
 _PROFILE_LANGUAGES: dict[str, tuple[str, ...]] = {
     "piper": UCCHARAN_LANGUAGES,
-    "kokoro": ("en-us", "en-gb", "es", "fr", "it", "pt-br", "hi"),
+    **{f"piper:{kind}": langs for kind, langs in PIPER_PHONEME_TYPES.items()},
+    "kokoro": ("en-us", "en-gb", "es", "fr", "it", "pt-br", "hi", "ja"),
     "kitten": ("en-us",),
     "matcha": ("en-us",),
 }
@@ -110,9 +126,20 @@ _PROFILE_LANGUAGES: dict[str, tuple[str, ...]] = {
 UCCHARAN_SUPPORT: dict[str, dict[str, str]] = {p: {t: t for t in langs} for p, langs in _PROFILE_LANGUAGES.items()}
 UCCHARAN = "uccharan"
 #: the uccharan releases this bolo is written for (the ``uccharan`` extra)
-UCCHARAN_REQUIREMENT = "uccharan>=1.0,<2"
+UCCHARAN_REQUIREMENT = "uccharan>=1.1,<2"
 ESPEAK = "espeak-ng"
 PREFERENCES = ("auto", UCCHARAN, ESPEAK)
+
+
+def piper_profile(phoneme_type: str | None) -> str:
+    """The profile of a Piper voice: ``piper`` for espeak-ng's phonemes, ``piper:<phoneme_type>`` for another set."""
+    kind = (phoneme_type or "espeak").strip().lower()
+    return "piper" if kind in ("", "espeak") else f"piper:{kind}"
+
+
+def uccharan_profile(profile: str) -> str:
+    """The uccharan profile behind one of bolo's (``piper:hebrew`` -> ``piper``)."""
+    return profile.partition(":")[0]
 
 
 def normalise_language(tag: str) -> str:
@@ -124,7 +151,7 @@ def normalise_language(tag: str) -> str:
 
 def uccharan_tag(language: str | None) -> str | None:
     """uccharan's tag for a voice's or request's language (``es``, ``pt-BR``, ``fr-fr``, ``nb``, ``de-DE``,
-    ``ur-PK``), or None when uccharan has no such language (``cmn``, ``ru``, ``es-419``)."""
+    ``ur-PK``, ``zh-CN``), or None when uccharan has no such language (``es-419``, ``fr-CA``, ``eu``)."""
     t = (language or "").strip().lower().replace("_", "-")
     if not t:
         return None
@@ -331,7 +358,7 @@ class UccharanPhonemizer(Phonemizer):
         tag = uccharan_language(profile, language) or uccharan_tag(language)
         if tag is None or not self.has_language(tag):
             raise EngineUnavailable(f"uccharan has no {profile!r} front end for language '{language}'")
-        packs.ensure(tag, profile, text)
+        packs.ensure(tag, uccharan_profile(profile), text)
         return tag
 
     def _call(self, fn: Any, *args: Any, **kwargs: Any) -> Any:
@@ -359,7 +386,7 @@ class UccharanPhonemizer(Phonemizer):
         if uccharan_language(profile, language) is None:
             raise EngineUnavailable(f"uccharan has no {profile!r} front end for language '{language}'")
         lang = self._lang(profile, language, strip_overrides(text))
-        return list(self._call(self._codepoints, text, lang, profile, improved))
+        return list(self._call(self._codepoints, text, lang, uccharan_profile(profile), improved))
 
     def _codepoints(self, text: str, lang: str, profile: str, improved: bool) -> list[list[int]]:
         overrides = OVERRIDE.findall(text)
@@ -509,6 +536,8 @@ def set_preference(preference: str) -> None:
 def candidates(profile: str, language: str) -> list[str]:
     """Components that may phonemise for this voice under the current preference, best first."""
     covered = uccharan_language(profile, language) is not None
+    if covered and profile.startswith("piper:"):
+        return [UCCHARAN]  # a phoneme set of another phonemiser than espeak-ng: espeak-ng would give the wrong one
     if _preference == ESPEAK:
         return [ESPEAK]
     if _preference == UCCHARAN:

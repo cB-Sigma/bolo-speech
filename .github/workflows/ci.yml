@@ -212,7 +212,7 @@ jobs:
             "soundfile>=0.12.1" "soxr>=0.5" "httpx>=0.27" "pyyaml>=6.0" "psutil>=5.9" \
             "sherpa-onnx>=2.0,<3" "faster-whisper>=1.1" "av>=12" "wyoming>=1.6" "aiortc>=1.9" \
             "opentelemetry-sdk>=1.27" "opentelemetry-exporter-otlp-proto-http>=1.27" \
-            "uccharan>=0.6.4,<0.7" \
+            "uccharan>=1.1,<2" \
             "pytest>=8" "pytest-asyncio>=0.24" "pytest-timeout>=2.3" "openai>=1.60" "websockets>=13" \
             "mypy>=1.13" types-PyYAML types-psutil "onnx>=1.16"
           python -m pip install --no-deps -e .
@@ -271,7 +271,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Image extras (uccharan 0.6 is on PyPI; the extra pins it)
+      - name: Image extras (uccharan comes from PyPI; the extra pins it)
         id: extras
         run: echo "extras=sherpa,faster-whisper,moonshine,av,wyoming,uccharan" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@v4

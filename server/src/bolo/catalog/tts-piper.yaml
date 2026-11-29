@@ -2210,6 +2210,8 @@
     - '*.py'
   options:
     language: uk-UA
+    # reads letters, not phonemes: never uccharan's (bolo.text.phonemize.PIPER_PHONEME_TYPES)
+    phoneme_type: text
   requires:
   - phonemizer
 - id: piper-tr-tr-dfki-medium
@@ -3966,5 +3968,865 @@
     convert: piper
   options:
     language: ta-IN
+  requires:
+  - phonemizer
+- id: piper-ar-jo-clartts-medium
+  aliases:
+  - piper-ar_JO-clartts-medium
+  - rhasspy/piper-voices/ar_JO-clartts-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - ar
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 63228594
+  license: 'Voice: CC BY 4.0 (ClArTTS, per the voice card)'
+  voices:
+  - id: clartts
+    name: Clartts
+    language: ar-JO
+    gender: ''
+  description: 'Piper voice ''clartts'' (Arabic, ar-JO, medium quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: ar_JO-clartts-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/ar/ar_JO/clartts/medium/ar_JO-clartts-medium.onnx
+      size: 63221984
+      sha256: 51b34b7b88800a6c76ec6e7ea9a6f968b7c8a76803ca7cf4410b0fc801bc8a09
+    - path: ar_JO-clartts-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/ar/ar_JO/clartts/medium/ar_JO-clartts-medium.onnx.json
+      size: 6064
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/ar/ar_JO/clartts/medium/MODEL_CARD
+      size: 546
+    convert: piper
+  options:
+    language: ar-JO
+  requires:
+  - phonemizer
+- id: piper-ar-jo-kareem-low
+  aliases:
+  - piper-ar_JO-kareem-low
+  - rhasspy/piper-voices/ar_JO-kareem-low
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - ar
+  tier: realtime
+  sample_rate: 16000
+  size_bytes: 63206590
+  license: 'See dataset licence: https://github.com/AliMokhammad/arabicttstrain/'
+  voices:
+  - id: kareem
+    name: Kareem
+    language: ar-JO
+    gender: ''
+  description: 'Piper voice ''kareem'' (Arabic, ar-JO, low quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: ar_JO-kareem-low.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/ar/ar_JO/kareem/low/ar_JO-kareem-low.onnx
+      size: 63201294
+      sha256: 2887e9d68b125965c747e1371fa21e1cef19555ea98d0795a0d5d71188b13890
+    - path: ar_JO-kareem-low.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/ar/ar_JO/kareem/low/ar_JO-kareem-low.onnx.json
+      size: 5022
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/ar/ar_JO/kareem/low/MODEL_CARD
+      size: 274
+    convert: piper
+  options:
+    language: ar-JO
+  requires:
+  - phonemizer
+- id: piper-cy-gb-bu-tts-medium
+  aliases:
+  - piper-cy_GB-bu_tts-medium
+  - rhasspy/piper-voices/cy_GB-bu_tts-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - cy
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 77066766
+  license: 'Voice: CC BY (BU-TTS, techiaith, per the voice card)'
+  features:
+  - multi-voice
+  description: 'Piper voice ''bu_tts'' (Welsh, cy-GB, medium quality, 7 speakers), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: cy_GB-bu_tts-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx
+      size: 77061326
+      sha256: 411b513cd35975b4248cbaa8e3e5a9d9a3b8db6b77680b821e37b75d984be329
+    - path: cy_GB-bu_tts-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx.json
+      size: 5145
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/cy/cy_GB/bu_tts/medium/MODEL_CARD
+      size: 295
+    convert: piper
+  options:
+    language: cy-GB
+  requires:
+  - phonemizer
+- id: piper-el-gr-joy-medium
+  aliases:
+  - piper-el_GR-joy-medium
+  - rhasspy/piper-voices/el_GR-joy-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - el
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 63523766
+  license: 'Voice: CC BY-NC 4.0 (non-commercial, per the voice card)'
+  commercial_use: false
+  voices:
+  - id: joy
+    name: Joy
+    language: el-GR
+    gender: ''
+  description: 'Piper voice ''joy'' (Greek, el-GR, medium quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: el_GR-joy-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/el/el_GR/joy/medium/el_GR-joy-medium.onnx
+      size: 63516050
+      sha256: 31b1d51dc72dd43a5429b67798e27599f8cdcfce8a80265bc6f50d932bf144bc
+    - path: el_GR-joy-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/el/el_GR/joy/medium/el_GR-joy-medium.onnx.json
+      size: 7367
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/el/el_GR/joy/medium/MODEL_CARD
+      size: 349
+    convert: piper
+  options:
+    language: el-GR
+  requires:
+  - phonemizer
+- id: piper-el-gr-rapunzelina-medium
+  aliases:
+  - piper-el_GR-rapunzelina-medium
+  - rhasspy/piper-voices/el_GR-rapunzelina-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - el
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 62955293
+  license: 'Voice: CC0-1.0'
+  voices:
+  - id: rapunzelina
+    name: Rapunzelina
+    language: el-GR
+    gender: ''
+  description: 'Piper voice ''rapunzelina'' (Greek, el-GR, medium quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: el_GR-rapunzelina-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx
+      size: 62950044
+      sha256: 3ca9fb3092215ee92edfc019b43feb0115ff4dfe638eb34474833ab1de840952
+    - path: el_GR-rapunzelina-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx.json
+      size: 4973
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/el/el_GR/rapunzelina/medium/MODEL_CARD
+      size: 276
+    convert: piper
+  options:
+    language: el-GR
+  requires:
+  - phonemizer
+- id: piper-et-ee-news-medium
+  aliases:
+  - piper-et_EE-news-medium
+  - rhasspy/piper-voices/et_EE-news-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - et
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 76764937
+  license: 'Voice: CC BY (Speech corpus of Estonian news sentences, META-SHARE unrestricted use, per the voice card)'
+  features:
+  - multi-voice
+  description: 'Piper voice ''news'' (Estonian, et-EE, medium quality, 4 speakers), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: et_EE-news-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/et/et_EE/news/medium/et_EE-news-medium.onnx
+      size: 76757937
+      sha256: e4a55ec42364c5a2d060bf51ef7525b141b24cd56426f61a3702b44f68f5f21f
+    - path: et_EE-news-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/et/et_EE/news/medium/et_EE-news-medium.onnx.json
+      size: 6353
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/et/et_EE/news/medium/MODEL_CARD
+      size: 647
+    convert: piper
+  options:
+    language: et-EE
+  requires:
+  - phonemizer
+- id: piper-fa-ir-ganji-medium
+  aliases:
+  - piper-fa_IR-ganji-medium
+  - rhasspy/piper-voices/fa_IR-ganji-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - fa
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 63521255
+  license: 'Voice: CC0-1.0'
+  voices:
+  - id: ganji
+    name: Ganji
+    language: fa-IR
+    gender: ''
+  description: 'Piper voice ''ganji'' (Persian, fa-IR, medium quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: fa_IR-ganji-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/fa/fa_IR/ganji/medium/fa_IR-ganji-medium.onnx
+      size: 63516050
+      sha256: 6a98504bb77dc2fd3a863c977d37e67a6a525fdf661917385d569a3ff78e6cae
+    - path: fa_IR-ganji-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/fa/fa_IR/ganji/medium/fa_IR-ganji-medium.onnx.json
+      size: 4958
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/fa/fa_IR/ganji/medium/MODEL_CARD
+      size: 247
+    convert: piper
+  options:
+    language: fa-IR
+  requires:
+  - phonemizer
+- id: piper-fa-ir-ganji-adabi-medium
+  aliases:
+  - piper-fa_IR-ganji_adabi-medium
+  - rhasspy/piper-voices/fa_IR-ganji_adabi-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - fa
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 63521267
+  license: 'Voice: CC0-1.0'
+  voices:
+  - id: ganji_adabi
+    name: Ganji Adabi
+    language: fa-IR
+    gender: ''
+  description: 'Piper voice ''ganji_adabi'' (Persian, fa-IR, medium quality, one speaker), taken from the Piper project
+    as published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: fa_IR-ganji_adabi-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/fa/fa_IR/ganji_adabi/medium/fa_IR-ganji_adabi-medium.onnx
+      size: 63516050
+      sha256: e9073b41ae65759dcf95778e569c8f3780406dac99549436f6ab8e7d2336ed72
+    - path: fa_IR-ganji_adabi-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/fa/fa_IR/ganji_adabi/medium/fa_IR-ganji_adabi-medium.onnx.json
+      size: 4964
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/fa/fa_IR/ganji_adabi/medium/MODEL_CARD
+      size: 253
+    convert: piper
+  options:
+    language: fa-IR
+  requires:
+  - phonemizer
+- id: piper-fa-ir-magnoliasis-medium
+  aliases:
+  - piper-fa_IR-magnoliasis-medium
+  - rhasspy/piper-voices/fa_IR-magnoliasis-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - fa
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 63229067
+  license: 'None: the dataset has no licence and no rights to use the voice were granted (per the voice card)'
+  commercial_use: false
+  voices:
+  - id: magnoliasis
+    name: Magnoliasis
+    language: fa-IR
+    gender: ''
+  description: 'Piper voice ''magnoliasis'' (Persian, fa-IR, medium quality, one speaker), taken from the Piper project
+    as published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: fa_IR-magnoliasis-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/fa/fa_IR/magnoliasis/medium/fa_IR-magnoliasis-medium.onnx
+      size: 63221984
+      sha256: 856025b3c16402e035daae3cd2a82ce36ad9c80f8a8f3d90fd101c6b6622cdec
+    - path: fa_IR-magnoliasis-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/fa/fa_IR/magnoliasis/medium/fa_IR-magnoliasis-medium.onnx.json
+      size: 6070
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/fa/fa_IR/magnoliasis/medium/MODEL_CARD
+      size: 1013
+    convert: piper
+  options:
+    language: fa-IR
+  requires:
+  - phonemizer
+- id: piper-fa-ir-reza-ibrahim-medium
+  aliases:
+  - piper-fa_IR-reza_ibrahim-medium
+  - rhasspy/piper-voices/fa_IR-reza_ibrahim-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - fa
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 63516640
+  license: 'Voice: CC0-1.0'
+  voices:
+  - id: reza_ibrahim
+    name: Reza Ibrahim
+    language: fa-IR
+    gender: ''
+  description: 'Piper voice ''reza_ibrahim'' (Persian, fa-IR, medium quality, one speaker), taken from the Piper project
+    as published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: fa_IR-reza_ibrahim-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/fa/fa_IR/reza_ibrahim/medium/fa_IR-reza_ibrahim-medium.onnx
+      size: 63511038
+      sha256: 99f0c31464a2120831ca87d079e10a9a2b3e426cc1ee662d80ff9042df15cd3c
+    - path: fa_IR-reza_ibrahim-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/fa/fa_IR/reza_ibrahim/medium/fa_IR-reza_ibrahim-medium.onnx.json
+      size: 4967
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/fa/fa_IR/reza_ibrahim/medium/MODEL_CARD
+      size: 635
+    convert: piper
+  options:
+    language: fa-IR
+  requires:
+  - phonemizer
+- id: piper-he-il-saspeech-medium
+  aliases:
+  - piper-he_IL-saspeech-medium
+  - rhasspy/piper-voices/he_IL-saspeech-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - he
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 63228339
+  license: 'See dataset licence: https://www.openslr.org/134'
+  voices:
+  - id: saspeech
+    name: Saspeech
+    language: he-IL
+    gender: ''
+  description: 'Piper voice ''saspeech'' (Hebrew, he-IL, medium quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan''s Hebrew compatible
+    mode, which follows the Hebrew phonemiser Piper 1.6 trained it on (phoneme_type hebrew; espeak-ng''s Hebrew is not
+    what it learned). The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: he_IL-saspeech-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/he/he_IL/saspeech/medium/he_IL-saspeech-medium.onnx
+      size: 63221984
+      sha256: 45a5fe1f4dc027fdd39d3a2ce80242580f234ae6319b6e8c67f6966e4cc4fe23
+    - path: he_IL-saspeech-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/he/he_IL/saspeech/medium/he_IL-saspeech-medium.onnx.json
+      size: 5901
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/he/he_IL/saspeech/medium/MODEL_CARD
+      size: 454
+    convert: piper
+  options:
+    language: he-IL
+    phoneme_type: hebrew
+  requires:
+  - phonemizer
+- id: piper-is-is-salka-medium
+  aliases:
+  - piper-is_IS-salka-medium
+  - rhasspy/piper-voices/is_IS-salka-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - is
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 76499870
+  license: 'See dataset licence: http://hdl.handle.net/20.500.12537/104'
+  voices:
+  - id: salka
+    name: Salka
+    language: is-IS
+    gender: ''
+  description: 'Piper voice ''salka'' (Icelandic, is-IS, medium quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: is_IS-salka-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/is/is_IS/salka/medium/is_IS-salka-medium.onnx
+      size: 76495465
+      sha256: 392a8e033772de8f7d4afa3258580f0fd509678b55014c3dc1a0d3e231475d0e
+    - path: is_IS-salka-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/is/is_IS/salka/medium/is_IS-salka-medium.onnx.json
+      size: 4164
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/is/is_IS/salka/medium/MODEL_CARD
+      size: 241
+    convert: piper
+  options:
+    language: is-IS
+  requires:
+  - phonemizer
+- id: piper-is-is-steinn-medium
+  aliases:
+  - piper-is_IS-steinn-medium
+  - rhasspy/piper-voices/is_IS-steinn-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - is
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 76499872
+  license: 'See dataset licence: http://hdl.handle.net/20.500.12537/104'
+  voices:
+  - id: steinn
+    name: Steinn
+    language: is-IS
+    gender: ''
+  description: 'Piper voice ''steinn'' (Icelandic, is-IS, medium quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: is_IS-steinn-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/is/is_IS/steinn/medium/is_IS-steinn-medium.onnx
+      size: 76495465
+      sha256: f10fa173c46fb9b9b683066e3198f61716ab8ab310ffce67004ba25d86bb74b1
+    - path: is_IS-steinn-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/is/is_IS/steinn/medium/is_IS-steinn-medium.onnx.json
+      size: 4165
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/is/is_IS/steinn/medium/MODEL_CARD
+      size: 242
+    convert: piper
+  options:
+    language: is-IS
+  requires:
+  - phonemizer
+- id: piper-is-is-ugla-medium
+  aliases:
+  - piper-is_IS-ugla-medium
+  - rhasspy/piper-voices/is_IS-ugla-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - is
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 76499868
+  license: 'See dataset licence: http://hdl.handle.net/20.500.12537/104'
+  voices:
+  - id: ugla
+    name: Ugla
+    language: is-IS
+    gender: ''
+  description: 'Piper voice ''ugla'' (Icelandic, is-IS, medium quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: is_IS-ugla-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/is/is_IS/ugla/medium/is_IS-ugla-medium.onnx
+      size: 76495465
+      sha256: b43aef7648d13f68b6db0032d85716b82ca78716218a68442fd7f12444a73b24
+    - path: is_IS-ugla-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/is/is_IS/ugla/medium/is_IS-ugla-medium.onnx.json
+      size: 4163
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/is/is_IS/ugla/medium/MODEL_CARD
+      size: 240
+    convert: piper
+  options:
+    language: is-IS
+  requires:
+  - phonemizer
+- id: piper-kk-kz-iseke-x-low
+  aliases:
+  - piper-kk_KZ-iseke-x_low
+  - rhasspy/piper-voices/kk_KZ-iseke-x_low
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - kk
+  tier: realtime
+  sample_rate: 16000
+  size_bytes: 28135198
+  license: 'Voice: CC-BY-4.0'
+  voices:
+  - id: iseke
+    name: Iseke
+    language: kk-KZ
+    gender: ''
+  description: 'Piper voice ''iseke'' (Kazakh, kk-KZ, x-low quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: kk_KZ-iseke-x_low.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/kk/kk_KZ/iseke/x_low/kk_KZ-iseke-x_low.onnx
+      size: 28130791
+      sha256: dcf526e1c089823c9f896f8f7fddd9b05d538752e139c8a2b4cf4fba41c9715c
+    - path: kk_KZ-iseke-x_low.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/kk/kk_KZ/iseke/x_low/kk_KZ-iseke-x_low.onnx.json
+      size: 4168
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/kk/kk_KZ/iseke/x_low/MODEL_CARD
+      size: 239
+    convert: piper
+  options:
+    language: kk-KZ
+  requires:
+  - phonemizer
+- id: piper-kk-kz-raya-x-low
+  aliases:
+  - piper-kk_KZ-raya-x_low
+  - rhasspy/piper-voices/kk_KZ-raya-x_low
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - kk
+  tier: realtime
+  sample_rate: 16000
+  size_bytes: 28135196
+  license: 'Voice: CC-BY-4.0'
+  voices:
+  - id: raya
+    name: Raya
+    language: kk-KZ
+    gender: ''
+  description: 'Piper voice ''raya'' (Kazakh, kk-KZ, x-low quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: kk_KZ-raya-x_low.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.onnx
+      size: 28130791
+      sha256: 75552af00254baee9f85b976877e039f9530ea86ddb83d70262b72925785a0aa
+    - path: kk_KZ-raya-x_low.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.onnx.json
+      size: 4167
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/kk/kk_KZ/raya/x_low/MODEL_CARD
+      size: 238
+    convert: piper
+  options:
+    language: kk-KZ
+  requires:
+  - phonemizer
+- id: piper-ko-kr-kss-medium
+  aliases:
+  - piper-ko_KR-kss-medium
+  - rhasspy/piper-voices/ko_KR-kss-medium
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - ko
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 63228737
+  license: 'See dataset licence: https://creativecommons.org/licenses/by-nc-sa/4.0/'
+  commercial_use: false
+  voices:
+  - id: kss
+    name: Kss
+    language: ko-KR
+    gender: ''
+  description: 'Piper voice ''kss'' (Korean, ko-KR, medium quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: ko_KR-kss-medium.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/ko/ko_KR/kss/medium/ko_KR-kss-medium.onnx
+      size: 63221984
+      sha256: 4c734a734ae97d708ef94f147ad920d92b625a8a195b2c045ab3064c29ee0281
+    - path: ko_KR-kss-medium.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/ko/ko_KR/kss/medium/ko_KR-kss-medium.onnx.json
+      size: 6222
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/ko/ko_KR/kss/medium/MODEL_CARD
+      size: 531
+    convert: piper
+  options:
+    language: ko-KR
+  requires:
+  - phonemizer
+- id: piper-uk-ua-lada-x-low
+  aliases:
+  - piper-uk_UA-lada-x_low
+  - rhasspy/piper-voices/uk_UA-lada-x_low
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - uk
+  tier: realtime
+  sample_rate: 16000
+  size_bytes: 20633266
+  license: 'Voice: Apache-2.0'
+  voices:
+  - id: lada
+    name: Lada
+    language: uk-UA
+    gender: ''
+  description: 'Piper voice ''lada'' (Ukrainian, uk-UA, x-low quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: uk_UA-lada-x_low.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/uk/uk_UA/lada/x_low/uk_UA-lada-x_low.onnx
+      size: 20628813
+      sha256: f8d015d3fc19ea6bd8ac3ca1fd0c0fbac5054c609599ee73799235fd2cf5c786
+    - path: uk_UA-lada-x_low.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/uk/uk_UA/lada/x_low/uk_UA-lada-x_low.onnx.json
+      size: 4186
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/uk/uk_UA/lada/x_low/MODEL_CARD
+      size: 267
+    convert: piper
+  options:
+    language: uk-UA
+  requires:
+  - phonemizer
+- id: piper-uk-ua-mykyta-high
+  aliases:
+  - piper-uk_UA-mykyta-high
+  - rhasspy/piper-voices/uk_UA-mykyta-high
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - uk
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 114209220
+  license: 'Voice: Apache-2.0'
+  voices:
+  - id: mykyta
+    name: Mykyta
+    language: uk-UA
+    gender: ''
+  description: 'Piper voice ''mykyta'' (Ukrainian, uk-UA, high quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: uk_UA-mykyta-high.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx
+      size: 114204024
+      sha256: 081d253cd246d7d4d698c6dd147b74cad498dafd213527887a3a490519138243
+    - path: uk_UA-mykyta-high.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/uk/uk_UA/mykyta/high/uk_UA-mykyta-high.onnx.json
+      size: 4904
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/uk/uk_UA/mykyta/high/MODEL_CARD
+      size: 292
+    convert: piper
+  options:
+    language: uk-UA
+  requires:
+  - phonemizer
+- id: piper-uk-ua-oleksa-high
+  aliases:
+  - piper-uk_UA-oleksa-high
+  - rhasspy/piper-voices/uk_UA-oleksa-high
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - uk
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 114209220
+  license: 'Voice: Apache-2.0'
+  voices:
+  - id: oleksa
+    name: Oleksa
+    language: uk-UA
+    gender: ''
+  description: 'Piper voice ''oleksa'' (Ukrainian, uk-UA, high quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: uk_UA-oleksa-high.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/uk/uk_UA/oleksa/high/uk_UA-oleksa-high.onnx
+      size: 114204024
+      sha256: e5524d8d6b3685abd6daa616edae22c782b1eaa1541c0e5922183cf5f2d155b7
+    - path: uk_UA-oleksa-high.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/uk/uk_UA/oleksa/high/uk_UA-oleksa-high.onnx.json
+      size: 4904
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/uk/uk_UA/oleksa/high/MODEL_CARD
+      size: 292
+    convert: piper
+  options:
+    language: uk-UA
+  requires:
+  - phonemizer
+- id: piper-uk-ua-tetiana-high
+  aliases:
+  - piper-uk_UA-tetiana-high
+  - rhasspy/piper-voices/uk_UA-tetiana-high
+  task: tts
+  engine: sherpa-onnx
+  kind: vits
+  family: Piper
+  languages:
+  - uk
+  tier: realtime
+  sample_rate: 22050
+  size_bytes: 114209223
+  license: 'Voice: Apache-2.0'
+  voices:
+  - id: tetiana
+    name: Tetiana
+    language: uk-UA
+    gender: ''
+  description: 'Piper voice ''tetiana'' (Ukrainian, uk-UA, high quality, one speaker), taken from the Piper project as
+    published and converted for sherpa-onnx by bolo after the download; phonemes from uccharan where it covers the
+    language, else espeak-ng. The licence of a Piper voice follows its training data: check it before commercial use.'
+  source_url: https://huggingface.co/rhasspy/piper-voices
+  validated: untested
+  source:
+    urls:
+    - path: uk_UA-tetiana-high.onnx
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/uk/uk_UA/tetiana/high/uk_UA-tetiana-high.onnx
+      size: 114204024
+      sha256: 1206d8447b99632badeb63d6132241f76cf551874e5254eb8836db36aed7c85c
+    - path: uk_UA-tetiana-high.onnx.json
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/uk/uk_UA/tetiana/high/uk_UA-tetiana-high.onnx.json
+      size: 4905
+    - path: MODEL_CARD
+      url: https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/uk/uk_UA/tetiana/high/MODEL_CARD
+      size: 294
+    convert: piper
+  options:
+    language: uk-UA
   requires:
   - phonemizer

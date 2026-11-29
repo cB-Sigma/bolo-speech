@@ -159,8 +159,8 @@ class PullRequest(BaseModel):
     task: str | None = None
     accept_license: bool = Field(
         default=False,
-        description="Only for uccharan's CC BY-SA 4.0 packs (`uccharan-xlit-*`, `uccharan-wikipron-*`): accept the "
-        "licence.",
+        description="Only for uccharan's CC BY-SA 4.0 packs (`uccharan-xlit-*`, `uccharan-wikipron-*`, "
+        "`uccharan-stress-*`): accept the licence.",
     )
 
 

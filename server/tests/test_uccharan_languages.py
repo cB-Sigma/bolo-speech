@@ -1,8 +1,8 @@
-"""uccharan 0.6: every language it phonemises goes through it, and its language packs are downloaded by bolo.
+"""uccharan 1.1: every language it phonemises goes through it, and its language packs are downloaded by bolo.
 
 Most tests put a small uccharan-shaped module in place of the real one and serve its packs from a local HTTP
 server, so they pass with any uccharan (or none) and never touch the network. The last ones use the installed
-uccharan when it is 0.6 or later, and one real test (BOLO_TEST_REAL=1) downloads de.ucd from uccharan's release.
+uccharan when it is recent enough, and one real test (BOLO_TEST_REAL=1) downloads de.ucd from uccharan's release.
 """
 
 from __future__ import annotations
@@ -175,9 +175,15 @@ def add_voice(core: Bolo, model_id: str, language: str) -> None:
         # BCP-47 tags, as the catalog writes them
         ("es-ES", "es"), ("pt-BR", "pt-br"), ("pt-PT", "pt"), ("fr-BE", "fr-be"), ("da-DK", "da"),
         ("de_DE", "de"), ("ur-PK", "ur"), ("nl-BE", "nl"), ("no-NO", "nb"), ("hi-IN", "hi"), ("en", "en-us"),
+        # uccharan 1.1's languages, as Piper's voices (espeak-ng voice names) and the catalog write them
+        ("cmn", "cmn"), ("zh", "cmn"), ("zh-CN", "cmn"), ("zh-HK", "yue"), ("yue", "yue"), ("ru-RU", "ru"),
+        ("uk", "uk"), ("ja", "ja"), ("fa", "fa"), ("fa-IR", "fa"), ("vi", "vi"), ("vi-VN", "vi"),
+        ("vi-vn-x-south", "vi-vn-x-south"), ("sw", "sw"), ("sw-CD", "sw"), ("ms", "ms"), ("he-IL", "he"),
+        ("iw", "he"), ("ar-JO", "ar"), ("ko-KR", "ko"), ("sr-RS", "sr"), ("kk-KZ", "kk"), ("cy-GB", "cy"),
+        ("lb-LU", "lb"), ("fil", "tl"), ("mni", "mni"), ("ks", "ks"),
         # not uccharan's: espeak-ng (when installed) phonemises these
-        ("cmn", None), ("ru-RU", None), ("es-419", None), ("es-MX", None), ("fr-CA", None), ("ja", None),
-        ("", None),
+        ("es-419", None), ("es-MX", None), ("fr-CA", None), ("cmn-latn-pinyin", None), ("fa-latn", None),
+        ("vi-vn-x-central", None), ("eu", None), ("hy", None), ("", None),
     ],
 )  # fmt: skip
 def test_voice_language_to_uccharan_tag(voice: str, tag: str | None) -> None:
@@ -191,9 +197,65 @@ def test_profiles_cover_what_the_voices_speak() -> None:
     }
     assert kokoro == {"en-us": "en-us", "en-gb": "en-gb", "es": "es", "fr-fr": "fr", "it": "it", "pt-br": "pt-br",
                       "hi": "hi"}  # fmt: skip
-    assert phonemize.uccharan_language("kokoro", "ja") is None and phonemize.uccharan_language("kokoro", "de") is None
+    # Kokoro's Japanese voices read misaki's symbols, which uccharan's kokoro profile writes
+    assert phonemize.uccharan_language("kokoro", "ja") == "ja" and phonemize.uccharan_language("kokoro", "de") is None
     assert phonemize.uccharan_language("kitten", "es") is None and phonemize.uccharan_language("matcha", "en-us")
-    assert len(phonemize.UCCHARAN_SUPPORT["piper"]) == 41  # 39 languages, with en-us/en-gb and fr/fr-be/fr-ch
+    # 73 languages: en-us and en-gb are two, fr-be, fr-ch and vi-vn-x-south accents of fr and vi
+    assert len(phonemize.UCCHARAN_SUPPORT["piper"]) == 76
+
+
+@pytest.mark.parametrize(
+    ("phoneme_type", "language", "tag"),
+    [
+        (None, "he", "he"), ("espeak", "lt", "lt"),
+        # Piper's Hebrew phonemiser is what uccharan's Hebrew compatible mode writes
+        ("hebrew", "he", "he"), ("hebrew", "he-IL", "he"), ("hebrew", "ar", None),
+        # Piper's own phonemisers for these: never uccharan
+        ("lithuanian", "lt", None), ("japanese", "ja", None), ("thai", "th", None), ("pinyin", "zh", None),
+        ("text", "uk", None),
+    ],
+)  # fmt: skip
+def test_piper_phoneme_type_decides(phoneme_type: str | None, language: str, tag: str | None) -> None:
+    profile = phonemize.piper_profile(phoneme_type)
+    assert profile == ("piper" if phoneme_type in (None, "espeak") else f"piper:{phoneme_type}")
+    assert phonemize.uccharan_language(profile, language) == tag
+
+
+def test_voices_of_another_phonemiser(fake: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    espeak = phonemize.EspeakExecutable("/usr/bin/espeak-ng")
+    monkeypatch.setattr(phonemize, "get_phonemizer", lambda: espeak)
+    fake._native.missing_packs = lambda lang, profile: []
+    # Hebrew: uccharan's piper profile, and never espeak-ng (its Hebrew is not what the voice learned)
+    ph = phonemize.select("piper:hebrew", "he")
+    assert ph is not None and ph.component == "uccharan"
+    assert phonemize.candidates("piper:hebrew", "he") == ["uccharan"]
+    assert "".join(map(chr, ph.voice_codepoints("שלום.", "he", "piper:hebrew")[0])) == "heˈשלום"
+    assert fake.state["calls"][-1] == ("he", "sherpa-onnx")
+    monkeypatch.setattr(phonemize, "get_uccharan", lambda: None)
+    with pytest.raises(ComponentMissing, match="install uccharan") as err:
+        phonemize.require("piper:hebrew", "he")
+    assert "eSpeak NG" not in err.value.message
+    # Lithuanian's own phonemiser: not uccharan (espeak-ng, when installed, as before)
+    assert phonemize.candidates("piper:lithuanian", "lt") == ["espeak-ng"]
+    assert phonemize.select("piper:lithuanian", "lt") is espeak and phonemize.select("piper", "lt") is espeak
+
+
+def test_catalog_piper_voices_say_their_phoneme_type() -> None:
+    from bolo.catalog import Catalog
+
+    catalog = Catalog.load()
+
+    def target(model_id: str) -> tuple[str, str]:
+        spec = catalog.resolve(model_id)
+        assert spec is not None, model_id
+        return spec.phoneme_target()
+
+    assert target("piper-he-il-saspeech-medium") == ("piper:hebrew", "he-IL")
+    assert target("piper-uk-ua-ukrainian-tts-medium") == ("piper:text", "uk-UA")
+    assert target("piper-ko-kr-kss-medium") == ("piper", "ko-KR")
+    assert phonemize.uccharan_language(*target("piper-he-il-saspeech-medium")) == "he"
+    assert phonemize.uccharan_language(*target("piper-zh-cn-huayan-medium")) == "cmn"
+    assert phonemize.uccharan_language(*target("piper-uk-ua-ukrainian-tts-medium")) is None
 
 
 @pytest.mark.parametrize("language", ["es", "de", "fr-be", "da", "pt-br", "ur"])
@@ -217,13 +279,13 @@ def test_espeak_voice_codes_reach_uccharan_as_its_tags(fake: Any) -> None:
 
 
 def test_languages_uccharan_lacks_go_to_espeak_or_fail_clearly(fake: Any, monkeypatch: pytest.MonkeyPatch) -> None:
-    for language in ("cmn", "ru", "es-419"):
+    for language in ("eu", "hy", "es-419"):
         assert phonemize.select("piper", language) is None
         with pytest.raises(ComponentMissing, match="espeak-ng"):
             phonemize.require("piper", language)
     espeak = phonemize.EspeakExecutable("/usr/bin/espeak-ng")
     monkeypatch.setattr(phonemize, "get_phonemizer", lambda: espeak)
-    assert phonemize.select("piper", "cmn") is espeak and phonemize.select("piper", "es") is not espeak
+    assert phonemize.select("piper", "eu") is espeak and phonemize.select("piper", "es") is not espeak
 
 
 def test_an_older_uccharan_is_not_used_for_languages_it_lacks(fake: Any, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -231,7 +293,7 @@ def test_an_older_uccharan_is_not_used_for_languages_it_lacks(fake: Any, monkeyp
     old = phonemize.UccharanPhonemizer(fake)
     monkeypatch.setattr(phonemize, "get_uccharan", lambda: old)
     assert phonemize.select("piper", "en-us") is old and phonemize.select("piper", "de") is None
-    with pytest.raises(ComponentMissing, match=r"uccharan>=1\.0,<2"):
+    with pytest.raises(ComponentMissing, match=r"uccharan>=1\.1,<2"):
         phonemize.resolve("piper", "de", "uccharan")
 
 
@@ -251,9 +313,9 @@ def test_text_normalisation_language(fake: Any, monkeypatch: pytest.MonkeyPatch)
     fake.WordList = object
     fake.normalize = lambda text, lang, **kw: types.SimpleNamespace(text=readings[lang][text])
     monkeypatch.setattr(wordlists, "uccharan_module", lambda: fake)
-    tags = {t: prepare.uccharan_language(t) for t in ("pt-BR", "fr-BE", "nb-NO", "ur-PK", "es-MX", "ru", None)}
-    assert tags == {"pt-BR": "pt-br", "fr-BE": "fr-be", "nb-NO": "nb", "ur-PK": "ur", "es-MX": None, "ru": None,
-                    None: "en-us"}  # fmt: skip
+    tags = {t: prepare.uccharan_language(t) for t in ("pt-BR", "fr-BE", "nb-NO", "ur-PK", "es-MX", "ru", "eu", None)}
+    assert tags == {"pt-BR": "pt-br", "fr-BE": "fr-be", "nb-NO": "nb", "ur-PK": "ur", "es-MX": None, "ru": "ru",
+                    "eu": None, None: "en-us"}  # fmt: skip
     # uccharan's normalise-only mode is used where it reads numbers in the language itself
     assert prepare.normalizes_numbers("es") is True
     assert prepare.normalizes_numbers("de") is False  # read in English: bolo's light normaliser instead
@@ -430,6 +492,22 @@ def test_share_alike_packs_are_never_downloaded_automatically(
     assert packs.ensure("hi", "piper", required=False) == []
     assert not release.requests and packs.auto_download() is True
     assert packs.is_share_alike("xlit-hi") and packs.is_share_alike("wikipron-en-us") and not packs.is_share_alike("de")
+    # uccharan 1.1's Russian and Ukrainian stress lists from Wiktionary are CC BY-SA 4.0 too
+    assert packs.is_share_alike("stress-ru") and packs.is_share_alike("stress-uk")
+    stress = packs.Pack("stress-ru", "0" * 64, 5)
+    assert (
+        stress.license == "CC BY-SA 4.0"
+        and stress.language == "ru"
+        and "only when you install it" in stress.description
+    )
+    assert packs.command("stress-uk") == "bolo pull uccharan-stress-uk --accept-license"
+
+
+def test_pack_licences_are_labelled() -> None:
+    """Every pack is one bolo may download on first use; the label says whose terms its data comes under."""
+    assert packs.Pack("ja", "0" * 64, 5).license == "BSD-3-Clause"
+    assert packs.Pack("yue", "0" * 64, 5).license == "CC BY 4.0"
+    assert packs.Pack("cmn", "0" * 64, 5).license == "Apache-2.0" and not packs.is_share_alike("ja")
 
 
 def test_packs_are_components(
@@ -542,25 +620,25 @@ def test_configure_turns_uccharan_own_downloads_off(fake: Any, monkeypatch: pyte
 # -- the installed uccharan -----------------------------------------------------------------------------------------
 
 
-def _real_uccharan() -> Any:
+def _real_uccharan(minimum: tuple[int, ...] = (0, 6)) -> Any:
     try:
         import uccharan  # type: ignore[import-not-found,unused-ignore]
     except ImportError:
         return None
     version = tuple(int(x) for x in str(getattr(uccharan, "__version__", "0")).split(".")[:2] if x.isdigit())
-    return uccharan if version >= (0, 6) else None
+    return uccharan if version >= minimum else None
 
 
 needs_uccharan_06 = pytest.mark.skipif(_real_uccharan() is None, reason="needs uccharan 0.6 or later")
+needs_uccharan_11 = pytest.mark.skipif(_real_uccharan((1, 1)) is None, reason="needs uccharan 1.1 or later")
 
 
-@needs_uccharan_06
+@needs_uccharan_11
 def test_installed_uccharan_spanish_needs_no_pack() -> None:
     real = _real_uccharan()
     ph = phonemize.UccharanPhonemizer(real)
-    assert ph.supports("piper", "es") and ph.supports("kokoro", "pt-br") and not ph.supports("piper", "cmn")
-    assert set(phonemize.UCCHARAN_LANGUAGES) <= set(real.LANGUAGES)
-    assert set(real.packs.PACKS) >= {"de", "fr", "ur", "xlit-hi", "wikipron-hi"} and len(real.packs.PACKS) == 35
+    assert ph.supports("piper", "es") and ph.supports("kokoro", "pt-br") and not ph.supports("piper", "eu")
+    assert set(real.packs.PACKS) >= {"de", "fr", "ur", "xlit-hi", "wikipron-hi", "ja", "cmn", "stress-ru"}
     assert packs.needed("es", "piper") == []
     text = "".join(map(chr, ph.voice_codepoints("El niño come.", "es-ES", "piper")[0]))
     assert "ɲ" in text
@@ -587,11 +665,30 @@ def test_installed_uccharan_reads_numbers_in_the_latin_languages(monkeypatch: py
 def test_installed_uccharan_writes_numbers_as_words_in_every_language(monkeypatch: pytest.MonkeyPatch) -> None:
     """uccharan 0.6.2 writes numbers as words in all its languages (0.6.1: lookup keys in Sinhala and Sindhi)."""
     monkeypatch.setattr(prepare, "_reads_numbers", {})
-    for tag in phonemize.UCCHARAN_LANGUAGES:
-        assert prepare.normalizes_numbers(tag), tag
     real = _uccharan_061((0, 6, 2))
+    for tag in phonemize.UCCHARAN_LANGUAGES:
+        if tag in real.LANGUAGES:
+            assert prepare.normalizes_numbers(tag), tag
     assert real.normalize("25", "si", digits="request").text == "විසිපහ"
     assert real.normalize("25", "sd", digits="request").text == "پنجويهه"
+
+
+@needs_uccharan_11
+def test_every_language_bolo_routes_is_one_the_installed_uccharan_has() -> None:
+    """UCCHARAN_LANGUAGES is uccharan's own list: each tag is accepted by the installed uccharan (its normaliser
+    needs no pack and refuses a tag it does not know), and every tag uccharan has is routed."""
+    real = _real_uccharan()
+    assert set(phonemize.UCCHARAN_LANGUAGES) == set(real.LANGUAGES)
+    with pytest.raises(ValueError, match="unknown language"):
+        real.normalize("1", "xx")
+    for tag in phonemize.UCCHARAN_LANGUAGES:
+        assert real.normalize("1", tag).text.strip(), tag
+        assert phonemize.uccharan_tag(tag) == tag
+    # the packs uccharan reads a language with are ones bolo downloads on its own; the share-alike ones are not
+    for tag in phonemize.UCCHARAN_LANGUAGES:
+        assert not any(packs.is_share_alike(n) for n in real._native.missing_packs(tag, "espeak-ipa")), tag
+    optional = {n for n in real.packs.PACKS if n.startswith(("wikipron-", "xlit-", "stress-"))}
+    assert optional and all(packs.is_share_alike(n) for n in optional)
 
 
 @needs_uccharan_06

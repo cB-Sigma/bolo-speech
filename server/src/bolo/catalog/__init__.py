@@ -120,21 +120,25 @@ class ModelSpec:
 
     def phoneme_target(self, voice_id: str | None = None) -> tuple[str, str]:
         """``(profile, language)`` of a voice that reads phonemes, for choosing the phonemiser. A catalog voice
-        with a ``language`` of its own (Paradee's British voices next to its American ones) reads in that one."""
-        from bolo.text.phonemize import PROFILE_BY_KIND
+        with a ``language`` of its own (Paradee's British voices next to its American ones) reads in that one. A
+        Piper voice whose ``phoneme_type`` option names another phonemiser than espeak-ng gets ``piper:<type>``."""
+        from bolo.text.phonemize import PROFILE_BY_KIND, piper_profile
 
+        profile = PROFILE_BY_KIND.get(self.kind, "piper")
+        if profile == "piper":
+            profile = piper_profile(self.options.get("phoneme_type"))
         own = next(
             (v.get("language") for v in self.voices if voice_id and str(v.get("id", "")).lower() == voice_id.lower()),
             None,
         )
         if own:
-            return PROFILE_BY_KIND.get(self.kind, "piper"), str(own)
+            return profile, str(own)
         language = str(self.options.get("espeak_voice") or self.options.get("language") or "")
         if not language and self.voices:
             language = str(self.voices[0].get("language", ""))
         if not language and self.languages:
             language = self.languages[0]
-        return PROFILE_BY_KIND.get(self.kind, "piper"), language
+        return profile, language
 
     @property
     def plugin(self) -> str | None:
