@@ -6,6 +6,17 @@ aims to follow [Semantic Versioning](https://semver.org/) once it reaches 1.0.
 
 ## [Unreleased]
 
+### Added
+
+- **`parakeet-redux`: Moondream's Parakeet Redux** (moondream/parakeet-redux, CC BY 4.0: credit Moondream and
+  NVIDIA), parakeet-tdt-0.6b-v3 with a ternary (1.58-bit) encoder, 25 European languages, through sherpa-onnx's int8
+  export (csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int8). ONNX Runtime has no ternary kernel, so the
+  export is dense: 670 MB like v3, not the 178 MB checkpoint. On a 4-vCPU Xeon (AVX-512 VNNI), over bolo's English
+  samples, the "ask not" and LibriSpeech clips and the Parakeet repositories' de, en, es and fr clips (151 words):
+  WER 0 % against 2.0 % for parakeet-tdt-0.6b-v3, 0.090 s per second of audio against 0.084, 837 MB in memory
+  against 885 MB. The exporter's FLEURS numbers put this int8 package behind v3 int8 in English (13.9 % against
+  11.2 %); the description says so.
+
 ### Fixed
 
 - **`bolo pull` repairs a copy that lacks files this machine needs.** whisper-large-v3-turbo pulled on a CPU with

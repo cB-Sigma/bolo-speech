@@ -1256,6 +1256,87 @@
     - '*.mp4'
     - '*.mov'
     - '*.srt'
+- id: parakeet-redux
+  aliases:
+  - moondream/parakeet-redux
+  task: stt
+  engine: sherpa-onnx
+  kind: nemo_transducer
+  family: Parakeet
+  languages:
+  - bg
+  - hr
+  - cs
+  - da
+  - nl
+  - en
+  - et
+  - fi
+  - fr
+  - de
+  - el
+  - hu
+  - it
+  - lv
+  - lt
+  - mt
+  - pl
+  - pt
+  - ro
+  - sk
+  - sl
+  - es
+  - sv
+  - ru
+  - uk
+  tier: accuracy
+  size_bytes: 670576850
+  params: 600000000
+  license: CC-BY-4.0
+  license_url: https://huggingface.co/moondream/parakeet-redux
+  features:
+  - timestamps
+  - punctuation
+  description: 'Moondream Parakeet Redux: NVIDIA Parakeet TDT 0.6B v3 with every encoder weight -1, 0 or +1 (1.58-bit),
+    the same 25 European languages and tokenizer; int8 transducer in sherpa-onnx. Its card: "License is CC-BY-4.0,
+    same as the original": credit Moondream (the ternary model) and NVIDIA (parakeet-tdt-0.6b-v3). ONNX Runtime has
+    no ternary kernel, so this is sherpa-onnx''s export with the packing decoded into a dense graph and quantised to
+    int8: 670 MB like parakeet-tdt-0.6b-v3, not the 178 MB checkpoint, and not faster here. The exporter measured the
+    int8 package behind the float one on FLEURS English (WER 13.9 % against 7.6 %; v3 int8 11.2 %), ahead of v3 on
+    Maltese.'
+  source_url: https://huggingface.co/moondream/parakeet-redux
+  validated: cpu
+  measured:
+    rtf: 0.1274
+    audio_s: 6.6
+    load_s: 2.69
+    memory_mb: 837
+    threads: 4
+    engine: sherpa-onnx 2.0.3
+    hardware: 4 vCPU x86_64 (Intel(R) Xeon(R) Processor @ 2.10GHz), no GPU
+    date: '2026-11-29'
+    test_audio: csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int8/test_wavs/de.wav
+    note: 'Eight clips, 49 s, 151 words (bolo''s en-short and en-long samples, the "ask not" clip, LibriSpeech
+      test_wavs/0.wav, and the de, en, es and fr test_wavs of the Parakeet repositories): WER 0 %, against 2.0 % for
+      parakeet-tdt-0.6b-v3 int8 on the same run ("Spee servers", "brothers", "que"); 0.090 s per second of audio
+      against 0.084 (best of three per clip), 837 MB in memory against 885 MB. Too few words to rank the two.'
+  source:
+    repo: csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int8
+    revision: 9b107365f4227b2021a67f7eb1c265bfec224edc
+    include:
+    - '*.int8.onnx'
+    - tokens.txt
+    exclude:
+    - espeak-ng-data/*
+    - test_wavs/*
+    - '*.md'
+    - '*.sh'
+    - '*.py'
+    - .gitattributes
+    - '*.wav'
+    - '*.mp4'
+    - '*.mov'
+    - '*.srt'
 - id: parakeet-tdt-ctc-110m
   aliases:
   - nvidia/parakeet-tdt_ctc-110m
