@@ -6,6 +6,8 @@ aims to follow [Semantic Versioning](https://semver.org/) once it reaches 1.0.
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-10
+
 ### Added
 
 - **RESPIN recognisers for Maithili, Magahi and Bhojpuri**: IISc SPIRE Lab's ESPnet E-Branchformer baselines
