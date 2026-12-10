@@ -14,9 +14,11 @@ classes: **P** permissive (MIT, Apache-2.0, CC-BY, CC0), **NC** non-commercial, 
 | --- | --- | --- |
 | Hindi | P, run here (also G/T: SraVaani, official IndicConformer) | P (Piper, Kokoro, SYSPIN; some Piper voices NC); NC MMS; G/T Indic Parler-TTS, IndicF5 |
 | Bengali, Telugu, Tamil, Malayalam, Marathi, Urdu, Nepali, Gujarati | P, run here | P (some Piper voices NC); NC MMS for most |
-| Kannada, Maithili | P, run here | P (SYSPIN); NC MMS |
-| Magahi, Chhattisgarhi | Hindi model only | P (SYSPIN); NC MMS (run here) |
-| Bhojpuri (not a scheduled language) | Hindi model (41 % WER) | P (SYSPIN) |
+| Kannada | P, run here | P (SYSPIN); NC MMS |
+| Maithili | P, run here; P RESPIN model for RESPIN-style read speech | P (SYSPIN); NC MMS |
+| Magahi | Hindi model by default; P RESPIN model for RESPIN-style read speech | P (SYSPIN); NC MMS (run here) |
+| Chhattisgarhi | Hindi model only | P (SYSPIN); NC MMS (run here) |
+| Bhojpuri (not a scheduled language) | Hindi model by default (35 % WER on RESPIN); P RESPIN model for RESPIN-style read speech | P (SYSPIN) |
 | Punjabi, Odia, Assamese | P, run here | NC MMS (run here); G/T Indic Parler-TTS |
 | Dogri | P, untested | NC MMS (run here) |
 | Sanskrit, Sindhi | P, run here (Sindhi without an error rate) | G/T only (Indic Parler-TTS) |
@@ -91,7 +93,7 @@ bolo pull indicconformer-mai-community
 curl localhost:8000/v1/audio/transcriptions -F file=@call.wav -F model=indicconformer-mai-community
 ```
 
-### Maithili and Bhojpuri
+### Maithili, Magahi and Bhojpuri
 
 **Maithili** has a dedicated recogniser, `indicconformer-mai-community`:
 11.6 % CER and 49.6 % WER on 60 utterances of the RESPIN test set
@@ -99,9 +101,10 @@ curl localhost:8000/v1/audio/transcriptions -F file=@call.wav -F model=indicconf
 speakers). Example: reference `गामक चरवाहा जाड़ में बहुत धन प्राप्त कयलक`,
 recognised `गामके चरवाहा जाड़मे बहुत धन प्राप्त कयलक`.
 
-**Bhojpuri** has **no dedicated speech-to-text model in the catalog that does
-better than the Hindi one.** The practical choice is the Hindi model,
-`indicconformer-hi-community`, which we measured on 60 RESPIN Bhojpuri
+For **Bhojpuri** and **Magahi** the default is the Hindi model,
+`indicconformer-hi-community`; each also has a recogniser of its own trained on
+RESPIN (next section), which is much better on RESPIN-style read speech and,
+for Bhojpuri, worse on other speech. The Hindi model on 60 RESPIN Bhojpuri
 utterances:
 
 | Model | Audio | WER | CER |
@@ -123,7 +126,10 @@ without PyTorch after conversion, the Whisper-small fine-tune
 `Aditya109/whisper-small-bhojpuri-merged` (CC-BY-4.0, trained on IISc's Vaani
 data), to CTranslate2 int8 (`tools/voices/convert_whisper.py`) and compared it
 with the Hindi model on a second, larger sample: 120 RESPIN Bhojpuri test
-utterances (12 at each of 10 offsets; `docs/measurements/bhojpuri-stt.json`):
+utterances (12 at each of 10 offsets; `docs/measurements/bhojpuri-stt.json`).
+That sample was drawn from the first page of the file listing only (833 of
+2220 files), so it covers the start of the list; on a sample of the full list
+the Hindi model gives 35.2 % / 10.0 % (`docs/measurements/respin-stt.json`):
 
 | Model | WER | CER | RTF (2 threads) |
 | --- | --- | --- | --- |
@@ -142,7 +148,51 @@ fine-tune on Hugging Face states no licence). For Maithili do not use
 the Hindi model: it does worse than the Maithili one and rewrites Maithili
 grammar into Hindi.
 
-Voices for both languages are published (IISc SYSPIN, below).
+Voices for all three languages are published (IISc SYSPIN, below).
+
+#### RESPIN recognisers for Maithili, Magahi and Bhojpuri
+
+IISc SPIRE Lab published ESPnet E-Branchformer recognisers trained on the
+RESPIN-S1.0 small train sets
+([SpireLab/spire_respin_baselines_espnet](https://huggingface.co/SpireLab/spire_respin_baselines_espnet),
+CC-BY-4.0; the corpus is described in *RESPIN-S1.0*, NeurIPS 2025 Datasets and
+Benchmarks). bolo runs their encoder and CTC head in ONNX Runtime without
+PyTorch (`espnet_ctc`, `server/tools/export_espnet_onnx.py`, int8, greedy CTC;
+the attention decoder is not exported): `respin-ebf-mai-onnx` (40 MB, 12
+blocks, 40 ms frames), `respin-ebf-mag-onnx` and `respin-ebf-bho-onnx` (32 MB,
+8 blocks, 20 ms frames). On 120 RESPIN test utterances per language (12 at each
+of 10 offsets of the full sorted list; 2 threads on a shared 4-vCPU x86_64
+machine, no GPU; `docs/measurements/respin-stt.json`):
+
+| Language | Model | WER | CER | RTF | Peak memory |
+| --- | --- | --- | --- | --- | --- |
+| Maithili | `respin-ebf-mai-onnx` | **22.6 %** | **6.4 %** | 0.013 | 227 MB |
+| Maithili | `indicconformer-mai-community` (default) | 50.6 % | 13.6 % | 0.055 | 396 MB |
+| Magahi | `respin-ebf-mag-onnx` | **25.3 %** | **7.2 %** | 0.023 | 241 MB |
+| Magahi | `indicconformer-hi-community` (Hindi, default) | 39.1 % | 12.3 % | 0.045 | 400 MB |
+| Bhojpuri | `respin-ebf-bho-onnx` | **17.5 %** | **4.8 %** | 0.021 | 243 MB |
+| Bhojpuri | `indicconformer-hi-community` (Hindi, default) | 35.2 % | 10.0 % | 0.057 | 400 MB |
+
+The RESPIN test speakers are not in the training data (no shared speakers,
+at most one shared sentence), but about 80 % of the test pincodes are, so this
+is close to the training conditions. On the open sets outside RESPIN we could
+find, the RESPIN models are **worse** than the defaults:
+
+| Language | Audio | RESPIN model | Default model |
+| --- | --- | --- | --- |
+| Maithili | IISc SYSPIN studio recordings, one female speaker, topics other than farming and finance (120) | 56.3 % / 17.0 % | 46.5 % / 11.9 % |
+| Bhojpuri | AI4Bharat Rural Women Bhojpuri benchmark, read prompts about payments, health and government schemes (120) | 42.6 % / 14.9 % | 35.7 % / 11.9 % (Hindi model) |
+| Magahi | not measured: no open Magahi recordings with transcripts found | - | - |
+
+(WER / CER.) So the IndicConformer models stay the defaults and the RESPIN
+models are offered by name (`model=respin-ebf-bho-onnx`): pick them for audio
+like RESPIN's (village speakers reading farming and banking text on a phone),
+where they make half the errors. Language routing and `bolo recommend` do not
+choose them on their own (`not_recommended_for` in the catalog, with the
+reason). SPIRE Lab report 17.9 / 20.4 / 15.2 % WER (mai / mag / bho) on the
+whole test sets with joint CTC/attention decoding, which bolo does not do; on
+the Maithili sample that decoding in PyTorch gave 19.5 % against 22.1 % for
+greedy CTC, at about twenty times the time of the ONNX model.
 
 ### Other speech-to-text models for Indian languages
 
@@ -181,7 +231,7 @@ in Latin script. We did not measure code-mixed accuracy for either.
 | Nepali | `piper-ne-np-chitwan-medium` (CC0 data; **new**: round-trip CER 9.3 % (WER 46.2 %), RTF 0.07); `piper-ne-np-google-medium`, `-x-low`; `mimic3-ne-google` | yes | the others validated (audio produced) |
 | Gujarati | `mimic3-gu-cmu-indic` | yes | validated (audio produced) |
 | Maithili, Bhojpuri, Kannada, Magahi, Chhattisgarhi; more voices for hi, bn, mr, te, gu and Indian English | `syspin-<lang>-<female\|male>` (IISc SYSPIN, MIT weights, CC-BY-4.0 data; character input) | no | **published** (release `voices-v1`); pull them like any other voice. Round trips: below |
-| Punjabi, Odia, Assamese, Dogri; more voices for Maithili, Magahi, Chhattisgarhi, Urdu, Awadhi, Haryanvi and the major languages | `mms-tts-<iso>` (Meta MMS-TTS, **CC-BY-NC-4.0: non-commercial only**; character input, 16 kHz) | no | **published** (release `voices-v1`, Hugging Face `codebucketsolutions/`). Run here from a local conversion, 5 sentences each, transcribed back by the language's IndicConformer: Punjabi 19.4 % WER / 10.3 % CER, Odia 18.5 / 5.7, Assamese 13.3 / 3.2, Dogri 18.8 / 8.0, Maithili 48.6 / 12.9, Urdu 24.2 / 7.5; Magahi 52.9 / 30.5 and Chhattisgarhi 45.7 / 12.3 through the *Hindi* recogniser (there is none of their own). Most Punjabi and Odia errors are a stray syllable added at the start or end (`docs/measurements/mms-tts-round-trip.json`) |
+| Punjabi, Odia, Assamese, Dogri; more voices for Maithili, Magahi, Chhattisgarhi, Urdu, Awadhi, Haryanvi and the major languages | `mms-tts-<iso>` (Meta MMS-TTS, **CC-BY-NC-4.0: non-commercial only**; character input, 16 kHz) | no | **published** (release `voices-v1`, Hugging Face `codebucketsolutions/`). Run here from a local conversion, 5 sentences each, transcribed back by the language's IndicConformer: Punjabi 19.4 % WER / 10.3 % CER, Odia 18.5 / 5.7, Assamese 13.3 / 3.2, Dogri 18.8 / 8.0, Maithili 48.6 / 12.9, Urdu 24.2 / 7.5; Magahi 52.9 / 30.5 and Chhattisgarhi 45.7 / 12.3 through the *Hindi* recogniser (there was none of their own when this was run). Most Punjabi and Odia errors are a stray syllable added at the start or end (`docs/measurements/mms-tts-round-trip.json`) |
 | Sanskrit, Sindhi, Kashmiri, Konkani, Manipuri, Bodo, Santali | - | - | **no voice** that runs without PyTorch: MMS-TTS has none of them; Indic Parler-TTS (Apache-2.0, gated) and Svara (Apache-2.0) cover some and run through the PyTorch engine plugin ([plugins.md](plugins.md); Indic Parler-TTS was run on CPU there, far slower than real time) |
 
 ⚠ = the voice's training data is under a non-commercial licence.
@@ -208,7 +258,7 @@ same recipe went through the real pull path and were transcribed back
 | --- | --- | --- | --- |
 | `syspin-mai-female` | `indicconformer-mai-community` | 11.9 % | 52.9 % |
 | `syspin-mai-male` | `indicconformer-mai-community` | 7.5 % | 41.2 % |
-| `syspin-bho-female` | `indicconformer-hi-community` (no Bhojpuri recogniser) | 5.7 % | 13.3 % |
+| `syspin-bho-female` | `indicconformer-hi-community` (Bhojpuri's default recogniser) | 5.7 % | 13.3 % |
 
 (two sentences each; the recognisers' own error rates are of the same size,
 so this says "intelligible", not how good).

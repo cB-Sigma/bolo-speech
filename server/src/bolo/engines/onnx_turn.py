@@ -130,7 +130,7 @@ class OnnxRuntimeEngine(Engine):
         "smart_turn", "text_turn", "nemotron_diarization", "dicow_onnx", "canary_qwen_onnx", "lfm3_audio_onnx",
         "marblenet_vad",
         "deepfilternet3_stream", "sepformer_onnx", "metricgan_onnx", "voice_isolator_onnx",
-        "voice_isolator_realtime_onnx", "speechbrain_ctc",
+        "voice_isolator_realtime_onnx", "speechbrain_ctc", "espnet_ctc",
         "whisper_lid", "onnx_lid", "onnx_speaker_embedding", "fbank_speaker_embedding", "onnx_emotion",
         "ctc_align",
         "dtln_aec", "openwakeword", "gliner_pii",
@@ -147,7 +147,7 @@ class OnnxRuntimeEngine(Engine):
             return EngineStatus(
                 self.id, False, None,
                 f"{type(exc).__name__}: {exc}. Optional (end-of-turn detection, MarbleNet VAD, Nemotron diarization, DiCoW, Canary-Qwen, LFM3-Audio, "
-                "DeepFilterNet 3, SepFormer, MetricGAN+, Inworld Voice Isolator, SpeechBrain CTC recognisers, language identification, speech emotion, forced alignment, DTLN-aec, openWakeWord, "
+                "DeepFilterNet 3, SepFormer, MetricGAN+, Inworld Voice Isolator, SpeechBrain CTC recognisers, ESPnet CTC recognisers, language identification, speech emotion, forced alignment, DTLN-aec, openWakeWord, "
                 "watermarking, CLAP zero-shot audio classification): "
                 "pip install onnxruntime",
             )  # fmt: skip
@@ -225,6 +225,10 @@ class OnnxRuntimeEngine(Engine):
             from bolo.engines.speechbrain_onnx import SpeechBrainCtc
 
             return SpeechBrainCtc(path, spec, opts)
+        if kind == "espnet_ctc":
+            from bolo.engines.espnet_onnx import EspnetCtc
+
+            return EspnetCtc(path, spec, opts)
         if kind == "metricgan_onnx":
             from bolo.engines.speechbrain_onnx import MetricGanPlus
 

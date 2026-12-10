@@ -6,6 +6,30 @@ aims to follow [Semantic Versioning](https://semver.org/) once it reaches 1.0.
 
 ## [Unreleased]
 
+### Added
+
+- **RESPIN recognisers for Maithili, Magahi and Bhojpuri**: IISc SPIRE Lab's ESPnet E-Branchformer baselines
+  trained on RESPIN-S1.0 (SpireLab/spire_respin_baselines_espnet, CC-BY-4.0: credit IISc SPIRE Lab and the RESPIN
+  project), as `respin-ebf-mai-onnx`, `respin-ebf-mag-onnx` and `respin-ebf-bho-onnx` (32-40 MB). The first
+  recognisers of their own for Magahi and Bhojpuri. They run in ONNX Runtime without PyTorch: a new kind
+  `espnet_ctc` (bolo.engines.espnet_onnx) with the STFT in NumPy and the log-mel, utterance mean normalisation,
+  encoder and CTC head in the graph, greedy CTC; the attention decoder is not exported. Exported and int8-quantised
+  by `server/tools/export_espnet_onnx.py` (the mel filterbank multiply stays float; subnormal weights are set to
+  zero, without which the Magahi graph ran eight times slower) and published under codebucketsolutions/ with parity
+  checks against ESPnet. On 120 RESPIN test utterances per language, 2 threads on a shared 4-vCPU machine: Maithili
+  22.6 % WER / 6.4 % CER against 50.6 % / 13.6 % for indicconformer-mai-community, Magahi 25.3 % / 7.2 % against
+  39.1 % / 12.3 % and Bhojpuri 17.5 % / 4.8 % against 35.2 % / 10.0 % for the Hindi model, at RTF 0.013-0.023 and
+  about 240 MB. Outside RESPIN they are worse: SYSPIN Maithili studio recordings 56.3 % against 46.5 %, AI4Bharat's
+  Rural Women Bhojpuri benchmark 42.6 % against 35.7 %; Magahi was not measured outside RESPIN. So they are offered
+  by name and the defaults do not change (`not_recommended_for`, with the reason). indic-telephony.md, "RESPIN
+  recognisers"; docs/measurements/respin-stt.json.
+
+### Changed
+
+- docs/measurements/bhojpuri-stt.json and indic-telephony.md say that the earlier 120-utterance Bhojpuri sample came
+  from the first page of the file listing only; on a sample of the full list the Hindi model gives 35.2 % WER, not
+  41.2 %.
+
 ## [1.1.1] - 2026-11-29
 
 ### Added

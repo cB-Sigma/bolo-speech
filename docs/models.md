@@ -65,7 +65,7 @@ can still be used on the realtime WebSocket through pseudo-streaming; see
 ## The catalog
 
 <!-- BEGIN GENERATED: models -->
-589 models: 265 validated on CPU by the maintainers, 324 untested. 34 more are cloud models (engine `remote`: paid cloud APIs; audio leaves this server; none was run against a real account, see [providers.md](providers.md)).
+592 models: 268 validated on CPU by the maintainers, 324 untested. 34 more are cloud models (engine `remote`: paid cloud APIs; audio leaves this server; none was run against a real account, see [providers.md](providers.md)).
 
 ### Speech to text
 
@@ -311,6 +311,14 @@ can still be used on the realtime WebSocket through pseudo-streaming; see
 | `wav2vec2-dvoice-darija` | ary | accuracy | pseudo | 1.3 GB | Apache-2.0 | **CPU** · RTF 0.088 |
 | `wav2vec2-dvoice-amharic` | am | accuracy | pseudo | 1.3 GB | Apache-2.0 | **CPU** · RTF 0.170 |
 | `wav2vec2-commonvoice-14-rw` | rw | accuracy | pseudo | 1.3 GB | Apache-2.0 | **CPU** · RTF 0.202 |
+
+#### RESPIN E-Branchformer
+
+| id | languages | tier | streaming | download | licence | validated |
+| --- | --- | --- | --- | --- | --- | --- |
+| `respin-ebf-mai-onnx` | mai | balanced | pseudo | 40 MB | CC-BY-4.0 | **CPU** · RTF 0.013 · WER 22.6% · CER 6.4% |
+| `respin-ebf-mag-onnx` | mag | balanced | pseudo | 32 MB | CC-BY-4.0 | **CPU** · RTF 0.023 · WER 25.3% · CER 7.2% |
+| `respin-ebf-bho-onnx` | bho | balanced | pseudo | 32 MB | CC-BY-4.0 | **CPU** · RTF 0.021 · WER 17.5% · CER 4.8% |
 
 #### Moonshine
 
@@ -3721,9 +3729,13 @@ was measured for each language. In short:
   voices for Punjabi, Odia, Assamese, Dogri and more are converted and
   published. **No voice** that runs without PyTorch for Sanskrit,
   Sindhi, Kashmiri, Konkani, Manipuri, Bodo and Santali.
-* **Bhojpuri** has no speech-to-text model of its own here; the Hindi model
-  is the best we measured (41 % word error rate on 120 utterances), better than
-  the Whisper-small Bhojpuri fine-tune we converted (48 %).
+* **Maithili, Magahi and Bhojpuri** also have IISc SPIRE Lab's RESPIN
+  recognisers (`respin-ebf-mai-onnx`, `-mag-onnx`, `-bho-onnx`, CC-BY-4.0),
+  offered by name: on RESPIN's read speech they make about half the errors of
+  the defaults (Bhojpuri 17.5 % WER against 35.2 % for the Hindi model), on the
+  other sets we measured they make more (Bhojpuri 42.6 % against 35.7 %). The
+  defaults stay `indicconformer-mai-community` and, for Magahi and Bhojpuri,
+  the Hindi model ([details](indic-telephony.md#respin-recognisers-for-maithili-magahi-and-bhojpuri)).
 
 **AI4Bharat's own repositories** (`ai4bharat/indicconformer_stt_*`,
 `ai4bharat/indic-conformer-600m-multilingual`) are **gated** on Hugging Face

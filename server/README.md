@@ -355,7 +355,7 @@ Voices differ in what they read: phonemes, plain text or a fixed character set. 
 - **Recognition for all 22 scheduled languages**, one IndicConformer model per language (AI4Bharat, MIT; ungated community ONNX exports pinned to a commit). Sixteen were run here on real recordings (10 to 60 utterances each): character error rates from 2.5 % (Bengali) to 14.9 % (Assamese). Bodo, Dogri, Kashmiri, Konkani, Manipuri and Santali are untested for lack of public test recordings.
 - **Voices** for Hindi, Bengali, Telugu, Tamil, Malayalam, Marathi, Urdu, Nepali, Gujarati, Kannada, Maithili, Bhojpuri, Magahi and Chhattisgarhi under permissive licences, and non-commercial MMS voices for Punjabi, Odia, Assamese, Dogri and more. No voice that runs without PyTorch for Sanskrit, Sindhi, Kashmiri, Konkani, Manipuri, Bodo or Santali.
 - **Which language is it?** `POST /v1/audio/language` identifies the spoken language, and `model=auto` sends a transcription to the best installed recogniser for it (an IndicConformer model for its language, when one is installed). The default identifier, VoxLingua107 ECAPA (Apache-2.0), named the right language for 33 of 39 synthesised clips in 13 Indian languages; it does not know Odia, and it heard Urdu as Hindi ([models.md](https://github.com/cB-Sigma/bolo-speech/blob/main/docs/models.md#language-identification-1)).
-- **Bhojpuri** has no recogniser of its own that beats the Hindi model: 41 % word error rate on 120 utterances with the Hindi model, 48 % with the Bhojpuri Whisper fine-tune we converted.
+- **Bhojpuri, Magahi and Maithili**: IISc's RESPIN recognisers (CC-BY-4.0, ONNX, 32-40 MB) are offered by name. On RESPIN's read speech they make about half the errors of the defaults (Bhojpuri 17.5 % word error rate against 35.2 % with the Hindi model); on the other Bhojpuri and Maithili recordings we measured they make more (Bhojpuri 42.6 % against 35.7 %), so the Hindi model (Bhojpuri, Magahi) and the Maithili IndicConformer stay the defaults.
 - Hindi numbers in the Indian system (`250000` → दो लाख पचास हज़ार), sentences split at the danda, Hinglish in Latin script, and 8 kHz G.711 μ-law and A-law in both directions.
 
 These are small samples that show the pipelines work, not accuracy benchmarks, and nobody who speaks the languages reviewed the synthesised audio. The table per language, with licences: [docs/indic-telephony.md](https://github.com/cB-Sigma/bolo-speech/blob/main/docs/indic-telephony.md).
@@ -556,7 +556,7 @@ bolo itself is [Apache-2.0](https://github.com/cB-Sigma/bolo-speech/blob/main/LI
 - Phone calls on real provider accounts and a real SIP trunk; WebRTC in Chrome, Edge, Firefox and Safari themselves (headless Chromium only so far) and behind NAT.
 - Cloud providers checked against real accounts.
 - GPU validation beyond one NVIDIA laptop and one Apple silicon Mac.
-- A Bhojpuri recogniser better than the Hindi fallback; models trained for 8 kHz telephone speech.
+- A Bhojpuri recogniser better than the Hindi fallback outside RESPIN-style read speech; models trained for 8 kHz telephone speech.
 - Overlap-aware live diarization; a diarization error rate on more real recordings.
 - MCP tools in Realtime sessions; authentication beyond a single shared key.
 

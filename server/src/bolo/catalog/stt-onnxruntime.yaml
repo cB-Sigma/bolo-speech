@@ -297,3 +297,159 @@
     include: [asr.onnx, tokens.txt, speechbrain_onnx.json]
   options:
     language: rw
+
+# IISc SPIRE Lab's RESPIN baselines (ESPnet E-Branchformer, trained on RESPIN-S1.0 small) for Maithili, Magahi and
+# Bhojpuri: encoder and CTC head exported by server/tools/export_espnet_onnx.py, int8, published under
+# codebucketsolutions/ with parity checks; the NumPy front end and greedy CTC are bolo.engines.espnet_onnx.
+# Measured on 120 RESPIN test utterances per language and on one non-RESPIN set where an open one was found
+# (docs/measurements/respin-stt.json). Much better than the IndicConformer models on RESPIN-style read speech, worse
+# on the other sets: offered by name, not recommended or routed to by default (not_recommended_for).
+- id: respin-ebf-mai-onnx
+  task: stt
+  engine: onnxruntime
+  kind: espnet_ctc
+  family: RESPIN E-Branchformer
+  languages: [mai]
+  tier: balanced
+  sample_rate: 16000
+  size_bytes: 39681368
+  license: CC-BY-4.0
+  license_url: https://huggingface.co/SpireLab/spire_respin_baselines_espnet
+  commercial_use: true
+  description: 'Maithili: IISc SPIRE Lab''s RESPIN baseline (ESPnet E-Branchformer, 12 blocks, 40 ms output frames),
+    trained on RESPIN-S1.0 read speech about farming and banking by village speakers; encoder and CTC head only, int8,
+    greedy CTC, in ONNX Runtime without PyTorch (codebucketsolutions/respin-ebf-mai-onnx). On 120 RESPIN Maithili test
+    utterances 22.6 % WER / 6.4 % CER against 50.6 % / 13.6 % for indicconformer-mai-community, four times faster
+    and in about 60 % of the memory (the test speakers are not in its training data, but most of their pincodes are). Outside
+    RESPIN it is worse: on 120 IISc SYSPIN Maithili studio recordings of other topics 56.3 % / 17.0 % against 46.5 %
+    / 11.9 %. Use it by name for RESPIN-like audio; indicconformer-mai-community stays the default. Writes
+    Devanagari, no punctuation. CC-BY-4.0: credit IISc SPIRE Lab and the RESPIN project.'
+  source_url: https://huggingface.co/SpireLab/spire_respin_baselines_espnet
+  validated: cpu
+  measured:
+    rtf: 0.0127
+    wer: 0.226
+    cer: 0.064
+    audio_s: 637.6
+    utterances: 120
+    load_s: 0.41
+    memory_mb: 227
+    threads: 2
+    engine: onnxruntime 1.32.0
+    hardware: shared 4-vCPU x86_64 (Intel(R) Xeon(R) Processor @ 2.10GHz), no GPU
+    date: '2026-12-10'
+    test_audio: RESPIN Maithili test (IISc, CC-BY-4.0), 120 utterances, 12 at each of 10 offsets of the sorted list
+    note: 'Through bolo''s espnet_ctc code. The float32 graph: 22.1 % / 6.3 %, the same as ESPnet''s own greedy CTC;
+      SPIRE Lab report 17.9 % WER on the whole test set with joint CTC/attention decoding, which is not exported.
+      indicconformer-mai-community on the same 120: 50.6 % / 13.6 %, RTF 0.055, 396 MB. On 120 SYSPIN Maithili
+      recordings (one female speaker, studio, topics other than agriculture and finance): 56.3 % / 17.0 % against
+      46.5 % / 11.9 %. docs/measurements/respin-stt.json.'
+  source:
+    repo: codebucketsolutions/respin-ebf-mai-onnx
+    revision: 1c70e42e9a6023866d30ebdf63b2f4fcc59712f1
+    include: [model.int8.onnx, tokens.txt, frontend.json, espnet_onnx.json]
+  options:
+    language: mai
+    not_recommended_for:
+      mai: 'trained on RESPIN read speech about farming and banking only: on other Maithili speech (SYSPIN studio
+        recordings) indicconformer-mai-community was better, 46.5 % against 56.3 % WER. Choose it by name for
+        RESPIN-like audio, where it is far better (22.6 % against 50.6 %)'
+- id: respin-ebf-mag-onnx
+  task: stt
+  engine: onnxruntime
+  kind: espnet_ctc
+  family: RESPIN E-Branchformer
+  languages: [mag]
+  tier: balanced
+  sample_rate: 16000
+  size_bytes: 32295233
+  license: CC-BY-4.0
+  license_url: https://huggingface.co/SpireLab/spire_respin_baselines_espnet
+  commercial_use: true
+  description: 'Magahi, the first recogniser of its own in bolo: IISc SPIRE Lab''s RESPIN baseline (ESPnet
+    E-Branchformer, 8 blocks, 20 ms output frames), trained on RESPIN-S1.0 read speech about farming and banking by
+    village speakers; encoder and CTC head only, int8, greedy CTC, in ONNX Runtime without PyTorch
+    (codebucketsolutions/respin-ebf-mag-onnx). On 120 RESPIN Magahi test utterances 25.3 % WER / 7.2 % CER against
+    39.1 % / 12.3 % for the Hindi model indicconformer-hi-community (the test speakers are not in its training data,
+    but most of their pincodes are). Not measured outside RESPIN: no open Magahi recordings with transcripts were
+    found, and on Maithili and Bhojpuri the RESPIN models did worse than the IndicConformer models outside RESPIN.
+    Use it by name for RESPIN-like audio. Writes Devanagari, no punctuation. CC-BY-4.0: credit IISc SPIRE Lab and
+    the RESPIN project.'
+  source_url: https://huggingface.co/SpireLab/spire_respin_baselines_espnet
+  validated: cpu
+  measured:
+    rtf: 0.0227
+    wer: 0.253
+    cer: 0.072
+    audio_s: 626.7
+    utterances: 120
+    load_s: 0.27
+    memory_mb: 241
+    threads: 2
+    engine: onnxruntime 1.32.0
+    hardware: shared 4-vCPU x86_64 (Intel(R) Xeon(R) Processor @ 2.10GHz), no GPU
+    date: '2026-12-10'
+    test_audio: RESPIN Magahi test (IISc, CC-BY-4.0), 120 utterances, 12 at each of 10 offsets of the sorted list
+    note: 'Through bolo''s espnet_ctc code. The float32 graph: 25.3 % / 7.2 %; SPIRE Lab report 20.4 % WER on the
+      whole test set with joint CTC/attention decoding, which is not exported. indicconformer-hi-community on the same
+      120: 39.1 % / 12.3 %, RTF 0.045, 400 MB. No non-RESPIN Magahi set was measured. docs/measurements/respin-stt.json.'
+  source:
+    repo: codebucketsolutions/respin-ebf-mag-onnx
+    revision: 1d403284a07ef9127675028f81669ca611dce318
+    include: [model.int8.onnx, tokens.txt, frontend.json, espnet_onnx.json]
+  options:
+    language: mag
+    not_recommended_for:
+      mag: 'trained on RESPIN read speech about farming and banking only and not measured on other Magahi speech (its
+        Maithili and Bhojpuri siblings did worse than the IndicConformer models there). Choose it by name for
+        RESPIN-like audio, where it is better than the Hindi model (25.3 % against 39.1 % WER)'
+- id: respin-ebf-bho-onnx
+  task: stt
+  engine: onnxruntime
+  kind: espnet_ctc
+  family: RESPIN E-Branchformer
+  languages: [bho]
+  tier: balanced
+  sample_rate: 16000
+  size_bytes: 32294966
+  license: CC-BY-4.0
+  license_url: https://huggingface.co/SpireLab/spire_respin_baselines_espnet
+  commercial_use: true
+  description: 'Bhojpuri, the first recogniser of its own in bolo: IISc SPIRE Lab''s RESPIN baseline (ESPnet
+    E-Branchformer, 8 blocks, 20 ms output frames), trained on RESPIN-S1.0 read speech about farming and banking by
+    village speakers; encoder and CTC head only, int8, greedy CTC, in ONNX Runtime without PyTorch
+    (codebucketsolutions/respin-ebf-bho-onnx). On 120 RESPIN Bhojpuri test utterances 17.5 % WER / 4.8 % CER against
+    35.2 % / 10.0 % for the Hindi model indicconformer-hi-community (the test speakers are not in its training data,
+    but most of their pincodes are). Outside RESPIN it is worse: on 120 utterances of AI4Bharat''s Rural Women
+    Bhojpuri benchmark (read prompts about payments, health and government schemes) 42.6 % / 14.9 % against 35.7 %
+    / 11.9 % for the Hindi model. Use it by name for RESPIN-like audio. Writes Devanagari, no punctuation.
+    CC-BY-4.0: credit IISc SPIRE Lab and the RESPIN project.'
+  source_url: https://huggingface.co/SpireLab/spire_respin_baselines_espnet
+  validated: cpu
+  measured:
+    rtf: 0.0209
+    wer: 0.175
+    cer: 0.048
+    audio_s: 633.2
+    utterances: 120
+    load_s: 0.3
+    memory_mb: 243
+    threads: 2
+    engine: onnxruntime 1.32.0
+    hardware: shared 4-vCPU x86_64 (Intel(R) Xeon(R) Processor @ 2.10GHz), no GPU
+    date: '2026-12-10'
+    test_audio: RESPIN Bhojpuri test (IISc, CC-BY-4.0), 120 utterances, 12 at each of 10 offsets of the sorted list
+    note: 'Through bolo''s espnet_ctc code. The float32 graph: 17.6 % / 4.8 %; SPIRE Lab report 15.2 % WER on the
+      whole test set with joint CTC/attention decoding, which is not exported. indicconformer-hi-community on the same
+      120: 35.2 % / 10.0 %, RTF 0.057, 400 MB. On 120 utterances of ai4bharat/Rural_Women_Bhojpuri (benchmark split,
+      CC-BY-SA-4.0): 42.6 % / 14.9 % against 35.7 % / 11.9 %. docs/measurements/respin-stt.json.'
+  source:
+    repo: codebucketsolutions/respin-ebf-bho-onnx
+    revision: 3a4b036a9bfb14981096f034b68256dfff25987b
+    include: [model.int8.onnx, tokens.txt, frontend.json, espnet_onnx.json]
+  options:
+    language: bho
+    not_recommended_for:
+      bho: 'trained on RESPIN read speech about farming and banking only: on other Bhojpuri speech (AI4Bharat''s Rural
+        Women Bhojpuri benchmark) the Hindi model indicconformer-hi-community was better, 35.7 % against 42.6 % WER.
+        Choose it by name for RESPIN-like audio, where it is far better (17.5 % against 35.2 %)'

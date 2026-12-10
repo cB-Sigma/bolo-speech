@@ -253,6 +253,7 @@ More clients (curl, Python, Node, WebSockets, Pipecat, LiveKit Agents, Wyoming):
 | STT | Nemotron 3.5 Transcribe | 2 | ar, bg, bn, cs, da, de, el, en +32 | 0 | - |
 | STT | Canary-Qwen | 1 | en | 1 | 3.194 (`canary-qwen-2.5b-onnx`) |
 | STT | SpeechBrain wav2vec 2.0 | 5 | am, ary, fon, rw, wo | 5 | 0.088 (`wav2vec2-dvoice-darija`) |
+| STT | RESPIN E-Branchformer | 3 | bho, mag, mai | 3 | 0.013 (`respin-ebf-mai-onnx`) |
 | STT | Moonshine | 11 | ar, en, es, ja, ko, uk, vi, zh | 4 | 0.033 (`moonshine-tiny-en`) |
 | STT | NeMo FastConformer | 8 | be, de, en, es, fr, hr, it, pl +2 | 3 | 0.334 (`nemo-fastconformer-ctc-en-streaming-480ms`) |
 | STT | Canary | 2 | bg, cs, da, de, el, en, es, et +17 | 2 | 0.358 (`canary-180m-flash`) |
@@ -303,7 +304,7 @@ More clients (curl, Python, Node, WebSockets, Pipecat, LiveKit Agents, Wyoming):
 | WATERMARK | Perth | 1 | - | 1 | 0.033 (`perth-onnx`) |
 | WATERMARK | WavMark | 1 | - | 1 | 2.300 (`wavmark-onnx`) |
 
-**589 models in the catalog, 265 validated on CPU, 324 untested**, plus 34 cloud models (paid cloud APIs; audio leaves this server; [docs/providers.md](docs/providers.md)). Full list: [docs/models.md](docs/models.md).
+**592 models in the catalog, 268 validated on CPU, 324 untested**, plus 34 cloud models (paid cloud APIs; audio leaves this server; [docs/providers.md](docs/providers.md)). Full list: [docs/models.md](docs/models.md).
 <!-- END GENERATED: models-summary -->
 
 "Validated on CPU" means downloaded and run by `server/tools/validate_models.py` on the machine described under [Performance](#performance); everything else says *untested*. The full table, with each model's licence and measured real-time factor, is [docs/models.md](docs/models.md). Anything else that sherpa-onnx or faster-whisper can load is added with `bolo pull hf:<owner>/<repo>`.
@@ -355,7 +356,7 @@ Voices differ in what they read: phonemes, plain text or a fixed character set. 
 - **Recognition for all 22 scheduled languages**, one IndicConformer model per language (AI4Bharat, MIT; ungated community ONNX exports pinned to a commit). Sixteen were run here on real recordings (10 to 60 utterances each): character error rates from 2.5 % (Bengali) to 14.9 % (Assamese). Bodo, Dogri, Kashmiri, Konkani, Manipuri and Santali are untested for lack of public test recordings.
 - **Voices** for Hindi, Bengali, Telugu, Tamil, Malayalam, Marathi, Urdu, Nepali, Gujarati, Kannada, Maithili, Bhojpuri, Magahi and Chhattisgarhi under permissive licences, and non-commercial MMS voices for Punjabi, Odia, Assamese, Dogri and more. No voice that runs without PyTorch for Sanskrit, Sindhi, Kashmiri, Konkani, Manipuri, Bodo or Santali.
 - **Which language is it?** `POST /v1/audio/language` identifies the spoken language, and `model=auto` sends a transcription to the best installed recogniser for it (an IndicConformer model for its language, when one is installed). The default identifier, VoxLingua107 ECAPA (Apache-2.0), named the right language for 33 of 39 synthesised clips in 13 Indian languages; it does not know Odia, and it heard Urdu as Hindi ([models.md](docs/models.md#language-identification-1)).
-- **Bhojpuri** has no recogniser of its own that beats the Hindi model: 41 % word error rate on 120 utterances with the Hindi model, 48 % with the Bhojpuri Whisper fine-tune we converted.
+- **Bhojpuri, Magahi and Maithili**: IISc's RESPIN recognisers (CC-BY-4.0, ONNX, 32-40 MB) are offered by name. On RESPIN's read speech they make about half the errors of the defaults (Bhojpuri 17.5 % word error rate against 35.2 % with the Hindi model); on the other Bhojpuri and Maithili recordings we measured they make more (Bhojpuri 42.6 % against 35.7 %), so the Hindi model (Bhojpuri, Magahi) and the Maithili IndicConformer stay the defaults.
 - Hindi numbers in the Indian system (`250000` → दो लाख पचास हज़ार), sentences split at the danda, Hinglish in Latin script, and 8 kHz G.711 μ-law and A-law in both directions.
 
 These are small samples that show the pipelines work, not accuracy benchmarks, and nobody who speaks the languages reviewed the synthesised audio. The table per language, with licences: [docs/indic-telephony.md](docs/indic-telephony.md).
@@ -556,7 +557,7 @@ bolo itself is [Apache-2.0](LICENSE). It contains no third-party source code; [N
 - Phone calls on real provider accounts and a real SIP trunk; WebRTC in Chrome, Edge, Firefox and Safari themselves (headless Chromium only so far) and behind NAT.
 - Cloud providers checked against real accounts.
 - GPU validation beyond one NVIDIA laptop and one Apple silicon Mac.
-- A Bhojpuri recogniser better than the Hindi fallback; models trained for 8 kHz telephone speech.
+- A Bhojpuri recogniser better than the Hindi fallback outside RESPIN-style read speech; models trained for 8 kHz telephone speech.
 - Overlap-aware live diarization; a diarization error rate on more real recordings.
 - MCP tools in Realtime sessions; authentication beyond a single shared key.
 

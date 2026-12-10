@@ -1,0 +1,227 @@
+{
+ "what": "speech-to-text on Maithili, Magahi and Bhojpuri: IISc SPIRE Lab's RESPIN E-Branchformer baselines (SpireLab/spire_respin_baselines_espnet @ 39a0707aaff9, CC-BY-4.0) exported to ONNX (encoder + CTC head, int8; server/tools/export_espnet_onnx.py) and run through bolo.engines.espnet_onnx with greedy CTC, against bolo's IndicConformer models (sherpa-onnx 2.0.3, as bolo runs them)",
+ "respin_sample": "RESPIN test sets (IISc, CC-BY-4.0, mirror rimrafadii/respin-iisc @ 9460f60f2541, splits mt, mg, bh), 120 utterances each = 12 at each of 10 evenly spaced offsets of the full sorted file list (all pages of the listing); the *_60 columns are the 60 utterances at every other offset",
+ "normalisation": "NFC, punctuation and symbols removed (combining marks kept), lower case, whitespace collapsed",
+ "conditions": "2 threads, shared 4-vCPU x86_64 (Intel Xeon @ 2.10GHz), no GPU, other jobs running; RTF = decoding time (front end included) / audio duration; peak_rss_mb = peak resident memory of the whole process",
+ "date": "2026-12-10",
+ "train_test_overlap": "0 speakers shared between the RESPIN test set and the clean train set for mt, mg and bh; 0-1 shared sentences; about 80 % of the test pincodes also appear in train",
+ "models": {
+  "respin-ebf-mai-onnx": "exp_mt, 12 E-Branchformer blocks, conv2d subsampling 4x (40 ms frames)",
+  "respin-ebf-mag-onnx": "exp_mg, 8 blocks, conv2d2 subsampling 2x (20 ms frames)",
+  "respin-ebf-bho-onnx": "exp_bh, 8 blocks, conv2d2 subsampling 2x (20 ms frames)"
+ },
+ "respin": {
+  "mai": [
+   {
+    "label": "respin-int8",
+    "model": "respin-ebf-mai-onnx (model.int8.onnx)",
+    "n": 120,
+    "wer": 0.2258,
+    "cer": 0.0637,
+    "wer_60": 0.215,
+    "cer_60": 0.0616,
+    "rtf": 0.0127,
+    "audio_s": 637.6,
+    "peak_rss_mb": 227,
+    "threads": 2,
+    "file_bytes": 39680038
+   },
+   {
+    "label": "respin-fp32",
+    "model": "the same graph before int8 (model.onnx, not published)",
+    "n": 120,
+    "wer": 0.221,
+    "cer": 0.063,
+    "wer_60": 0.2092,
+    "cer_60": 0.0604,
+    "rtf": 0.0127,
+    "audio_s": 637.6,
+    "peak_rss_mb": 345,
+    "threads": 2,
+    "file_bytes": 111496435
+   },
+   {
+    "label": "current",
+    "model": "indicconformer-mai-community",
+    "n": 120,
+    "wer": 0.5064,
+    "cer": 0.1355,
+    "wer_60": 0.4834,
+    "cer_60": 0.1326,
+    "rtf": 0.0552,
+    "audio_s": 637.6,
+    "peak_rss_mb": 396,
+    "threads": 2
+   },
+   {
+    "label": "hindi",
+    "model": "indicconformer-hi-community",
+    "n": 120,
+    "wer": 0.5501,
+    "cer": 0.1811,
+    "wer_60": 0.5685,
+    "cer_60": 0.1812,
+    "rtf": 0.0551,
+    "audio_s": 637.6,
+    "peak_rss_mb": 406,
+    "threads": 2
+   }
+  ],
+  "mag": [
+   {
+    "label": "respin-int8",
+    "model": "respin-ebf-mag-onnx (model.int8.onnx)",
+    "n": 120,
+    "wer": 0.2527,
+    "cer": 0.0717,
+    "wer_60": 0.2757,
+    "cer_60": 0.0835,
+    "rtf": 0.0227,
+    "audio_s": 626.7,
+    "peak_rss_mb": 241,
+    "threads": 2,
+    "file_bytes": 32293904
+   },
+   {
+    "label": "respin-fp32",
+    "model": "the same graph before int8 (model.onnx, not published)",
+    "n": 120,
+    "wer": 0.2527,
+    "cer": 0.0724,
+    "wer_60": 0.2724,
+    "cer_60": 0.0835,
+    "rtf": 0.0222,
+    "audio_s": 626.7,
+    "peak_rss_mb": 323,
+    "threads": 2,
+    "file_bytes": 84972168
+   },
+   {
+    "label": "current",
+    "model": "indicconformer-hi-community",
+    "n": 120,
+    "wer": 0.3908,
+    "cer": 0.1226,
+    "wer_60": 0.4518,
+    "cer_60": 0.1456,
+    "rtf": 0.0452,
+    "audio_s": 626.7,
+    "peak_rss_mb": 400,
+    "threads": 2
+   }
+  ],
+  "bho": [
+   {
+    "label": "respin-int8",
+    "model": "respin-ebf-bho-onnx (model.int8.onnx)",
+    "n": 120,
+    "wer": 0.1747,
+    "cer": 0.0477,
+    "wer_60": 0.1463,
+    "cer_60": 0.034,
+    "rtf": 0.0209,
+    "audio_s": 633.2,
+    "peak_rss_mb": 243,
+    "threads": 2,
+    "file_bytes": 32293644
+   },
+   {
+    "label": "respin-fp32",
+    "model": "the same graph before int8 (model.onnx, not published)",
+    "n": 120,
+    "wer": 0.1755,
+    "cer": 0.0484,
+    "wer_60": 0.1512,
+    "cer_60": 0.0357,
+    "rtf": 0.0215,
+    "audio_s": 633.2,
+    "peak_rss_mb": 325,
+    "threads": 2,
+    "file_bytes": 84971140
+   },
+   {
+    "label": "current",
+    "model": "indicconformer-hi-community",
+    "n": 120,
+    "wer": 0.3519,
+    "cer": 0.1001,
+    "wer_60": 0.3642,
+    "cer_60": 0.0949,
+    "rtf": 0.0565,
+    "audio_s": 633.2,
+    "peak_rss_mb": 400,
+    "threads": 2
+   }
+  ]
+ },
+ "outside_respin": {
+  "mai": {
+   "set": "IISc SYSPIN Maithili TTS recordings (one female speaker, studio), Firoj112/maithili_syspin_female_tts_22050 @ 615048185368 (CC-BY-4.0), shard 0, domains other than AGRI and FINA, sorted by id, 12 at each of 10 evenly spaced offsets, resampled from 22.05 to 16 kHz",
+   "rows": [
+    {
+     "label": "respin-int8",
+     "model": "respin-ebf-mai-onnx",
+     "n": 120,
+     "wer": 0.5626,
+     "cer": 0.1703,
+     "wer_60": 0.5847,
+     "cer_60": 0.1751,
+     "rtf": 0.0127,
+     "audio_s": 771.9,
+     "peak_rss_mb": 234,
+     "threads": 2,
+     "file_bytes": 39680038
+    },
+    {
+     "label": "current",
+     "model": "indicconformer-mai-community",
+     "n": 120,
+     "wer": 0.465,
+     "cer": 0.1188,
+     "wer_60": 0.4623,
+     "cer_60": 0.1138,
+     "rtf": 0.0479,
+     "audio_s": 771.9,
+     "peak_rss_mb": 405,
+     "threads": 2
+    }
+   ]
+  },
+  "bho": {
+   "set": "ai4bharat/Rural_Women_Bhojpuri @ b8058d00de0b (CC-BY-SA-4.0), benchmark split (444 utterances, all 'Read', Uttar Pradesh), 12 at each of 10 evenly spaced offsets in file order",
+   "rows": [
+    {
+     "label": "respin-int8",
+     "model": "respin-ebf-bho-onnx",
+     "n": 120,
+     "wer": 0.4256,
+     "cer": 0.1492,
+     "wer_60": 0.4399,
+     "cer_60": 0.1536,
+     "rtf": 0.0265,
+     "audio_s": 1407.7,
+     "peak_rss_mb": 360,
+     "threads": 2,
+     "file_bytes": 32293644
+    },
+    {
+     "label": "current",
+     "model": "indicconformer-hi-community",
+     "n": 120,
+     "wer": 0.3569,
+     "cer": 0.1188,
+     "wer_60": 0.3587,
+     "cer_60": 0.1231,
+     "rtf": 0.0493,
+     "audio_s": 1407.7,
+     "peak_rss_mb": 536,
+     "threads": 2
+    }
+   ]
+  },
+  "mag": {
+   "set": "none: no open Magahi recordings with transcripts were found. 1rsh/speech-qa-magahi-hi-karya was tried and dropped: its text is the question, the audio the spoken answer, so it cannot be scored"
+  }
+ },
+ "note": "The original models were evaluated by SPIRE Lab with joint CTC/attention beam search on the whole test sets (WER mt 17.9 %, mg 20.4 %, bh 15.2 %); the attention decoder is not exported, so bolo decodes greedy CTC. On the Maithili sample ESPnet's own decoding in PyTorch gave 22.1 % with greedy CTC and 19.5 % with joint beam search (beam 4) at RTF 0.28. The Magahi checkpoint carries 86 946 subnormal float weights (Bhojpuri 721, Maithili none); they are set to zero in the export, without which ONNX Runtime ran the Magahi graph at RTF 0.18 instead of 0.023, with the same text."
+}

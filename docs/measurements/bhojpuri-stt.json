@@ -41,5 +41,6 @@
    "threads": 2
   }
  ],
- "note": "An earlier run of this evaluation used a normaliser that split Devanagari vowel signs off their letters; it was discarded. The research note's 40.2 % / 13.8 % for the Hindi model was on a different 60-utterance selection."
+ "note": "An earlier run of this evaluation used a normaliser that split Devanagari vowel signs off their letters; it was discarded. The research note's 40.2 % / 13.8 % for the Hindi model was on a different 60-utterance selection.",
+ "sample_note": "This sample was drawn from the first page of the Hugging Face file listing only (833 of the split's 2220 files), so it covers the start of the sorted list. On a sample of the full list (docs/measurements/respin-stt.json) indicconformer-hi-community gives 35.2 % WER / 10.0 % CER on Bhojpuri."
 }
