@@ -6,6 +6,14 @@ aims to follow [Semantic Versioning](https://semver.org/) once it reaches 1.0.
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-10
+
+### Fixed
+
+- `pip install "bolo-speech[mlx]"` on Apple silicon stopped with `InvalidVersion: Invalid version: 'stt'` under
+  pip 25.0, the pip that Python 3.12's installers ship: the metadata of mlx-audio 0.6.9 and 0.6.10 trips it.
+  The mlx extra now asks for mlx-audio `>=0.6.6,<0.6.9`; with pip 26 nothing changes but the version picked.
+
 ## [1.1.2] - 2026-12-10
 
 ### Added

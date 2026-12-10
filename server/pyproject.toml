@@ -135,7 +135,9 @@ mlx = [
   "mlx>=0.29.4,<0.32.5; sys_platform == 'darwin' and platform_machine == 'arm64'",
   "mlx-whisper>=0.4.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
   "parakeet-mlx>=0.3; sys_platform == 'darwin' and platform_machine == 'arm64'",
-  "mlx-audio>=0.6.6; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  # <0.6.9: the metadata of 0.6.9 and 0.6.10 makes pip 25.0 (the pip of Python 3.12's installers) stop with
+  # "InvalidVersion: 'stt'" while resolving; pip 26 is fine
+  "mlx-audio>=0.6.6,<0.6.9; sys_platform == 'darwin' and platform_machine == 'arm64'",
   "uccharan>=1.1,<2; sys_platform == 'darwin' and platform_machine == 'arm64'",
 ]
 all = [
